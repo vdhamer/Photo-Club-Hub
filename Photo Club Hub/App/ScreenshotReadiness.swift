@@ -61,17 +61,17 @@ enum ScreenshotReadiness {
     /// either shape: PortfolioPortrait shows a landscape photo on an upright phone.
     private static let portfolioPresets: [String: PortfolioImageTarget] = [
         "portfolioviaclubs": PortfolioImageTarget(club: targetClub,
-                                                  memberName: "Francien van Mil",
-                                                  imageFileName: "2025_fgDeGenderExpo_123.jpg"),
+                                                  memberName: "Hans Krüsemann",
+                                                  imageFileName: "2026_HansKru_semann_07.jpg"),
         "portfolioviapeople": PortfolioImageTarget(club: targetClub,
-                                                   memberName: "Francien van Mil",
-                                                   imageFileName: "2025_fgDeGenderExpo_123.jpg"),
+                                                   memberName: "Hans Krüsemann",
+                                                   imageFileName: "2026_HansKru_semann_07.jpg"),
         "portfolioportrait": PortfolioImageTarget(club: targetClub,
-                                                  memberName: "Lex Augusteijn",
-                                                  imageFileName: "2025_LexAugusteijn_004.jpg"),
+                                                  memberName: "Ton Buijs",
+                                                  imageFileName: "2026_TonBuijs_13.jpg"),
         "portfoliolandscape": PortfolioImageTarget(club: targetClub,
                                                    memberName: "Jelle van der Voort",
-                                                   imageFileName: "2026_JelleVanDerVoort_01.jpg")
+                                                   imageFileName: "2026_JelleVanDerVoort_03.jpg")
     ]
 
     /// The `-initialTab` launch argument, lowercased. Nil in normal use.
