@@ -9,6 +9,26 @@ import SwiftUI // for View
 import CoreData // for NSFetchRequest
 import Photo_Club_Hub_Data // for types like Photographer
 
+// What the People tab shows of a photographer. Membership of a rejected organization is never shown (Data#116).
+// Inactive organizations stay, because the People tab is currently not affected by the corresponding Settings filter.
+extension Photographer {
+
+    /// The memberships that get a thumbnail: all except those in a rejected organization.
+    /// `isUsable` skips a membership that pull-to-refresh has just deleted, whose `organization` would trap (#802).
+    var peopleTabMemberships: [MemberPortfolio] {
+        memberships.filter { $0.isUsable && ($0.organization.status != .rejected) }
+    }
+
+    /// Whether the photographer gets a card: not if every membership is in a rejected organization.
+    /// A photographer without any membership does get one.
+    var isShownOnPeopleTab: Bool {
+        guard isUsable else { return false } // read no relationships of a deleted photographer (#802)
+        if !peopleTabMemberships.isEmpty { return true } // at least one non-rejected thumbnail to show
+        return !memberships.contains { $0.isUsable } // no thumbnails: a card only if there were no memberships at all
+    }
+
+}
+
 // Shows horizontally scrolling thumbnails (normally 1 or 2) for photographer portfolios, each containing:
 //     * image representing the portfolio
 //     * role of photographer related to that photo club
@@ -29,10 +49,10 @@ struct PhotographersThumbnails: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: true) { // 2nd row with images in photographer's "card"
             HStack { // to support multiple portfolio previews in one row
-                // isUsable before sorted(): MemberPortfolio's < operator reads photographer and
+                // Filtered before sorted(): MemberPortfolio's < operator reads photographer and
                 // organization, which a membership deleted by pull-to-refresh no longer has, so an
                 // unfiltered sorted() traps before the ForEach body ever runs (issue #802).
-                ForEach(photographer.memberships.filter { $0.isUsable }.sorted(), id: \.id) { membership in
+                ForEach(photographer.peopleTabMemberships.sorted(), id: \.id) { membership in
                     PhotographersThumbnail(member: membership,
                                            uiLanguage: uiLanguage,
                                            settings: settingsModel.settings,
