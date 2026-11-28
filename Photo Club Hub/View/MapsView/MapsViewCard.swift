@@ -82,9 +82,11 @@ struct MapsViewCard: View {
             guard !Task.isCancelled else { return }
             withAnimation(.easeIn(duration: Self.fadeInSeconds)) { isDelayOver = true }
         }
-        .onAppear {
+        .onChange(of: ClubLoadCoordinator.shared.isPerformingStartupLoad, initial: true) { _, isLoading in
             // Screenshot pipeline only (#880): `-initialTab MapsMuseum3D` shows this one map unlocked. No-op otherwise.
-            if MapsScreenshotPreset.startsUnlocked(organization) { isMapScrollLocked = false }
+            // Not before the startup loading is finished: an unlocked map draws every organization's marker, and each
+            // merge of the loaders' saves then made SwiftUI and MapKit redo them all, starving the main thread (#905).
+            if !isLoading && MapsScreenshotPreset.startsUnlocked(organization) { isMapScrollLocked = false }
         }
         .onDisappear {
             // Otherwise, scrolling back during a fast fling would make every card seen before create its map at once.
