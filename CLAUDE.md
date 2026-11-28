@@ -71,7 +71,8 @@ The four tabs list different kinds of records, so a data change can show up on o
   one section per club (`FilteredMemberPortfoliosView`). So a club shows only if at least one of its members gets
   through: no members, or none that pass the filters, means no club. A club whose only member is former shows only
   with "Show former members" on.
-- **People** lists photographers, with no Settings filter; only the search field narrows it.
+- **People** lists photographers, with no Settings filter; only the search field narrows it. Memberships in rejected
+  organizations are left out, and so is a photographer who has no other membership (`Photographer.isShownOnPeopleTab`).
 - **Settings** holds the toggles above, among others.
 
 The word is "tab" for these four; everything else is a "screen".
