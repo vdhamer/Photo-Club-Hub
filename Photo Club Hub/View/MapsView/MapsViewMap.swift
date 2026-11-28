@@ -66,9 +66,7 @@ struct MapsViewMap: View {
         self.mapOrganization = mapOrganization
         self.fetchedOrganizations = fetchedOrganizations
         self.isMapScrollLocked = isMapScrollLocked
-        // The screenshot pipeline's `MapsMuseum3D` starts this one map in 3D instead (#880); nil in normal use.
-        let screenshotCamera = MapsScreenshotPreset.camera3D(for: mapOrganization).map { MapCameraPosition.camera($0) }
-        _cameraPosition = State(initialValue: screenshotCamera ?? Self.defaultView(of: mapOrganization))
+        _cameraPosition = State(initialValue: Self.defaultView(of: mapOrganization))
     }
 
     var body: some View {
@@ -110,6 +108,14 @@ struct MapsViewMap: View {
             // country and then locked would keep that view but lose all distant markers, because a locked map only
             // draws the nearby ones. So "locked" always means "this organization's own map".
             if isLocked { cameraPosition = Self.defaultView(of: mapOrganization) }
+        }
+        .onChange(of: ClubLoadCoordinator.shared.isPerformingStartupLoad, initial: true) { _, isLoading in
+            // The screenshot pipeline's `MapsMuseum3D` shows this map in 3D (#880), but only once the startup load is
+            // over. Set at launch, the 3D camera starved the main thread for minutes: every merge of the loaders'
+            // saves rebuilt the markers of both unlocked 3D maps, and VectorKit never got time to draw (#905).
+            // `initial: true` also covers a map created after the load. Nil in normal use, so nothing happens.
+            guard !isLoading, let camera = MapsScreenshotPreset.camera3D(for: mapOrganization) else { return }
+            cameraPosition = .camera(camera)
         }
     }
 

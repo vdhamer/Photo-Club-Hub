@@ -54,6 +54,11 @@ extension MapsView {
 
         let snapshotter = MKMapSnapshotter(options: options)
         Task {
+            // Wait for the same moment `MapsViewMap` switches to its 3D camera, so the marker can't arrive
+            // before the 3D view exists. Polling is crude but enough: screenshot mode only, and the load takes seconds.
+            while ClubLoadCoordinator.shared.isPerformingStartupLoad {
+                try? await Task.sleep(for: .milliseconds(500))
+            }
             _ = try? await snapshotter.start() // suppress error; signal readiness either way
             ScreenshotReadiness.signalReady(for: screen)
         }
@@ -62,7 +67,8 @@ extension MapsView {
 }
 
 /// The Maps-tab presets of the screenshot pipeline (#776, #880), keyed by the `-initialTab` launch argument.
-/// Used by `MapsView` (which card to scroll to), `MapsViewCard` (start unlocked) and `MapsViewMap` (start in 3D).
+/// Used by `MapsView` (which card to scroll to), `MapsViewCard` (start unlocked) and `MapsViewMap`
+/// (3D once the startup load is done).
 /// Everything here is nil or false in normal use.
 ///
 /// `MapsMuseum3D` shows two maps in 3D: Fotografiska New York, which it scrolls to, and Fotografiska Berlin, the card
