@@ -66,7 +66,7 @@ struct FilteredPhotographerView2627: View {
     var body: some View {
         let uiLanguage = uiLanguages.first // read here, on the main thread, not inside the ForEach
         ItemFilterStatsView(filteredCount: filteredPhotographers.count,
-                            unfilteredCount: fetchedPhotographers.count,
+                            unfilteredCount: shownPhotographers.count,
                             unit: .photographer)
         // Like a `guard`: deal with the reasons the screen could be empty, then get on with the happy flow
         // below. Every reason but `.listHasRows` implies the ForEach is empty, so the two never both show.
@@ -139,9 +139,11 @@ struct FilteredPhotographerView2627: View {
         case .noCategoriesEnabled: // unreachable: People has no category toggles to switch off
             return nil
 
-        // `.categoriesTooStrict` reaches People in one state only: photographers are stored but none are
-        // usable, because their rows are mid-deletion. There is no category to widen, and a refresh is
-        // what fixes it — which is exactly what the wording below already advises.
+        // `.categoriesTooStrict` applies when there are stored photographers but none of them is shown:
+        //  * their rows are mid-deletion, or
+        //  * they only belong to rejected organization filter category.
+        // The user has no filter settings for fixing either, so a refresh is the only option.
+        // It can at least resolve the mid-deletion issue by trying to reload again.
         case .databaseEmpty, .categoriesTooStrict:
             return Text("""
                         To see photographers here, pull the list down to load the data.
@@ -161,19 +163,20 @@ struct FilteredPhotographerView2627: View {
         }
     }
 
-    // isUsable keeps rows that pull-to-refresh has just deleted out of the view tree: their
-    // relationships are already nullified, so rendering them trips the accessors (issue #802).
+    // Leaves out rows that pull-to-refresh has just deleted (their relationships are already nullified, so
+    // rendering them trips the accessors, issue #802) and photographers who only belong to rejected organizations.
+    private var shownPhotographers: [Photographer] {
+        fetchedPhotographers.filter { $0.isShownOnPeopleTab }
+    }
+
     private var filteredPhotographers: [Photographer] {
         if searchText.wrappedValue.isEmpty {
-            return fetchedPhotographers.filter { photographer in
-                photographer.isUsable
-            }
+            return shownPhotographers
         } else {
             // Names are stored with plain apostrophes and hyphens (Data#100), so "D’Eau" typed with the
             // keyboard's curly apostrophe must be normalized the same way to find "D'Eau".
             let normalizedSearchText = searchText.wrappedValue.normalizedTypography
-            return fetchedPhotographers.filter { photographer in
-                photographer.isUsable &&
+            return shownPhotographers.filter { photographer in
                 photographer.fullNameFirstLast.localizedCaseInsensitiveContains(normalizedSearchText) }
         }
     }
