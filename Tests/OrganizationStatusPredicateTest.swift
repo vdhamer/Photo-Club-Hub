@@ -12,7 +12,7 @@ import Photo_Club_Hub_Data // for PersistenceController, Organization, Organizat
 
 // Organizations that stopped, or may have stopped, are hidden unless "showInactiveOrganizations" is on (#891, #892).
 // Rejected organizations are never shown. The Maps tab (organizationPredicate) and the Clubs tab (memberPredicate)
-// must agree, so each test checks both.
+// must agree, so each test of the settings checks both.
 @Suite("Settings hide inactive and rejected organizations")
 @MainActor
 struct OrganizationStatusPredicateTests {
@@ -116,6 +116,44 @@ struct OrganizationStatusPredicateTests {
         #expect(settings.couldShowMembers == false)
         #expect(settings.organizationPredicate != NSPredicate(format: "FALSEPREDICATE"))
         #expect(settings.couldShowOrganizations == true)
+    }
+
+    // The People tab has no Settings filters, so it hides only what is never shown: rejected organizations.
+    @Test("People tab: a photographer known only from a rejected club is hidden, inactive clubs stay")
+    func peopleTabHidesRejected() throws {
+        try createClubs()
+        let photographers = try context.fetch(NSFetchRequest<Photographer>(entityName: "Photographer"))
+        let shown = Set(photographers.filter { $0.isShownOnPeopleTab }.map { $0.familyName })
+        #expect(shown == ["active", "inactive", "possiblyInactive"]) // "rejected" case not shown
+    }
+
+    @Test("People tab: only the membership of the rejected club is left out")
+    func peopleTabLeavesOutRejectedMembership() throws {
+        try createClubs()
+        let photographer = Photographer.findCreateUpdate(
+            context: context,
+            personName: PersonName(givenName: "Jan", infixName: "", familyName: "both")
+        )
+        let organizations = try context.fetch(NSFetchRequest<Organization>(entityName: "Organization"))
+        for organization in organizations where [.active, .rejected].contains(organization.status) {
+            _ = MemberPortfolio.findCreateUpdate(bgContext: context,
+                                                 organization: organization,
+                                                 photographer: photographer)
+        }
+        try context.save()
+
+        #expect(photographer.isShownOnPeopleTab)
+        #expect(photographer.peopleTabMemberships.map { $0.organization.status } == [.active])
+    }
+
+    @Test("People tab: a photographer without any membership is shown")
+    func peopleTabShowsPhotographerWithoutMembership() throws {
+        let photographer = Photographer.findCreateUpdate(
+            context: context,
+            personName: PersonName(givenName: "Jan", infixName: "", familyName: "none")
+        )
+        try context.save()
+        #expect(photographer.isShownOnPeopleTab)
     }
 
 }
