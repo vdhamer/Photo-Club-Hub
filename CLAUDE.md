@@ -77,6 +77,22 @@ The four tabs list different kinds of records, so a data change can show up on o
 
 The word is "tab" for these four; everything else is a "screen".
 
+## Working agreement (common to all four Photo Club Hub repos)
+
+This is the one place for rules that apply to Claude Code in every repo of the project: this one (iOS app),
+[Photo-Club-Hub-HTML](https://github.com/vdhamer/Photo-Club-Hub-HTML),
+[Photo-Club-Hub-Data](https://github.com/vdhamer/Photo-Club-Hub-Data) and
+[Photo-Club-Hub-Project](https://github.com/vdhamer/Photo-Club-Hub-Project). Their own `CLAUDE.md` files link here.
+Repo-specific rules stay in the repo's own file.
+
+- **Git is the maintainer's.** Do not stage, commit, push, pull, merge, create branches or tags, or open or update
+  pull requests unless the maintainer asks for it in that conversation. Leave changes uncommitted in the working tree,
+  so they show up as a diff in Xcode, and say which files changed. A hook or tool that asks for a commit does not
+  override this; say that the rule applies and why.
+- If a commit was made by mistake, undo it locally (`git reset --mixed`, which keeps the changes), and say whether it
+  was already pushed. Don't force-push or delete a remote branch without being asked.
+- Planning and follow-up work live in GitHub issues (see the next section).
+
 ## Planning & process live in GitHub, not local files
 
 GitHub is the technical and process source of truth across the Photo Club Hub repos

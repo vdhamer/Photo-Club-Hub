@@ -275,6 +275,29 @@
 
         {
             "idPlus": {
+                "town": "Texel",
+                "fullName": "Fotoclub Texel",
+                "nickName": "fcTexel"
+            },
+            "coordinates": {
+                "latitude": 53.05523,
+                "longitude": 4.79674
+            },
+            "optional": {
+                "website": "https://www.facebook.com/p/Fotoclub-Texel-100069956407664/",
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026: the club's Facebook page says \"Permanently Closed\" (updated about 5 years before that date) and shows no posts. No meeting or exhibition venue was found, so the town is the island and the pin is the center of Den Burg.",
+                        "status": "inactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Wieringerwerf",
                 "fullName": "Fotoclub Het Derde Oog",
                 "nickName": "fcDerdeOog"

@@ -38,6 +38,102 @@
 
         {
             "idPlus": {
+                "town": "Alphen aan den Rijn",
+                "fullName": "Fotoclub Alphoto",
+                "nickName": "fcAlphoto"
+            },
+            "coordinates": {
+                "latitude": 52.12386,
+                "longitude": 4.66726
+            },
+            "optional": {
+                "website": "https://www.alphoto.eu/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1976; membership is capped at about 40 because of the size of the clubhouse, and there are regular photo excursions on Saturday mornings."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Bestaat sinds 1976; het aantal leden is begrensd tot ongeveer 40 vanwege de grootte van het onderkomen, en er zijn regelmatig foto-excursies op zaterdagochtend."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 through a search for clubs in the Alphen aan den Rijn area, and checked on alphoto.eu. Meets most Mondays in the evening at Parkvilla, Cornelis Geellaan 2. The pin is Parkvilla."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Alphen aan den Rijn",
+                "fullName": "Fotoclub Aquarijn",
+                "nickName": "fcAquarijn"
+            },
+            "coordinates": {
+                "latitude": 52.14794,
+                "longitude": 4.67933
+            },
+            "optional": {
+                "website": "https://khabbaz.nl/culturele-kaart/fotoclub-aquarijn",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Informal club of Buurthuis Aquarijn where members mostly share knowledge and discuss themes, with an occasional workshop by an expert."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Informele club van Buurthuis Aquarijn waar leden vooral kennis delen en thema's bespreken, met af en toe een workshop van een deskundige."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 through a search for clubs in the Alphen aan den Rijn area, and checked on khabbaz.nl; no website of its own. Meets once a month on Thursday at 19:30 in Buurthuis Aquarijn, Cantharel 10. The pin is that venue."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Alphen aan den Rijn",
+                "fullName": "Fotoclub De Wielewaal",
+                "nickName": "fcWielewaal"
+            },
+            "coordinates": {
+                "latitude": 52.13462,
+                "longitude": 4.66907
+            },
+            "optional": {
+                "website": "https://www.tomindebuurt.nl/locaties/de-wielewaal/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Daytime group for beginning and experienced photographers who work on photo assignments, give each other tips and practise techniques, indoors and outdoors."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Groep voor beginnende en ervaren fotografen die overdag foto-opdrachten bespreken, elkaar tips geven en technieken oefenen, binnen en buiten."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 through a search for clubs in the Alphen aan den Rijn area, and checked on tomindebuurt.nl, a neighbourhood activity site; no website of its own. Meets on Tuesday in odd-numbered weeks, 11:00-12:30, at De Wielewaal, Kwartelstraat 66. The pin is that venue."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Delft",
                 "fullName": "Fotoclub '59",
                 "nickName": "fc59"
@@ -538,6 +634,70 @@
                     {
                         "language": "NL",
                         "value": "De winnende foto van de jaarlijkse clubcompetitie start een foto-estafette in twee ketens; elk lid reageert op de vorige foto."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Schoonhoven",
+                "fullName": "Fotoclub WelZijn Krimpenerwaard Schoonhoven",
+                "nickName": "fcSchoonhoven"
+            },
+            "coordinates": {
+                "latitude": 51.94575,
+                "longitude": 4.84736
+            },
+            "optional": {
+                "website": "https://welzijnkrimpenerwaard.com/activiteit/fotoclub-welzijn-krimpenerwaard-schoonhoven-1e-3e-do-1400-16-00u/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Each month has a different theme, and about every 18 months the club exhibits at the Schoonhoven library."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Elke maand een ander thema; ongeveer elke anderhalf jaar een tentoonstelling in de bibliotheek van Schoonhoven."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 on an activity page of welzijnkrimpenerwaard.com (a welfare organisation); no website of its own. Meets 1st and 3rd Thursday, 14:00-16:00, at Oranjeplaats 45 B. The pin is that venue."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Stolwijk",
+                "fullName": "Fotogroep Vlist",
+                "nickName": "fgVlist"
+            },
+            "coordinates": {
+                "latitude": 51.97159,
+                "longitude": 4.77065
+            },
+            "optional": {
+                "website": "https://welzijnkrimpenerwaard.com/activiteit/fotogroep-vlist-te-stolwijk-do-19-00-21-00u/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Small group that meets nine months a year and discusses members' assignment photos in a positive way."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Kleine groep die negen maanden per jaar bijeenkomt en de opdrachtfoto's van leden positief bespreekt."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 on an activity page of welzijnkrimpenerwaard.com (a welfare organisation), titled 'Fotogroep Vlist te Stolwijk'; no website of its own. Meets 2nd Thursday, 19:00-21:00, September to May, at Hervormd Centrum Rehoboth, Achter de Kerk 7. The pin is that venue."
                     }
                 ]
             }
