@@ -10,6 +10,38 @@
         {
             "idPlus": {
                 "town": "Almere",
+                "fullName": "Almeerse Fotoclub",
+                "nickName": "AlmeerseFC"
+            },
+            "coordinates": {
+                "latitude": 52.35741,
+                "longitude": 5.19602
+            },
+            "optional": {
+                "website": "https://almeersefotoclub.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "New study groups form during the season on subjects such as street photography, flash or long exposures, and present their results."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "In het seizoen starten nieuwe verdiepingsgroepen over bijvoorbeeld straatfotografie, flitsen of lange sluitertijden, die hun resultaat presenteren."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 through a Google search for clubs in Flevoland, and checked on almeersefotoclub.nl, which had news from November 2026. Meets on Tuesday evening in Sportgebouw Annapark, Sas van Gentlaan 10. The pin is that venue."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Almere",
                 "fullName": "Fotoclub Almere",
                 "nickName": "fcAlmere"
             },

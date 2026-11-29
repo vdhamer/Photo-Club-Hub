@@ -395,6 +395,29 @@
 
         {
             "idPlus": {
+                "town": "Urk",
+                "fullName": "Fotoclub Fisheye",
+                "nickName": "fcFisheye"
+            },
+            "coordinates": {
+                "latitude": 52.66604,
+                "longitude": 5.61312
+            },
+            "optional": {
+                "badWebsites": [ "https://www.fotoclubfisheye.nl/" ],
+                "logbook": [
+                    {
+                        "date": "2026-11-29",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 29 Nov 2026 through a Google search for clubs in Flevoland. The domain fotoclubfisheye.nl no longer exists (the latest archived copies found date from 2019) and no recent activity was found. An archived 2015 page said the club met twice a month at Stichting Buurtwerk Urk, Richel 4; the pin is that address. A page on deventerfotokring.nl names it as a member of Transijssel (afdeling 04), so it is filed there.",
+                        "status": "possiblyInactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Zwolle",
                 "fullName": "Fotoclub Zwolle",
                 "nickName": "fcZwolle"
