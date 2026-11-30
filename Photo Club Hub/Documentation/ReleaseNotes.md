@@ -2,7 +2,7 @@
 
 IN SHORT
 
-- **323 more clubs**, 468 in all: every club on the Fotobond's roster, many independent clubs, and the first 65 in Belgium.
+- **479 more clubs**, 624 in all: every club on the Fotobond's roster, many independent clubs, and the first 210 in Belgium.
 - **Search by town in your own language**, such as "Keulen" (NL) for Köln.
 - **The location button no longer spins forever** when the app doesn't have your permission to access it.
 - **A one-time reload** the first time you open the app after updating.
@@ -11,11 +11,11 @@ IN SHORT
 
 USER-FACING CHANGES
 
-- **323 extra clubs, now also in Belgium.** The Maps tab lists 468 clubs, up from 145. Every club on the Fotobond's list of member clubs is now included, together with many independent clubs all over the Netherlands. Groningen, Kennemerland, Zeeland and Brabant West, which had no clubs yet, now have between 11 and 48 each. Belgium appears for the first time, with 65 clubs, mostly in the Antwerp area. The new clubs appear on the Clubs tab once a club shares its member list. ([Data#89](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/89), [Data#90](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/90), [Data#95](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/95), [Data#105](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/105))
+- **479 extra clubs, now also in Belgium.** The Maps tab lists 624 clubs, up from 145. Every club on the Fotobond's list of member clubs is now included, together with many independent clubs all over the Netherlands. Groningen, Kennemerland, Zeeland and Brabant West, which had no clubs yet, now have between 11 and 49 each. Belgium appears for the first time, with 210 clubs: 77 in the province of Antwerp, 124 in the other four Flemish provinces and 9 in Brussels. The new clubs appear on the Clubs tab once a club shares its member list. ([Data#89](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/89), [Data#90](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/90), [Data#95](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/95), [Data#105](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/105), [Data#110](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/110), [Data#120](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/120))
 
 - **Find a club or museum by its town in your own language.** The search on the Maps tab now also matches the town spelled exactly as the app shows it. In Dutch, "Keulen" finds Museum Ludwig in Köln, and in English "Cologne" will work. Searching by the local name (\_endonym\_), such as "Köln", still works. The town is Apple's name for the place on the map, so it is sometimes a neighboring village or a city district. The section headers on the Clubs tab can show the town the same way, but omit it when the club's name already contains the town name. So does the line below each member's name on the Clubs tab, and the caption below each picture on the People tab. Searching on the Maps, Clubs and People tabs now also finds a name typed with the curly apostrophe of the iPhone keyboard, as in ’s-Hertogenbosch. ([#890](https://github.com/vdhamer/Photo-Club-Hub/issues/890), [Data#88](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/88), [Data#99](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/99), [Data#100](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/100))
 
-- **A one-time reload after updating.** The first time you open the app after updating, it takes a little longer: it reloads all its data once. Names and towns are now stored with plain apostrophes and hyphens, so that what you type in a search field finds them. Without the reload, the few clubs and museums whose name held a curly apostrophe or a special dash would appear twice. The reload also removes the old Fotobond number of Foto Expressie Groep Gemert, which left the Fotobond. ([Data#100](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/100), [#896](https://github.com/vdhamer/Photo-Club-Hub/issues/896))
+- **A one-time reload after updating.** The first time you open the app after updating, it takes a little longer: it reloads all its data once. Names and towns are now stored with plain apostrophes and hyphens, so that what you type in a search field finds them. Without the reload, the few clubs and museums whose name held a curly apostrophe or a special dash would appear twice. The reload also removes the old Fotobond number of Foto Expressie Groep Gemert, which left the Fotobond. And it removes the old entry of Fotowerkgroep Kiek Nauw in Helmond, whose name no longer ends in "(IVN)" and which would otherwise appear twice. ([Data#100](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/100), [#896](https://github.com/vdhamer/Photo-Club-Hub/issues/896))
 
 - **Clubs that may have stopped are hidden.** Clubs and museums that have stopped, or show clear signs of having stopped, no longer appear on the Maps tab or the Clubs tab, so you won't try to inadvertently contact a club that no longer meets. On the Maps tab they lose their card and their pin, and they are no longer counted or found by search. To force them to show up anyway, turn on "Show inactive organizations" in the Organizations section of the Settings tab. As the line below it says, it also applies to the Clubs tab. They then come back as pale pins with a dotted outline, and their card on the Maps tab and their header on the Clubs tab say "No longer active" or "May no longer be active". On iOS 26 and later, such a header is shown in grey instead of orange. ([#891](https://github.com/vdhamer/Photo-Club-Hub/issues/891), [#892](https://github.com/vdhamer/Photo-Club-Hub/issues/892))
 
@@ -42,7 +42,7 @@ USER-FACING BUG FIXES
 - **"1 member" instead of "1 members".** A club card on the Maps tab now uses the singular for a club with one member, in English and in Dutch ("1 lid").
 
 <details>
-<summary><b>DATA</b>: 323 clubs added in 16 Dutch afdelingen and Belgium, 2 museum pins fixed, plainer text</summary>
+<summary><b>DATA</b>: 479 clubs added in 16 Dutch afdelingen and Belgium, clubs that stopped flagged, 2 museum pins fixed, plainer text</summary>
 
 | Region | Clubs in 3.0.4 | Clubs in 3.0.5 | of which Fotobond |
 |---|--:|--:|--:|
@@ -50,23 +50,27 @@ USER-FACING BUG FIXES
 | 02 Friesland | 1 | 13 | 5 |
 | 03 Drenthe-Vechtdal | 18 | 20 | 6 |
 | 04 Transijssel | 2 | 12 | 4 |
-| 05 Twente | 2 | 12 | 9 |
+| 05 Twente | 2 | 13 | 9 |
 | 06 Gelderland Zuid | 36 | 44 | 13 |
 | 07 Utrecht-'t Gooi | 2 | 31 | 25 |
 | 08 Noord-Holland Noord | 1 | 12 | 7 |
 | 09 Kennemerland | 0 | 11 | 9 |
-| 10 Amsterdam | 1 | 9 | 4 |
-| 11 Zuid-Holland Noord | 1 | 21 | 13 |
+| 10 Amsterdam | 1 | 10 | 4 |
+| 11 Zuid-Holland Noord | 1 | 27 | 13 |
 | 12 Zuid-Holland Zuid | 1 | 20 | 16 |
 | 14 Zeeland | 0 | 12 | 0 |
-| 15 Brabant West | 0 | 48 | 31 |
-| 16 Brabant Oost | 79 | 86 | 29 |
-| 17 Limburg | 1 | 36 | 31 |
-| Belgium, province of Antwerp | 0 | 61 | N/A|
-| Belgium, elsewhere | 0 | 4 | N/A|
-| **Total** | **145** | **468** | **208** |
+| 15 Brabant West | 0 | 49 | 31 |
+| 16 Brabant Oost | 79 | 87 | 29 |
+| 17 Limburg | 1 | 37 | 32 |
+| Belgium, Antwerp | 0 | 77 | N/A |
+| Belgium, Brussels | 0 | 9 | N/A |
+| Belgium, East Flanders | 0 | 28 | N/A |
+| Belgium, Flemish Brabant | 0 | 32 | N/A |
+| Belgium, Limburg | 0 | 27 | N/A |
+| Belgium, West Flanders | 0 | 37 | N/A |
+| **Total** | **145** | **624** | **209** |
 
-Counted in the Level 1 files at the v3.0.4 tag and now. The Fotobond column includes the Persoonlijke Leden entries of afdelingen 03 and 16.
+Counted in the Level 1 files at the v3.0.4 tag and on 30 Nov 2026. Only active clubs count, and the template clubs are left out. The Fotobond column includes the Persoonlijke Leden entries of afdelingen 03 and 16.
 
 **Clubs added**
 
@@ -81,7 +85,7 @@ Afdeling Groningen, until now an empty placeholder, lists 6 clubs: Trefshot (Gro
 
 * `clubsBE.level1.json` (new), `clubsBE-Antwerpen.level1.json` (new), `root_.level1.json`
 A new Level 1 file for Belgian clubs, included from `root_.level1.json`, with 4 clubs from the same list: Fauna Flora Fotoclub Schoten, Renovat Foto (Sint-Truiden), CreaFoto (Wommelgem) and FotoDigiClub De Teut (Zonhoven). Bundled through the Data package's `Package.swift`. A fifth club, Koninklijke Fotoclub Argus Boom, was added from its entry on verenigingsloket.be, a sixth, Fotoclub In de lens (Kontich), from its own website, and a seventh, Fotokring FIDIFOK (Mol), from its own website too.
-`clubsBE.level1.json` now includes a second new file, `clubsBE-Antwerpen.level1.json`, for the member clubs of Fotogroep Antwerpen, the photo club federation for the province of Antwerp ([vdhamer/Photo-Club-Hub-Data#105](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/105)). It lists 61 clubs: 58 added from the federation's club list, 6 of them outside the province because they belong to this federation, plus CreaFoto, Fauna Flora Fotoclub Schoten and Fotokring FIDIFOK, which moved there from `clubsBE`. A move keeps a club's town and full name, so no data reset is needed. 12 of the added clubs have a `logbook` entry saying how their website or activity was checked: 7 list a lost domain in `badWebsites`, and 3 that show no activity since 2024 or earlier get a `"status"`: 1 `inactive` and 2 `possiblyInactive`. 2 entries on the list were left out: Apertura, with no town and no activity since 2022, and Pro Forma, a single photographer rather than a club. The new one is bundled through the Data package's `Package.swift` too.
+`clubsBE.level1.json` now includes a second new file, `clubsBE-Antwerpen.level1.json`, for the member clubs of Fotogroep Antwerpen, the photo club federation for the province of Antwerp ([vdhamer/Photo-Club-Hub-Data#105](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/105)). It started with 61 clubs: 58 added from the federation's club list, 6 of them outside the province because they belong to this federation, plus CreaFoto, Fauna Flora Fotoclub Schoten and Fotokring FIDIFOK, which moved there from `clubsBE`. A move keeps a club's town and full name, so no data reset is needed. 12 of the added clubs have a `logbook` entry saying how their website or activity was checked: 7 list a lost domain in `badWebsites`, and 3 that show no activity since 2024 or earlier get a `"status"`: 1 `inactive` and 2 `possiblyInactive`. 2 entries on the list were left out: Apertura, with no town and no activity since 2022, and Pro Forma, a single photographer rather than a club. The new one is bundled through the Data package's `Package.swift` too.
 
 * `clubsNL04`, `07`, `08`, `10`, `11`, `12`, `17`
 21 Dutch clubs added from the list of clubs using the Manders driehoek on mandersdriehoek.nl ([vdhamer/Photo-Club-Hub-Data#90](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/90)), 16 of them Fotobond clubs: 2 in NL04, 4 in NL07, 3 in NL08, 4 in NL10, 2 in NL11, 4 in NL12 and 2 in NL17.
@@ -103,6 +107,15 @@ Fotocafé Visual (Hapert) and Fotoclub Nepos Boxmeer (Sambeek), independent club
 
 * `clubsNL01`, `02`, `06`, `08`, `10`, `14`, `15`
 7 more independent clubs from a follow-up check of that search's unclear finds: Fotoblok050 (Groningen), Fotoclub 8-88 (Stiens), Werkgroep Fotografie IVN Ede, De ZesFotografen (Oosthuizen), De Online Fotoclub (Monnickendam), Sasse Fotokring (Sas van Gent) and Fotowerkgroep KNNV Tilburg.
+
+* `clubsBE-Antwerpen`, `clubsBE-Brussel`, `clubsBE-Limburg`, `clubsBE-OostVlaanderen`, `clubsBE-VlaamsBrabant`, `clubsBE-WestVlaanderen` (the last five are new)
+Belgium now has one Level 1 file for each Flemish province and one for Brussels, all included from `clubsBE.level1.json`, which no longer holds clubs itself. Clubs were added from the member list of the KAVF, the second federation in the province of Antwerp ([vdhamer/Photo-Club-Hub-Data#110](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/110)), and from club indexes for the rest of Flanders and Brussels ([vdhamer/Photo-Club-Hub-Data#120](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/120)). The clubs outside the province of Antwerp moved from the Antwerp file and from `clubsBE` to the file of their own province. As above, a move needs no data reset. The six files hold 228 clubs, of which 210 are active.
+
+* `clubsNL05`, `10`, `11`, `15`, `17`
+10 more clubs: Fotocollectief Dinkelshoot (Losser) in NL05, Almeerse Fotoclub (Almere) in NL10, Fotoclub Alphoto, Fotoclub Aquarijn and Fotoclub De Wielewaal (all Alphen aan den Rijn), Fotocollectief Van Blankenburg (Den Haag), Fotoclub WelZijn Krimpenerwaard Schoonhoven and Fotogroep Vlist (Stolwijk) in NL11, BeeldCollectief WestBrabant (Roosendaal) in NL15, and Fotokollektief ZENZR (Itteren) in NL17, which is a Fotobond club.
+
+* `clubsNL03`, `04`, `05`, `06`, `08`, `16`
+18 organizations listed with a `logbook` entry and a `"status"`, so that they stay hidden unless you ask for them ([vdhamer/Photo-Club-Hub-Data#91](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/91), [vdhamer/Photo-Club-Hub-Data#94](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/94)). They aren't in the counts above. 3 are `inactive`: Fotoclub VAFS (Sleen), Fotoclub de Betuwe (Meteren) and Fotoclub Texel. 13 are `possiblyInactive`: Fotoclub DigiDia and Fotoclub Lucide (both Apeldoorn), Fotocollectief Twello, Fotoclub Fisheye (Urk), Fotoclub Noordoostpolder (Emmeloord), Fotogroep Eninver '73 (Almelo), Fotogroep Arnhem, Fotogroep Anders (Ede), Fotoclub Heteren, Fotokring Meer Licht (Nijmegen), Fotoclub Velp, Fotoclub Blik (Zelhem) and Fotocollectief ISO 2016 (Den Bosch), which 3.0.4 had removed. 2 are `rejected`, and never shown: Kunstkring Voorst (Twello) and Fotocollectief Arnhem.
 
 **Other data changes**
 
@@ -128,7 +141,7 @@ The remark of Foto-videoclub DAF now says that, according to its website, its ac
 
 **Built and tested**
 
-* Built using v3.10.1 of the Photo Club Hub Data package ([release notes](https://github.com/vdhamer/Photo-Club-Hub-Data/releases/tag/v3.10.1)), which includes 3.8.0, 3.9.0 and 3.10.0. It also carries the bundled copies of the data files listed above.
+* Built using v3.10.1 of the Photo Club Hub Data package ([release notes](https://github.com/vdhamer/Photo-Club-Hub-Data/releases/tag/v3.10.1)), which includes 3.8.0, 3.9.0 and 3.10.0. It also carries bundled copies of the data files listed above, as they were on 24 Nov 2026. Clubs and files added after that, such as the five new Belgian files, are only in the online copies until the next Data release.
   * **3.10.0** replaces the new flag for "former" clubs and museums, before any release read it, with a log entry's `"status"` (`active`, `rejected`, `inactive` or `possiblyInactive`), `OrganizationStatus` and predicates for active and in-scope organizations ([Data#116](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/116)), which [#891](https://github.com/vdhamer/Photo-Club-Hub/issues/891) and [#892](https://github.com/vdhamer/Photo-Club-Hub/issues/892) build on. Its Core Data model `3_10_0` adds the status column.
   * **3.9.0** stores names, towns and Apple's towns with plain typography ([Data#100](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/100)), which changes the identity of a few organizations, so it carries this build's one-time reset key, `dataResetPending305b4670`. It gives the role line "Member of Club (Town)" the town in the uiLanguage ([Data#99](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/99)), which [#890](https://github.com/vdhamer/Photo-Club-Hub/issues/890) uses, and adds `minimumDataPackageVersion` to Level 1 headers ([Data#107](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/107)), which [#899](https://github.com/vdhamer/Photo-Club-Hub/issues/899) builds on. Its Core Data model `3_9_0` renames the removal flags to `obsolete` ([Data#39](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/39)); existing data migrates in place before the reset runs.
   * **3.8.0** adds log entries ([Data#91](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/91)) and `Organization.fullNameLocalizedTown(for:)` ([Data#88](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/88)), which [#890](https://github.com/vdhamer/Photo-Club-Hub/issues/890) uses. It brought two new packages, WebURL (`karwa/swift-url` 0.4.2) and `apple/swift-system` 1.8.1 ([Data#93](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/93)), and an additive Core Data model `3_8_0`.

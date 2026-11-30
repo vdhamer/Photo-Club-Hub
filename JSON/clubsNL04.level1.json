@@ -142,6 +142,29 @@
 
         {
             "idPlus": {
+                "town": "Emmeloord",
+                "fullName": "Fotoclub Noordoostpolder",
+                "nickName": "fcNoordoostpolder"
+            },
+            "coordinates": {
+                "latitude": 52.70742,
+                "longitude": 5.74173
+            },
+            "optional": {
+                "badWebsites": [ "https://www.fotoclubnop.nl/" ],
+                "logbook": [
+                    {
+                        "date": "2026-11-30",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Suggested on 30 Nov 2026. The domain fotoclubnop.nl does not resolve, and the .nl registry lists it as free. The latest working archived copy found is from May 2024, and no news after 2022 was found. A local newspaper article of about 2022, seen only through a search summary, said that 11 members were left of about 30. The club also called itself Fotoclub NOP. It wrote in 2018 that it had joined the Fotobond, in Transijssel (afdeling 04), so it is filed there. The building of its meeting venue, Cultuurbedrijf Noordoostpolder, was not established, so the pin is an exhibition venue: the Zorggebouw, Kometenlaan 1, where the club's site said it exhibited permanently.",
+                        "status": "possiblyInactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Epe",
                 "fullName": "Fotoclub A.F.V. Epe",
                 "nickName": "fcEpe"
