@@ -120,10 +120,9 @@ enum ScreenshotReadiness {
 
     /// Asks iOS for the current screen's orientation (see `screenshotOrientation(forInitialTab:)`).
     /// Called once per launch from `RootView`, when a window scene exists.
-    /// Neither `simctl` nor the RocketSim CLI can rotate a simulator, so the app turns itself.
-    /// That works on an iPhone and a folded iPhone Duo. iPadOS 26 and later refuse it ("The current windowing mode
-    /// does not allow for programmatic changes to interface orientation", also with Full Screen Apps), so on an iPad
-    /// `capture-screenshots.sh` asks for the iPad to be rotated by hand instead.
+    /// The app turns itself, which works on an iPhone and a folded iPhone Duo. iPadOS 26 and later refuse it ("The
+    /// current windowing mode does not allow for programmatic changes to interface orientation", also with Full Screen
+    /// Apps), so `capture-screenshots.sh` turns an iPad using `devicectl`.
     @MainActor
     static func applyScreenshotOrientation() {
         let initialTab = UserDefaults.standard.string(forKey: "initialTab") // launch argument, not persisted

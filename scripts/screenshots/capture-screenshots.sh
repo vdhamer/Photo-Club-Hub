@@ -23,12 +23,14 @@
 #   - The 10 screens of the App Store listing, in listing order (SCREENS, #880): four tab screens (#775),
 #     Portfolio and Readme sheet (#777), plus portfolios in landscape and portrait and two museum maps (#880).
 #     PortfolioViaPeople and Prelude are still supported by the app but left out of SCREENS.
-#   - Landscape (#880): on an iPad, LANDSCAPE_SCREENS are captured last, after a notification asking for the iPad to
-#     be rotated in Device Hub; an iPhone turns itself. Nobody there: they're captured in portrait after 10 minutes.
+#   - Landscape (#880): an iPhone and a folded iPhone Duo are turned by the app itself. The script turns an iPad, to
+#     landscape for LANDSCAPE_SCREENS and to portrait for all others, however the simulator was left before.
 #   - Content readiness (#776): instead of fixed sleeps, the app writes a marker file
 #     (Documents/screenshot-ready) once the launched screen's preset content is on screen;
 #     wait_until_ready() polls for it and fails the run on a per-screen timeout.
 #   - Tips (#776): `-suppressTips YES` keeps TipKit tips out of the captures.
+#   - Fresh images: every run starts by emptying the app's caches on the simulator, so that a photo replaced online
+#     is downloaded again.
 #   - iPhone Duo (#886): one run captures every screen twice, folded (outer display) into OUT_DIR/Folded and
 #     unfolded (inner display) into OUT_DIR/Open, each with its own JPGs and PNG subfolder. App Store Connect has a
 #     separate slot per display, so each folder fills one slot.
@@ -38,7 +40,7 @@
 # ---------------------------------------------------------------------------
 #   - RocketSim.app installed AND running (the CLI talks to the running app over IPC).
 #     The CLI binary ships inside the app bundle; this script locates it automatically.
-#   - Xcode command-line tools (`xcrun simctl`).
+#   - Xcode command-line tools (`xcrun simctl`, and `xcrun devicectl` to turn an iPad).
 #   - The app already built & installed on the target simulator, OR pass --build to have
 #     this script build+install it for you.
 #   - Written for macOS's stock bash 3.2 (no associative arrays / namerefs / mapfile).
@@ -156,14 +158,12 @@ APPEARANCES=(light)       # the App Store listing uses light mode (#880), except
 # Screens captured in dark mode whatever the round's appearance: a portfolio image on an upright phone gets wide
 # bars above and below it, which are white in light mode and drew the eye away from the photo (#880).
 DARK_SCREENS=(PortfolioLandscape PortfolioPortrait)
-# Screens that need the device in landscape. On an iPhone the app turns itself sideways for these. On an iPad,
-# iPadOS 26+ refuses that ("The current windowing mode does not allow for programmatic changes to interface
-# orientation", also with Full Screen Apps), so an iPad run captures them last, for all languages in one go, after
-# asking for the iPad to be rotated by hand in Device Hub (#880). Unattended, it captures them in portrait instead.
-# Neither simctl nor the RocketSim CLI can rotate a simulator yet; once https://github.com/AvdLee/RocketSimApp/issues/1219
-# adds a rotate command, the iPad can be turned from here and the manual step can go.
+# Screens that need the device in landscape. On an iPhone the app turns itself sideways for these. iPadOS 26+ refuses
+# that ("The current windowing mode does not allow for programmatic changes to interface orientation", also with Full
+# Screen Apps), so the script turns an iPad from outside (see set_ipad_orientation).
 LANDSCAPE_SCREENS=(PortfolioLandscape)
-LANDSCAPE_WAIT_TIMEOUT=600 # seconds to wait for the iPad to be rotated before capturing in portrait
+IPAD_LANDSCAPE="landscapeLeft" # devicectl's name for the landscape side that has the iPad's camera at the top
+ROTATE_TIMEOUT=30              # seconds for the iPad's screen to follow a rotation
 
 # The screens, in the order of the App Store listing (#880). Each file name starts with its position here
 # ("01_Maps_en_light.jpg"), so the files sort in listing order.
@@ -296,6 +296,7 @@ if ! /usr/bin/xcrun simctl help &>/dev/null; then
     exit 1
 fi
 SIMCTL=( /usr/bin/xcrun simctl )
+DEVICECTL=( /usr/bin/xcrun devicectl )
 
 RS="$(find_rocketsim || true)"
 if [[ -z "${RS}" ]]; then
@@ -388,7 +389,9 @@ latest_ios_runtime() {
               if (maj > bm || (maj == bm && min > bn)) { bm=maj; bn=min; best=$1" "$2 }
           } END { print best }'
 }
-if [[ -z "${PREFERRED_IOS_VERSION}" ]]; then
+if [[ "${UDID_FROM_FLAG}" -eq 1 ]]; then
+    : # --udid settles the runtime too; it's read from that simulator below
+elif [[ -z "${PREFERRED_IOS_VERSION}" ]]; then
     PREFERRED_IOS_VERSION="$(latest_ios_runtime)"
     [[ -z "${PREFERRED_IOS_VERSION}" ]] && { echo "ERROR: no iOS runtimes found." >&2; exit 1; }
     echo "Auto-detected runtime: ${PREFERRED_IOS_VERSION}"
@@ -454,6 +457,9 @@ if [[ "${UDID_FROM_FLAG}" -eq 1 ]]; then
         | sed -E 's/^[[:space:]]+(.+) \([0-9A-Fa-f-]{36}\).*/\1/' \
         | head -n1)"
     [[ -z "${PREFERRED_DEVICE}" ]] && PREFERRED_DEVICE="(unknown)"
+    # Its iOS version is the "-- iOS 27.2 --" header it is listed under.
+    PREFERRED_IOS_VERSION="$("${SIMCTL[@]}" list devices \
+        | awk -v udid="${UDID}" '/^-- /{runtime=$2" "$3; next} index($0, udid){print runtime}')"
 fi
 # RocketSim 16.7.1 frames the iPad Pro 13-inch (M5), but has no frame for the iPad Air 13-inch (M3 or M4)
 # ("No device bezel is available"), so the iPad set is made on the iPad Pro; both have a 2064 × 2752 screen.
@@ -462,6 +468,7 @@ fi
 # per posture; the outer one is the start value, as the Duo is folded first.
 # Expanded as ${SIMCTL_DISPLAY_ARGS[@]+...} below: macOS's bash 3.2 treats an empty array as unbound under set -u.
 SIMCTL_DISPLAY_ARGS=()
+IS_IPAD=0; [[ "${PREFERRED_DEVICE}" == iPad* ]] && IS_IPAD=1
 [[ "${PREFERRED_DEVICE}" == "iPhone Duo" ]] && SIMCTL_DISPLAY_ARGS=(--display=1)
 if [[ -n "${PREFERRED_IOS_VERSION}" ]]; then
     echo "Target simulator: ${PREFERRED_DEVICE:-'(explicit)'} / ${PREFERRED_IOS_VERSION} — ${UDID}"
@@ -581,9 +588,8 @@ if [[ "${PREFERRED_DEVICE}" == "iPhone Duo" ]]; then
     duo_set_posture closed   # folded for the warm-up launches, in case it was left open
     duo_wait_for_display 1
 fi
-# Show the device in a window: Device Hub since Xcode 27, Simulator.app before. Capturing doesn't need the window,
-# but rotating an iPad by hand does (see LANDSCAPE_SCREENS). Device Hub may still not list a simulator created with
-# simctl until it has been added there once.
+# Show the device in a window, to watch the run: Device Hub since Xcode 27, Simulator.app before. Capturing doesn't
+# need the window. Device Hub may still not list a simulator created with simctl until it has been added there once.
 DEV_DIR="$(cd "$(dirname "$(xcrun --find simctl)")/../.." && pwd)"
 if [[ -d "${DEV_DIR}/../Applications/DeviceHub.app" ]]; then
     open -a "${DEV_DIR}/../Applications/DeviceHub.app" --args -CurrentDeviceUDID "${UDID}" || true
@@ -742,6 +748,32 @@ dismiss_first_run_interruptions() {
     "${RS}" interact tap --label "Close" --type Button --timeout 1 --udid "${UDID}" >/dev/null 2>&1 || true
 }
 
+# Turns the iPad to a devicectl orientation and waits until its screen has followed, so that no capture catches it
+# halfway or still turned. The shape of a RocketSim picture shows that; without a usable RocketSim the script can only
+# wait a few seconds.
+set_ipad_orientation() {
+    local orientation="$1" probe w h shape waited=0
+    if ! "${DEVICECTL[@]}" device orientation set --device "${UDID}" "${orientation}" --quiet >/dev/null; then
+        echo "ERROR: 'devicectl' could not turn the iPad to ${orientation}." >&2
+        exit 1
+    fi
+    if [[ "${RS_BROKEN}" -eq 1 ]]; then sleep 5; return 0; fi
+    probe="$(mktemp -t orientation-probe)" # RocketSim writes PNG bytes; sips reads them whatever the extension
+    while [[ "${waited}" -lt "${ROTATE_TIMEOUT}" ]]; do
+        if "${RS}" screenshot --udid "${UDID}" --bezel none > "${probe}" 2>/dev/null; then
+            w="$(sips -g pixelWidth "${probe}" 2>/dev/null | awk '/pixelWidth/{print $2}')"
+            h="$(sips -g pixelHeight "${probe}" 2>/dev/null | awk '/pixelHeight/{print $2}')"
+            shape="portrait"; [[ "${w:-0}" -gt "${h:-0}" ]] && shape="landscape"
+            if [[ -n "${w}" && -n "${h}" && "${orientation}" == "${shape}"* ]]; then rm -f "${probe}"; return 0; fi
+        fi
+        sleep 1
+        waited=$((waited + 1))
+    done
+    rm -f "${probe}"
+    echo "ERROR: the iPad's screen did not turn to ${orientation} within ${ROTATE_TIMEOUT}s." >&2
+    exit 1
+}
+
 # Flatten a (possibly transparent) PNG onto a solid background color and encode as JPEG.
 # sips composites PNG transparency onto WHITE with no way to choose the matte color (its
 # --padColor only applies to added border pixels), so the flattening is done with a small
@@ -867,6 +899,18 @@ capture() {
 }
 
 # ---------------------------------------------------------------------------
+# Empty the app's caches, so that the captures show what is online now.
+#
+# A simulator keeps downloaded images between runs, and a club's web server specifies no expiry time for them, so the
+# app goes on using its copy for days. An iPad capture therefore still showed the 640 × 480 version of a photo hours
+# after it had been replaced by a 1024 × 768 version. Library/Caches holds both the app's own downloads and those
+# of the web view that shows portfolios. The settings and the Core Data store live elsewhere and are kept.
+# ---------------------------------------------------------------------------
+echo "Emptying the app's caches, so that the captures show the current online images..."
+"${SIMCTL[@]}" terminate "${UDID}" "${BUNDLE_ID}" 2>/dev/null || true
+rm -rf "${APP_DATA_CONTAINER:?}/Library/Caches/"*
+
+# ---------------------------------------------------------------------------
 # Warm-up launches (not captured).
 #
 # The first launch after an install, or on a fresh simulator, still imports most clubs while
@@ -878,11 +922,13 @@ capture() {
 # MapsMuseum3D gets one too: its readiness signal waits for a map snapshot, but a snapshot is flat and
 # doesn't fetch the 3D buildings the live map needs, so the first 3D capture once showed an empty grid.
 # An uncaptured 3D launch puts those tiles in MapKit's cache, as a later capture of the same view found them.
+# Clubs and People get one so that their thumbnails, gone with the caches, are downloaded again before the captures.
 # ---------------------------------------------------------------------------
-WARMUP_SETTLE=20   # seconds after readiness for the remaining clubs, or the 3D buildings, to load
+WARMUP_SETTLE=20   # seconds after readiness for the remaining clubs, thumbnails or 3D buildings to load
 WARMUP_TIMEOUT=150 # a cold 3D view took 72 s to become ready on the iPad, against 6 s once cached
-echo "Warm-up launches, so that the first captures don't race the first data import or the 3D tiles..."
-for warmup_screen in Maps MapsMuseum3D; do
+if [[ "${IS_IPAD}" -eq 1 ]]; then set_ipad_orientation portrait; fi # the simulator may have been left sideways
+echo "Warm-up launches, so that the first captures don't race the data import, the thumbnails or the 3D tiles..."
+for warmup_screen in Maps Clubs People MapsMuseum3D; do
     "${SIMCTL[@]}" terminate "${UDID}" "${BUNDLE_ID}" 2>/dev/null || true
     rm -f "${READY_MARKER}"
     "${SIMCTL[@]}" launch "${UDID}" "${BUNDLE_ID}" \
@@ -915,6 +961,13 @@ capture_screen() {
     "${SIMCTL[@]}" ui "${UDID}" appearance "${screen_appearance}"
     "${SIMCTL[@]}" terminate "${UDID}" "${BUNDLE_ID}" 2>/dev/null || true
     rm -f "${READY_MARKER}"   # the app also clears it at startup (belt and braces)
+    if [[ "${IS_IPAD}" -eq 1 ]]; then # other devices are turned by the app itself
+        local orientation="portrait" landscape_screen
+        for landscape_screen in "${LANDSCAPE_SCREENS[@]}"; do
+            [[ "${screen}" == "${landscape_screen}" ]] && orientation="${IPAD_LANDSCAPE}"
+        done
+        set_ipad_orientation "${orientation}"
+    fi
     # Prelude is the splash screen itself: launch it without -skipPrelude so it is visible.
     local skip_prelude_arg=(); [[ "${screen}" != Prelude ]] && skip_prelude_arg=(-skipPrelude YES)
     "${SIMCTL[@]}" launch "${UDID}" "${BUNDLE_ID}" \
@@ -935,37 +988,9 @@ capture_screen() {
     sleep "${SLEEP_BETWEEN_SCREENS}"
 }
 
-# Shows a macOS notification as well as a line in the log, for the one moment a run needs a person.
-notify() {
-    echo ">>> $1"
-    printf '\a'
-    osascript -e "display notification \"$1\" with title \"capture-screenshots.sh\"" >/dev/null 2>&1 || true
-}
-
-# Waits until RocketSim delivers a picture wider than it is tall, i.e. until the device has been rotated.
-# Returns non-zero after LANDSCAPE_WAIT_TIMEOUT seconds.
-wait_for_landscape() {
-    local probe w h waited=0
-    probe="$(mktemp -t landscape-probe)" # RocketSim writes PNG bytes; sips reads them whatever the extension
-    while [[ "${waited}" -lt "${LANDSCAPE_WAIT_TIMEOUT}" ]]; do
-        if "${RS}" screenshot --udid "${UDID}" --bezel none > "${probe}" 2>/dev/null; then
-            w="$(sips -g pixelWidth "${probe}" 2>/dev/null | awk '/pixelWidth/{print $2}')"
-            h="$(sips -g pixelHeight "${probe}" 2>/dev/null | awk '/pixelHeight/{print $2}')"
-            if [[ -n "${w}" && -n "${h}" && "${w}" -gt "${h}" ]]; then rm -f "${probe}"; return 0; fi
-        fi
-        sleep 3
-        waited=$((waited + 3))
-    done
-    rm -f "${probe}"
-    return 1
-}
-
-# On an iPad and an iPhone Duo, landscape screens wait until the end (see LANDSCAPE_SCREENS), as
-# "lang|appearance|screen|position". The iPad needs rotating by hand. The Duo turns itself, but once sideways it
-# stayed sideways for some of the following launches (NL 09 and 10 on 13 Oct), so it goes last there as well.
-IS_IPAD=0; [[ "${PREFERRED_DEVICE}" == iPad* ]] && IS_IPAD=1
-DEFER_LANDSCAPE="${IS_IPAD}"; [[ "${PREFERRED_DEVICE}" == "iPhone Duo" ]] && DEFER_LANDSCAPE=1
-LANDSCAPE_FALLBACK=0
+# On an iPhone Duo, landscape screens wait until the end of each pass, as "lang|appearance|screen|position". The Duo
+# turns itself, but once sideways it stayed sideways for some of the following launches (NL 09 and 10 on 13 Oct).
+DEFER_LANDSCAPE=0; [[ "${PREFERRED_DEVICE}" == "iPhone Duo" ]] && DEFER_LANDSCAPE=1
 # One pass for most devices; the iPhone Duo makes two, folded and then open, each into its own folder.
 PASSES=(single); [[ "${PREFERRED_DEVICE}" == "iPhone Duo" ]] && PASSES=(closed open)
 for pass in "${PASSES[@]}"; do
@@ -994,22 +1019,10 @@ for pass in "${PASSES[@]}"; do
     done
 
     if [[ "${#DEFERRED[@]}" -gt 0 ]]; then
-        if [[ "${IS_IPAD}" -eq 1 ]]; then
-            notify "Rotate the iPad to landscape in Device Hub (${#DEFERRED[@]} landscape screenshots left)."
-            if wait_for_landscape; then
-                echo "iPad is in landscape."
-            else
-                echo "WARNING: iPad not rotated within ${LANDSCAPE_WAIT_TIMEOUT}s; capturing the landscape screens in portrait." >&2
-                LANDSCAPE_FALLBACK=1
-            fi
-        fi
         for item in "${DEFERRED[@]}"; do
             IFS='|' read -r lang appearance screen position <<< "${item}"
             capture_screen "${lang}" "${appearance}" "${screen}" "${position}"
         done
-        if [[ "${IS_IPAD}" -eq 1 && "${LANDSCAPE_FALLBACK}" -eq 0 ]]; then
-            notify "Landscape screenshots done: you can rotate the iPad back to portrait."
-        fi
     fi
 done
 
@@ -1024,9 +1037,6 @@ if [[ "${KEEP_BOOTED}" -eq 0 ]]; then
     "${SIMCTL[@]}" shutdown "${UDID}" || true
 fi
 
-if [[ "${LANDSCAPE_FALLBACK}" -eq 1 ]]; then
-    echo "WARNING: the landscape screens (${LANDSCAPE_SCREENS[*]}) were captured in portrait: nobody rotated the iPad." >&2
-fi
 if [[ "${UNFRAMED_COUNT}" -gt 0 ]]; then
     echo "WARNING: ${UNFRAMED_COUNT} screenshot(s) were captured WITHOUT a device bezel" >&2
     echo "         (simctl fallback because RocketSim was not usable)." >&2
