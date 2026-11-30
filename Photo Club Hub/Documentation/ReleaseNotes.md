@@ -87,7 +87,7 @@ A new Level 1 file for Belgian clubs, included from `root_.level1.json`, with 4 
 21 Dutch clubs added from the list of clubs using the Manders driehoek on mandersdriehoek.nl ([vdhamer/Photo-Club-Hub-Data#90](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/90)), 16 of them Fotobond clubs: 2 in NL04, 4 in NL07, 3 in NL08, 4 in NL10, 2 in NL11, 4 in NL12 and 2 in NL17.
 
 * `clubsNL16.level1.json`
-Fotocafé Visual (Hapert), an independent club, added.
+Fotocafé Visual (Hapert) and Fotoclub Nepos Boxmeer (Sambeek), independent clubs, added.
 
 * `clubsNL01`, `02`, `09`, `17`
 4 clubs found by the second dry run of the rule-based club-list generator ([vdhamer/Photo-Club-Hub-Data#81](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/81)), 2 of them Fotobond clubs: Fotoclub Objectief (Ten Boer) in NL01, Fotoclub Objectief Hurdegaryp in NL02, AFV Objectief (Hoofddorp) in NL09 and Fotoclub Venray in NL17.

@@ -214,8 +214,8 @@
                 "nickName": "LFC"
             },
             "coordinates": {
-                "latitude": 52.51546,
-                "longitude": 5.52606
+                "latitude": 52.50040,
+                "longitude": 5.48501
             },
             "optional": {
                 "website": "https://lfc.nl/",
@@ -223,11 +223,18 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Presents photos from its club competitions in the `Spetter en Spatter` swimming pool, with a new selection every six months."
+                        "value": "Presents photos from its club competitions in the \"Spetter en Spatter\" swimming pool, with a new selection every six months."
                     },
                     {
                         "language": "NL",
-                        "value": "Toont foto's uit de clubwedstrijden in zwembad `Spetter en Spatter`, met elk half jaar een nieuwe selectie."
+                        "value": "Toont foto's uit de clubwedstrijden in zwembad \"Spetter en Spatter\", met elk half jaar een nieuwe selectie."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-11-30",
+                        "author": "list maintainer",
+                        "text": "Facebook page, linked from lfc.nl: https://www.facebook.com/LelystadseFotoclub/. Moved the pin from the exhibition venue (Kraaienhof 2) to the meeting venue, given on lfc.nl as Kamp 28-49."
                     }
                 ]
             }

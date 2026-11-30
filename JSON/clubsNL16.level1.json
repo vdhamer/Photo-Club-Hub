@@ -1740,6 +1740,32 @@
 
         {
             "idPlus": {
+                "town": "Sambeek",
+                "fullName": "Fotoclub Nepos Boxmeer",
+                "nickName": "fcNepos"
+            },
+            "coordinates": {
+                "latitude": 51.63550,
+                "longitude": 5.96507
+            },
+            "optional": {
+                "website": "https://www.fotoclubnepos.nl/",
+                "level2URL": "https://www.example.com/fcNepos.level2.json",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Some photo themes have come from a lucky dip, with each member drawing a slip naming the theme to photograph. The name NePos stands for negative and positive, dating from film days."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Sommige fotothema's kwamen uit een grabbelton, waarbij ieder lid een lotje trok met daarop het thema om in beeld te brengen. De naam NePos staat voor negatief en positief, uit de analoge tijd."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Schijndel",
                 "fullName": "Fotoclub Schijndel",
                 "nickName": "fcSchijndel"
