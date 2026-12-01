@@ -1218,7 +1218,7 @@
             "idPlus": {
                 "town": "Mechelen",
                 "fullName": "Koninklijke Mechelse Fotokring",
-                "nickName": "kmfMechelen"
+                "nickName": "fkMechelen"
             },
             "coordinates": {
                 "latitude": 51.02794,
@@ -1235,6 +1235,13 @@
                     {
                         "language": "NL",
                         "value": "Leent leden een kleurkalibrator uit, zodat hun schermen kloppen voor de digitale clubwedstrijden."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-01",
+                        "author": "list maintainer",
+                        "text": "Seen on 1 Dec 2026: the agenda on kmf-foto.be announces a special general meeting on 14 Dec 2026 about the club's further operation, provided that new board members come forward, and a statutory general meeting on 18 Jan 2027. The club is active until we hear otherwise. Check its website again after 14 Dec 2026."
                     }
                 ]
             }
