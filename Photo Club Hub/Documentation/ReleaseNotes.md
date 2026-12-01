@@ -1,4 +1,12 @@
-### 3.0.5 (GitHub commit ???????, build 4670) ??-11-2026
+### 3.0.6 (GitHub commit ???????, build 4671) ??-12-2026
+
+KNOWN ISSUES IN 3.0.5, PLANNED FOR 3.0.6
+
+- **The app can stop responding while data is loading.** If you unlock a map, or search on the Maps tab, while the data is still loading, the app can stop responding for a minute or longer. It recovers by itself once the data has loaded. ([#906](https://github.com/vdhamer/Photo-Club-Hub/issues/906), [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901))
+
+---------------------------------------------------------------------------
+
+### 3.0.5 (GitHub commit 6094ec6f, build 4670) 30-11-2026
 
 IN SHORT
 
