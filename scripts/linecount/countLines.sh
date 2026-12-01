@@ -123,7 +123,9 @@ DATE="$(date +%F)"                                  # YYYY-MM-DD
 # --- configuration -----------------------------------------------------------
 CSV="$SCRIPT_DIR/LineCount.csv"
 TESTS_DIR="$REPO_ROOT/Tests"                       # where @Test macros live
-EXCLUDE_DIRS=".build,DerivedData,Pods,.git"        # cloc --exclude-dir list
+# cloc --exclude-dir list. "worktrees" skips .claude/worktrees/, where each worktree
+# is another full copy of this repo's Swift files.
+EXCLUDE_DIRS=".build,DerivedData,Pods,.git,worktrees"
 GH="/opt/homebrew/bin/gh"                          # GitHub CLI (optional)
 GH_OWNER="vdhamer"
 GH_REPO="Photo-Club-Hub"
