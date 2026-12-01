@@ -866,7 +866,7 @@
             "idPlus": {
                 "town": "Veurne",
                 "fullName": "Koninklijke Fotoclub Westhoek Veurne",
-                "nickName": "kfcWesthoek"
+                "nickName": "fcWesthoek"
             },
             "coordinates": {
                 "latitude": 51.07259,
@@ -874,7 +874,7 @@
             },
             "optional": {
                 "website": "https://www.fotoclubwesthoek.eu",
-                "level2URL": "https://www.example.com/kfcWesthoek.level2.json",
+                "level2URL": "https://www.example.com/fcWesthoek.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1076,7 +1076,7 @@
             "idPlus": {
                 "town": "Zwevegem",
                 "fullName": "Koninklijke Sobeka Fotoclub",
-                "nickName": "kfcSobeka"
+                "nickName": "fcSobeka"
             },
             "coordinates": {
                 "latitude": 50.81664,
@@ -1084,7 +1084,7 @@
             },
             "optional": {
                 "website": "http://www.sobekafotoclub.be",
-                "level2URL": "https://www.example.com/kfcSobeka.level2.json",
+                "level2URL": "https://www.example.com/fcSobeka.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1135,7 +1135,7 @@
             "idPlus": {
                 "town": "Zwevezele",
                 "fullName": "Koninklijke Fotokring Argos",
-                "nickName": "kfArgos"
+                "nickName": "fkArgos"
             },
             "coordinates": {
                 "latitude": 51.03820,
@@ -1143,7 +1143,7 @@
             },
             "optional": {
                 "website": "https://www.fotokringargos.be",
-                "level2URL": "https://www.example.com/kfArgos.level2.json",
+                "level2URL": "https://www.example.com/fkArgos.level2.json",
                 "remark": [
                     {
                         "language": "EN",

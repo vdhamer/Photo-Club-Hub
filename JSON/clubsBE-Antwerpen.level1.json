@@ -387,7 +387,7 @@
             "idPlus": {
                 "town": "Brasschaat",
                 "fullName": "Koninklijke Fotokring Brafodia",
-                "nickName": "kfBrafodia"
+                "nickName": "fkBrafodia"
             },
             "coordinates": {
                 "latitude": 51.32328,
@@ -395,7 +395,7 @@
             },
             "optional": {
                 "website": "http://www.brafodia.be",
-                "level2URL": "https://www.example.com/kfBrafodia.level2.json",
+                "level2URL": "https://www.example.com/fkBrafodia.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -680,7 +680,7 @@
             "idPlus": {
                 "town": "Hemiksem",
                 "fullName": "Koninklijke Fotokring Licht & Schaduw",
-                "nickName": "kfLichtEnSchaduw"
+                "nickName": "fkLichtEnSchaduw"
             },
             "coordinates": {
                 "latitude": 51.13842,
@@ -688,7 +688,7 @@
             },
             "optional": {
                 "website": "https://lichtenschaduw.be",
-                "level2URL": "https://www.example.com/kfLichtEnSchaduw.level2.json",
+                "level2URL": "https://www.example.com/fkLichtEnSchaduw.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1226,7 +1226,7 @@
             },
             "optional": {
                 "website": "https://www.kmf-foto.be",
-                "level2URL": "https://www.example.com/kmfMechelen.level2.json",
+                "level2URL": "https://www.example.com/fkMechelen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1326,7 +1326,7 @@
             "idPlus": {
                 "town": "Merksem",
                 "fullName": "Koninklijke Fotoclub Merksem",
-                "nickName": "kfcMerksem"
+                "nickName": "fcMerksem"
             },
             "coordinates": {
                 "latitude": 51.24389,
@@ -1334,7 +1334,7 @@
             },
             "optional": {
                 "website": "http://kfmfoto.be",
-                "level2URL": "https://www.example.com/kfcMerksem.level2.json",
+                "level2URL": "https://www.example.com/fcMerksem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1660,7 +1660,7 @@
             "idPlus": {
                 "town": "Schelle",
                 "fullName": "Koninklijke Fotogroep Dafofi",
-                "nickName": "kfgDafofi"
+                "nickName": "fgDafofi"
             },
             "coordinates": {
                 "latitude": 51.12871,
@@ -1668,7 +1668,7 @@
             },
             "optional": {
                 "website": "http://www.dafofi.be",
-                "level2URL": "https://www.example.com/kfgDafofi.level2.json",
+                "level2URL": "https://www.example.com/fgDafofi.level2.json",
                 "remark": [
                     {
                         "language": "EN",

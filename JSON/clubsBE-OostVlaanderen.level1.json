@@ -89,7 +89,7 @@
             "idPlus": {
                 "town": "Evergem",
                 "fullName": "Koninklijke Fotoclub Cultuursmakers Evergem",
-                "nickName": "kfcEvergem"
+                "nickName": "fcEvergem"
             },
             "coordinates": {
                 "latitude": 51.11737,
@@ -98,7 +98,7 @@
             "optional": {
                 "website": "https://koninklijkefotoclubevergem.cultuursmakers.be",
                 "badWebsites": [ "http://www.fotoclub-evergem.be" ],
-                "level2URL": "https://www.example.com/kfcEvergem.level2.json",
+                "level2URL": "https://www.example.com/fcEvergem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -208,7 +208,7 @@
             "idPlus": {
                 "town": "Gent",
                 "fullName": "Koninklijke Fotokring Lux Nova",
-                "nickName": "kfLuxNova"
+                "nickName": "fkLuxNova"
             },
             "coordinates": {
                 "latitude": 51.05725,
@@ -216,7 +216,7 @@
             },
             "optional": {
                 "website": "https://www.luxnova.be",
-                "level2URL": "https://www.example.com/kfLuxNova.level2.json",
+                "level2URL": "https://www.example.com/fkLuxNova.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -492,7 +492,7 @@
             "idPlus": {
                 "town": "Ninove",
                 "fullName": "Koninklijke Fotokring Focus Ninove",
-                "nickName": "kfFocusNinove"
+                "nickName": "fkFocusNinove"
             },
             "coordinates": {
                 "latitude": 50.79973,
@@ -500,7 +500,7 @@
             },
             "optional": {
                 "website": "https://www.focusninove.be",
-                "level2URL": "https://www.example.com/kfFocusNinove.level2.json",
+                "level2URL": "https://www.example.com/fkFocusNinove.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -655,7 +655,7 @@
             "idPlus": {
                 "town": "Sint-Niklaas",
                 "fullName": "Koninklijke Fotogroep Waasland",
-                "nickName": "kfgWaasland"
+                "nickName": "fgWaasland"
             },
             "coordinates": {
                 "latitude": 51.16330,
@@ -663,7 +663,7 @@
             },
             "optional": {
                 "website": "https://www.fotogroepwaasland.be",
-                "level2URL": "https://www.example.com/kfgWaasland.level2.json",
+                "level2URL": "https://www.example.com/fgWaasland.level2.json",
                 "remark": [
                     {
                         "language": "EN",

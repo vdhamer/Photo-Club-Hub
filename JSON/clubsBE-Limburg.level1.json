@@ -11,14 +11,14 @@
             "idPlus": {
                 "town": "Beringen",
                 "fullName": "Koninklijke Fotoclub Beringen",
-                "nickName": "kfcBeringen"
+                "nickName": "fcBeringen"
             },
             "coordinates": {
                 "latitude": 51.04896,
                 "longitude": 5.22669
             },
             "optional": {
-                "level2URL": "https://www.example.com/kfcBeringen.level2.json",
+                "level2URL": "https://www.example.com/fcBeringen.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -246,14 +246,14 @@
             "idPlus": {
                 "town": "Ham",
                 "fullName": "Koninklijke Foto en Digiclub Ham",
-                "nickName": "kfdHam"
+                "nickName": "fdHam"
             },
             "coordinates": {
                 "latitude": 51.10409,
                 "longitude": 5.17692
             },
             "optional": {
-                "level2URL": "https://www.example.com/kfdHam.level2.json",
+                "level2URL": "https://www.example.com/fdHam.level2.json",
                 "remark": [
                     {
                         "language": "EN",
