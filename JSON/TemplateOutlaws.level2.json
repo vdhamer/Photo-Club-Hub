@@ -26,7 +26,8 @@
             },
             "optional": {
                 "photographerImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/BonnieParkerCigar1933.jpg/500px-BonnieParkerCigar1933.jpg",
-                "featuredImage": "https://picsum.photos/200"
+                "featuredImage": "https://picsum.photos/200",
+                "expertises": [ "Landscape" ]
             }
         },
 
@@ -38,7 +39,8 @@
             },
             "optional": {
                 "photographerImage": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Clyde_Champion_Barrow_Mug_Shot_-_Dallas_6048.jpg/500px-Clyde_Champion_Barrow_Mug_Shot_-_Dallas_6048.jpg",
-                "featuredImage": "https://picsum.photos/200"
+                "featuredImage": "https://picsum.photos/200",
+                "expertises": [ "Motorsport" ]
             }
         },
 
