@@ -1171,13 +1171,13 @@
         }
       }
     },
-    "Show aspiring members" : {
+    "Show prospective members" : {
       "comment" : "Label of toggle in Settings",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show aspiring members"
+            "value" : "Show prospective members"
           }
         },
         "nl" : {

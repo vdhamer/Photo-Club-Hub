@@ -50,7 +50,7 @@ struct SettingsViewMembersSection: View {
                     .foregroundColor(.clubsColor)
                     .opacity(settings.showAspiringMembers ? 1 : 0)
                     .accessibilityHidden(true)
-                Toggle(String(localized: "Show aspiring members",
+                Toggle(String(localized: "Show prospective members",
                               table: "PhotoClubHub.SwiftUI",
                               comment: "Label of toggle in Settings"),
                        isOn: $settings.showAspiringMembers.animation())
