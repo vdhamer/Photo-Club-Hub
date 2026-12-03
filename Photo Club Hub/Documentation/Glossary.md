@@ -61,8 +61,13 @@ and into the topic's table, in the topic's logical order.
 
 ### Member and photographer
 
-- Photographer
-- Member
+| Term | Meaning | Dutch | JSON | Swift |
+|---|---|---|---|---|
+| <a id="photographer"></a>Photographer | A person in the data, listed once, however many clubs they belong to. | fotograaf | `name` of a member entry | `Photographer` |
+| <a id="member"></a>Member | One photographer's membership of one club, with its own portfolio, roles and status. Not: Photographer. | lid | an entry in `"members"` | `MemberPortfolio` |
+
+#### Still to define
+
 - Membership
 - Member portfolio
 - Former member
@@ -110,12 +115,17 @@ and into the topic's table, in the topic's logical order.
 
 ### App and website
 
+| Term | Meaning | Dutch | JSON | Swift |
+|---|---|---|---|---|
+| <a id="people-tab"></a>People tab | The tab listing photographers; "people" is not a separate concept. | Personen | – | – |
+
+#### Still to define
+
 - Photo Club Hub (Fotoclub Hub)
 - Photo Club Hub HTML
 - Tab and screen
 - Maps tab
 - Clubs tab
-- People tab
 - Settings tab
 - Expertise page
 - Club page
