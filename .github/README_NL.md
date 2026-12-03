@@ -1270,7 +1270,7 @@ die de taken weergeven die zij in de fotoclub vervullen. Een `Member` kan meerde
 `PhotoClub` hebben (bijvoorbeeld iemand die zowel `isSecretary` als `isAdmin` is).</p>
 
 Leden hebben ook een status, met als impliciete standaard het `isCurrent`-lidmaatschap.
-Expliciete statuswaarden zijn onder meer `isFormer`, `isAspiring`, `isHonorary` en `isMentor`.</p>
+Expliciete statuswaarden zijn onder meer `isFormerMember`, `isProspectiveMember`, `isHonoraryMember`, `isMentor` en `isDeceased`.</p>
 
 `Portfolio` representeert het werk van één `Photographer` in de context van één `PhotoClub`.
 Een `Portfolio` bevat `Images` (de lijst wordt nog niet in de database opgeslagen). 

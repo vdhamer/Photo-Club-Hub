@@ -1266,7 +1266,7 @@ representing the tasks they perform in the photo club. A `Member` may have multi
 `PhotoClub` (e.g., someone is both `isSecretary` and `isAdmin`).</p>
 
 Members also have a status, the implicit default being `isCurrent` membership.
-Explicit status values include `isFormer`, `isAspiring`, `isHonorary` and `isMentor`.</p>
+Explicit status values include `isFormerMember`, `isProspectiveMember`, `isHonoraryMember`, `isMentor` and `isDeceased`.</p>
 
 `Portfolio` represents the work of one `Photographer` in the context of one `PhotoClub`.
 A `Portfolio` contains `Images` (the list is not stored in the database yet). 
