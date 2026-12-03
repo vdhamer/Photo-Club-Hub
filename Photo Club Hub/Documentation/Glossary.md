@@ -1,0 +1,122 @@
+## Glossary
+
+This page fixes what the words used for Photo Club Hub concepts mean, in English and in Dutch.
+It is the one place where a term is defined: other documents, release notes and code comments link here instead of
+explaining the term again.
+
+The data model fixes names, but not what a reader should understand by them. "Rejected" is a precise status value,
+yet it tells a reader nothing until someone explains it. Translations need the same anchor: the app, the website and
+the review pages should all use one agreed Dutch term per concept.
+
+### What an entry holds
+
+Each topic has one table, with one row per defined term, so the whole glossary stays short enough to print.
+
+- **Term:** the word as readers meet it. The broader term it belongs to follows in italics, for example
+  *Rejected (status)*, and a parent comes before its parts. Each term carries an invisible anchor, so other documents
+  can link to it (for example `Glossary.md#rejected`).
+- **Meaning:** at most 15 words, in plain language. A term that needs more is probably two concepts. A nearby term
+  that means something else gets a short closing sentence: "Not: Inactive."
+- **Dutch:** the agreed Dutch term, as used in the app and on the website.
+- **JSON:** the key or value a maintainer types into a JSON file, where there is one.
+- **Swift:** the name in the code, where there is one. A parent row names the type (`OrganizationStatus`), and its
+  parts give only the case (`.active`). Both columns are filled in on every row, so a mismatch between the two names
+  is visible side by side.
+
+### Adding terms
+
+The list below is a starting point, not a complete list. Add a term when a document, a release note or a
+conversation needs it explained. Only concepts belong here, not plumbing: a reader should meet the term in the app,
+on the website, in a JSON file or in a maintainer guide.
+
+New terms go into the "Still to define" list of their topic. Once a term has a definition, it moves out of that list
+and into the topic's table, in the topic's logical order.
+
+## Terms
+
+### Organization
+
+| Term | Meaning | Dutch | JSON | Swift |
+|---|---|---|---|---|
+| <a id="organization-status"></a>Organization status | Whether a club or museum still counts as running, judged by the maintainers. Not: Member status. | status (proposal) | `"status"` in the last log entry that has one | `OrganizationStatus` |
+| <a id="active"></a>Active *(status)* | A club or museum that is running, or has no log entry saying otherwise. A paused club stays active. | actief | `"active"`, or none | `.active` |
+| <a id="inactive"></a>Inactive *(status)* | A club or museum that we are convinced has stopped, usually confirmed by a source. Not: Possibly inactive. | niet meer actief | `"inactive"` | `.inactive` |
+| <a id="possibly-inactive"></a>Possibly inactive *(status)* | A club or museum with clear signs that it may have stopped, but no confirmation. Not: Inactive. | mogelijk niet meer actief | `"possiblyInactive"` | `.possiblyInactive` |
+| <a id="rejected"></a>Rejected *(status)* | Looks like a photo club, but a maintainer decided it does not count as one. Not: Inactive. | afgewezen (proposal, never shown to users) | `"rejected"` | `.rejected` |
+
+#### Still to define
+
+- Organization
+- Club
+- Museum (includes photo galleries)
+- Template club
+- Town
+- Full name
+- Nickname
+- Pin (map location)
+- Remark
+- Website
+- Bad website
+- Log entry (logbook)
+
+### Member and photographer
+
+- Photographer
+- Member
+- Membership
+- Member portfolio
+- Former member
+- Deceased
+- Prospective member
+- Honorary member
+- Mentor (coach)
+- Chairman
+- Vice-chairman
+- Secretary
+- Treasurer
+- Admin
+- Other role
+- Featured image
+- Photographer image
+
+### Expertise
+
+- Expertise
+- Expertise tag
+- Supported expertise
+- Unsupported expertise
+
+### Data file and loading
+
+- Level 0
+- Level 1
+- Level 2
+- Level 3
+- Include
+- Root file (`root_`)
+- Live copy and bundled copy (fallback)
+- Data reset
+- Pull-to-refresh
+- Obsolete (record no longer in the data)
+
+### Fotobond and person involved
+
+- Fotobond
+- Afdeling
+- Fotobond number
+- List maintainer
+- Afdeling contact
+- Club contact
+
+### App and website
+
+- Photo Club Hub (Fotoclub Hub)
+- Photo Club Hub HTML
+- Tab and screen
+- Maps tab
+- Clubs tab
+- People tab
+- Settings tab
+- Expertise page
+- Club page
+- Review page

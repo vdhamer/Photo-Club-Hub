@@ -233,6 +233,7 @@
 		37DA83883037850C0064E3AA /* PhotoClubHubApp+Versioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoClubHubApp+Versioning.swift"; sourceTree = "<group>"; };
 		37DB78372FB73C62007AC405 /* FilteredMemberPortfoliosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilteredMemberPortfoliosView.swift; sourceTree = "<group>"; };
 		37DB78392FB74854007AC405 /* MemberPortfolioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberPortfolioView.swift; sourceTree = "<group>"; };
+		37E483E830C0E2EF00627E47 /* Glossary.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Glossary.md; sourceTree = "<group>"; };
 		37E5BFB53012AA71006DA25D /* People_EN_Light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = People_EN_Light.jpg; sourceTree = "<group>"; };
 		37E5BFB63012AA71006DA25D /* People_NL_Light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = People_NL_Light.jpg; sourceTree = "<group>"; };
 		37E818B32EEDE61900BF5518 /* GitHub_bestandsbeheer_NL.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = GitHub_bestandsbeheer_NL.md; sourceTree = "<group>"; };
@@ -754,6 +755,7 @@
 		D0831A48277F736C0049AB84 /* Documentation */ = {
 			isa = PBXGroup;
 			children = (
+				37E483E830C0E2EF00627E47 /* Glossary.md */,
 				D0831A4B277F736C0049AB84 /* ReleaseNotes.md */,
 				375690E63058A29F000E0F27 /* JuiceBoxPortfolioSetup.md */,
 				376E811E3027448C00996745 /* ReleaseProcess.md */,
