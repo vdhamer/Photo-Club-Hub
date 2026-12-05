@@ -45,6 +45,7 @@ struct FilteredPhotographerView2627: View {
 
     private let isDeletePhotographersPermitted = true // enable/disable .onDelete() functionality for this screen
     let searchText: Binding<String>
+    @ObservedObject private var settingsModel = SettingsViewModel.shared // the template switch also applies here (#900)
     let wkWebView: WKWebView
     /// Set by tapping a caption or chevron; the screen-level view owns the navigationDestination(item:).
     /// Navigation destinations may not be declared inside lazy containers (List rows, LazyVStack).
@@ -164,9 +165,11 @@ struct FilteredPhotographerView2627: View {
     }
 
     // Leaves out rows that pull-to-refresh has just deleted (their relationships are already nullified, so
-    // rendering them trips the accessors, issue #802) and photographers who only belong to rejected organizations.
+    // rendering them trips the accessors, issue #802) and photographers who only belong to rejected organizations,
+    // or to template organizations while those are switched off (#900).
     private var shownPhotographers: [Photographer] {
-        fetchedPhotographers.filter { $0.isShownOnPeopleTab }
+        let showingTemplates = settingsModel.settings.showTemplateOrganizations
+        return fetchedPhotographers.filter { $0.isShownOnPeopleTab(showingTemplates: showingTemplates) }
     }
 
     private var filteredPhotographers: [Photographer] {
