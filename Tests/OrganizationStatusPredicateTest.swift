@@ -15,7 +15,7 @@ import Photo_Club_Hub_Data // for PersistenceController, Organization, Organizat
 // must agree, so each test of the settings checks both.
 @Suite("Settings hide inactive and rejected organizations")
 @MainActor
-struct OrganizationStatusPredicateTests {
+struct createTemplateClubs {
 
     private let context = PersistenceController(inMemory: true).container.viewContext
 
@@ -87,6 +87,48 @@ struct OrganizationStatusPredicateTests {
         #expect(shown.members == ["active", "inactive", "possiblyInactive"])
     }
 
+    /// Adds two template clubs (#900), each with one current member whose family name is the club's name:
+    /// "template" (active) and "inactiveTemplate" (stopped, so it has two traits).
+    private func createTemplateClubs() throws {
+        for (name, status) in [("template", OrganizationStatus.active),
+                               ("inactiveTemplate", .inactive)] {
+            let organization = Organization.findCreateUpdate(
+                context: context,
+                organizationTypeEnum: OrganizationTypeEnum.club,
+                idPlus: OrganizationIdPlus(fullName: name, town: "Testtown", nickname: name)
+            )
+            organization.status_ = status.rawValue
+            organization.isTemplate = true // all these clubs are template clubs
+            let photographer = Photographer.findCreateUpdate(
+                context: context,
+                personName: PersonName(givenName: "Jan", infixName: "", familyName: name)
+            )
+            _ = MemberPortfolio.findCreateUpdate(bgContext: context, organization: organization,
+                                                 photographer: photographer)
+        }
+        try context.save()
+    }
+
+    // An organization is shown if it has at least one trait that a switch shows (Data#111), so the template club that
+    // stopped is shown with either switch on.
+    @Test("Template clubs and their members follow their own switch", arguments: [
+        (showInactive: false, showTemplates: false, expected: ["active"]),
+        (showInactive: false, showTemplates: true, expected: ["active", "template", "inactiveTemplate"]),
+        (showInactive: true, showTemplates: false,
+            expected: ["active", "inactive", "possiblyInactive", "inactiveTemplate"]),
+        (showInactive: true, showTemplates: true,
+            expected: ["active", "inactive", "possiblyInactive", "template", "inactiveTemplate"])
+    ])
+    func templateClubs(showInactive: Bool, showTemplates: Bool, expected: [String]) throws {
+        try createClubs()
+        try createTemplateClubs()
+        var settings = settings(showInactive: showInactive, allTypesShortcut: false)
+        settings.showTemplateOrganizations = showTemplates
+        let shown = try shown(settings)
+        #expect(shown.clubs == Set(expected))
+        #expect(shown.members == Set(expected))
+    }
+
     // With clubs and museums off the maps show nothing, and `couldShowOrganizations` tells the Maps tab to explain why.
     // The Clubs tab ignores these two toggles, so its members stay.
     @Test("Clubs and museums off: no organizations, members still shown", arguments: [true, false])
@@ -118,13 +160,45 @@ struct OrganizationStatusPredicateTests {
         #expect(settings.couldShowOrganizations == true)
     }
 
-    // The People tab has no Settings filters, so it hides only what is never shown: rejected organizations.
+    // The People tab hides what is never shown, rejected organizations, and follows only the template switch (#900).
     @Test("People tab: a photographer known only from a rejected club is hidden, inactive clubs stay")
     func peopleTabHidesRejected() throws {
         try createClubs()
         let photographers = try context.fetch(NSFetchRequest<Photographer>(entityName: "Photographer"))
-        let shown = Set(photographers.filter { $0.isShownOnPeopleTab }.map { $0.familyName })
+        let shown = Set(photographers.filter { $0.isShownOnPeopleTab(showingTemplates: false) }.map { $0.familyName })
         #expect(shown == ["active", "inactive", "possiblyInactive"]) // "rejected" case not shown
+    }
+
+    // A template club's members follow the template switch, whatever the club's status: "rejectedTemplate" stands in
+    // for the Outlaws, shown with the switch on like in the other tabs.
+    @Test("People tab: members of template clubs follow the template switch", arguments: [
+        (showingTemplates: false, expected: ["active", "inactive", "possiblyInactive"]),
+        (showingTemplates: true,
+         expected: ["active", "inactive", "possiblyInactive", "template", "inactiveTemplate", "rejectedTemplate"])
+    ])
+    func peopleTabFollowsTemplateSwitch(showingTemplates: Bool, expected: [String]) throws {
+        try createClubs()
+        try createTemplateClubs()
+        let rejectedTemplate = Organization.findCreateUpdate(
+            context: context,
+            organizationTypeEnum: OrganizationTypeEnum.club,
+            idPlus: OrganizationIdPlus(fullName: "rejectedTemplate", town: "Testtown", nickname: "rejectedTemplate")
+        )
+        rejectedTemplate.status_ = OrganizationStatus.rejected.rawValue
+        rejectedTemplate.isTemplate = true
+        _ = MemberPortfolio.findCreateUpdate(
+            bgContext: context,
+            organization: rejectedTemplate,
+            photographer: Photographer.findCreateUpdate(
+                context: context,
+                personName: PersonName(givenName: "Jan", infixName: "", familyName: "rejectedTemplate")
+            )
+        )
+        try context.save()
+
+        let photographers = try context.fetch(NSFetchRequest<Photographer>(entityName: "Photographer"))
+        let shown = photographers.filter { $0.isShownOnPeopleTab(showingTemplates: showingTemplates) }
+        #expect(Set(shown.map { $0.familyName }) == Set(expected))
     }
 
     @Test("People tab: only the membership of the rejected club is left out")
@@ -142,8 +216,8 @@ struct OrganizationStatusPredicateTests {
         }
         try context.save()
 
-        #expect(photographer.isShownOnPeopleTab)
-        #expect(photographer.peopleTabMemberships.map { $0.organization.status } == [.active])
+        #expect(photographer.isShownOnPeopleTab(showingTemplates: false))
+        #expect(photographer.peopleTabMemberships(showingTemplates: false).map { $0.organization.status } == [.active])
     }
 
     @Test("People tab: a photographer without any membership is shown")
@@ -153,7 +227,7 @@ struct OrganizationStatusPredicateTests {
             personName: PersonName(givenName: "Jan", infixName: "", familyName: "none")
         )
         try context.save()
-        #expect(photographer.isShownOnPeopleTab)
+        #expect(photographer.isShownOnPeopleTab(showingTemplates: false))
     }
 
 }
