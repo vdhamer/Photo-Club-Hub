@@ -67,6 +67,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
     var showClubs: Bool
     var showMuseums: Bool
     var showInactiveOrganizations: Bool // also impacts which clubs/museums the Clubs tab shows (#892)
+    var showTemplateOrganizations: Bool // about imaginary template clubs and museums, also impacts the Clubs tab (#900)
     var highlightFotobondNL: Bool
     var highlightNonFotobondNL: Bool
     var highlightColor: SemanticColor // convert to Color using highlightColor.color
@@ -84,6 +85,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         showClubs: true,
         showMuseums: true,
         showInactiveOrganizations: false,
+        showTemplateOrganizations: false,
         highlightFotobondNL: false,
         highlightNonFotobondNL: false,
         highlightColor: .orange
@@ -104,14 +106,28 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         showClubs || showMuseums
     }
 
+    /// The organization traits (Data#111) specified by app switches: ordinary organizations, plus stopped ones while
+    /// `showInactiveOrganizations` is on, plus the template clubs and museums while `showTemplateOrganizations` is on
+    /// (#900). An organization with at least one of them is shown (as with the member switches), so a template museum
+    /// that closed shows with either switch or both switches.
+    /// Rejected organizations are never shown (#891), as no switch adds `.rejected` (yet).
+    /// `organizationPredicate`, `memberPredicate` and the Readme's club count all use this set, so they agree.
+    var organizationTraits: Set<OrganizationTrait> {
+        var traits: Set<OrganizationTrait> = [.standard]
+
+        if showInactiveOrganizations { traits.insert(.inactive) }
+        if showTemplateOrganizations { traits.insert(.template) }
+
+        return traits
+    }
+
     /// The Core Data predicate for the Clubs tab's fetch request: which `MemberPortfolio`s are fetched, and thereby
     /// which clubs can get a section. The Search bar is not part of it: it filters the fetched portfolios afterwards,
     /// in Swift.
     ///
     /// A membership is shown if it matches at least one enabled member category (current, aspiring, officer, honorary,
     /// former, deceased, external coach). The categories overlap, but a fetch returns each membership only once.
-    /// The result is then narrowed by the status of the membership's club: only active clubs by default,
-    /// or every club except rejected ones while `showInactiveOrganizations` is on.
+    /// The result is then narrowed to the clubs that `organizationTraits` shows, as on the Maps tab.
     ///
     /// `showClubs` and `showMuseums` play no part here: they only filter the Maps tab.
     ///
@@ -163,12 +179,11 @@ struct SettingsStruct { // order in which they are shown on Preferences page
             format = format.predicateOrAppend(suffix: "(isMentor = TRUE)")
         }
 
-        // Members of inactive clubs are hidden unless asked for, so that this tab agrees with the Maps tab.
-        // Members of rejected clubs are never shown in any "normal" user interface (#891, #892).
-        let statusPredicate = showInactiveOrganizations ? MemberPortfolio.inScopeOrganizationPredicate // not rejected
-                                                        : MemberPortfolio.activeOrganizationPredicate // not inactive
+        // Members of inactive and template clubs are hidden unless asked for, so that this tab agrees with the
+        // Maps tab. Members of rejected clubs are never shown in any "normal" user interface (#891, #892, #900).
+        let traitsPredicate = MemberPortfolio.organizationPredicate(including: organizationTraits)
         return NSCompoundPredicate(andPredicateWithSubpredicates: [NSPredicate(format: format, argumentArray: args),
-                                                                  statusPredicate])
+                                                                  traitsPredicate])
     }
 
     /// The Core Data predicate for the Maps tab's fetch request: which `Organization`s are fetched.
@@ -177,8 +192,8 @@ struct SettingsStruct { // order in which they are shown on Preferences page
     /// The same fetch supplies the pins on every card's map and the tab's header count, so whatever this excludes is
     /// gone from all of them, and Search can't find it either.
     ///
-    /// An organization is shown if its type is enabled (`showClubs`, `showMuseums`) and its status passes:
-    /// only active organizations by default, or every org except rejected ones while `showInactiveOrganizations` is on.
+    /// An organization is shown if its type is enabled (`showClubs`, `showMuseums`) and it has at least one of the
+    /// `organizationTraits`.
     ///
     /// Returns `FALSEPREDICATE` when both types are off.
     var organizationPredicate: NSPredicate {
@@ -188,13 +203,13 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         var format = ""
         var args: [String] = [] // array from which to fetch the %@ values
 
-        // Inactive organizations are hidden unless asked for. Rejected ones are never shown (#891, #892).
-        let statusPredicate = showInactiveOrganizations ? Organization.inScopePredicate // not rejected
-                                                        : Organization.activePredicate // not inactive
+        // Inactive and template organizations are hidden unless asked for. Rejected ones are never shown
+        // (#891, #892, #900).
+        let traitPredicate = Organization.predicate(including: organizationTraits)
         let showAll = showClubs && showMuseums // for query optimization
-        if showAll { return statusPredicate } // kind of a guard statement, but avoiding Not()
+        if showAll { return traitPredicate } // kind of a guard statement, but avoiding Not()
 
-        if showClubs { // TemplateMin and TemplateMax are clubs like any other, so nothing is excluded here (#858)
+        if showClubs { // template organizations are left to traitPredicate (#900)
             format = format.predicateOrAppend(suffix: "(organizationType_.organizationTypeName_ = %@)")
             args.append(OrganizationTypeEnum.club.rawValue)
         }
@@ -205,7 +220,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         }
 
         return NSCompoundPredicate(andPredicateWithSubpredicates: [NSPredicate(format: format, argumentArray: args),
-                                                                  statusPredicate])
+                                                                  traitPredicate])
     }
 
     var photographerPredicate: NSPredicate {
@@ -264,6 +279,7 @@ extension SettingsStruct: Codable { // this extension was generated (and was nee
         case showClubs // Bool
         case showMuseums // Bool
         case showInactiveOrganizations // Bool
+        case showTemplateOrganizations // Bool
         case highlightFotobondNL // Bool
         case highlightNonFotobondNL // Bool
         case highlightColor // SemanticColor
@@ -300,6 +316,7 @@ extension SettingsStruct: Codable { // this extension was generated (and was nee
         showClubs                   = value(.showClubs, fallback.showClubs) // Maps-related
         showMuseums                 = value(.showMuseums, fallback.showMuseums)
         showInactiveOrganizations   = value(.showInactiveOrganizations, fallback.showInactiveOrganizations)
+        showTemplateOrganizations   = value(.showTemplateOrganizations, fallback.showTemplateOrganizations)
         highlightFotobondNL         = value(.highlightFotobondNL, fallback.highlightFotobondNL)
         highlightNonFotobondNL      = value(.highlightNonFotobondNL, fallback.highlightNonFotobondNL)
         highlightColor              = value(.highlightColor, fallback.highlightColor)
