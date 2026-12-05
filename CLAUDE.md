@@ -64,15 +64,20 @@ Full description in `Photo Club Hub/Documentation/ReleaseProcess.md`; the reason
 Check this before writing release notes, App Store text or anything else that tells users where data appears.
 The four tabs list different kinds of records, so a data change can show up on one tab and not on another.
 
-- **Maps** lists organizations: every club and every museum, filtered only by the Settings toggles for clubs and
-  museums (`organizationPredicate`). Every club with a Level 1 record appears, whether or not it also has
-  Level 2 data; this is the only tab that shows clubs without members.
-- **Clubs** fetches member portfolios that pass the Settings member filters (`memberPredicate`) and groups them into
-  one section per club (`FilteredMemberPortfoliosView`). So a club shows only if at least one of its members gets
+- **Maps** lists organizations: every club and every museum, filtered by the Settings toggles for clubs and
+  museums and by the two organization toggles, for inactive and template organizations (`organizationPredicate`,
+  through `organizationTraits`; #891, #900). Rejected organizations never appear. So by default every active,
+  non-template club with a Level 1 record appears, whether or not it also has Level 2 data; this is the only tab
+  that shows clubs without members.
+- **Clubs** fetches member portfolios that pass the Settings member filters and whose club passes the two
+  organization toggles, as on Maps (`memberPredicate`), and groups them into one section per club
+  (`FilteredMemberPortfoliosView`). So a club shows only if at least one of its members gets
   through: no members, or none that pass the filters, means no club. A club whose only member is former shows only
   with "Show former members" on.
-- **People** lists photographers, with no Settings filter; only the search field narrows it. Memberships in rejected
-  organizations are left out, and so is a photographer who has no other membership (`Photographer.isShownOnPeopleTab`).
+- **People** lists photographers, filtered only by the Settings toggle for template organizations (#900); otherwise
+  only the search field narrows it. Memberships in rejected organizations, and in template organizations while that
+  toggle is off, are left out, and so is a photographer who has no other membership
+  (`Photographer.isShownOnPeopleTab(showingTemplates:)`).
 - **Settings** holds the toggles above, among others.
 
 The word is "tab" for these four; everything else is a "screen".
