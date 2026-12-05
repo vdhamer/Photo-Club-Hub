@@ -17,6 +17,7 @@
                 "longitude": 4.89383
             },
             "optional": {
+                "isTemplate": true,
                 "level2URL": "https://raw.githubusercontent.com/vdhamer/Photo-Club-Hub/refs/heads/main/JSON/TemplateMin.level2.json"
             }
         }
