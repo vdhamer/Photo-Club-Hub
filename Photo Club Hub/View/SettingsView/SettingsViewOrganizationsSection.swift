@@ -97,6 +97,31 @@ struct SettingsViewOrganizationsSection: View {
                     }
                 }
             }
+
+            // Separate from the inactive toggle: a different reason to hide something, so each toggle says exactly
+            // what it shows (#900). Like that toggle, it covers clubs and museums alike, also decides which clubs the
+            // Clubs tab shows and says so, and is hidden while clubs and museums are both off.
+            // Unlike that toggle, it also applies to the People tab, so no imaginary photographer shows there either.
+            if settings.couldShowOrganizations {
+                HStack(spacing: SettingsView.iconSpacing) { // Show template organizations
+                    markerIcon(organizationType: settings.showClubs ? .club : .museum, // as a template on the maps
+                               color: .plainMarkerColor, isShown: settings.showTemplateOrganizations)
+                    Toggle(isOn: $settings.showTemplateOrganizations.animation()) {
+                        VStack(alignment: .leading) {
+                            // "clubs", "museums" or "organizations", as in the Maps tab's title
+                            Text("Show templates \(settings.organizationLabel().lowercased())",
+                                 tableName: "PhotoClubHub.SwiftUI",
+                                 comment: "Label of toggle in Settings: also show example clubs and/or museums")
+                            // swiftlint:disable:next line_length
+                            Text("Examples for people who edit the data files. Also applies to the Clubs and People tabs.",
+                                 tableName: "PhotoClubHub.SwiftUI",
+                                 comment: "Second line of the Show template organizations toggle in Settings")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
         }) // end of section
     } // end of body
 
