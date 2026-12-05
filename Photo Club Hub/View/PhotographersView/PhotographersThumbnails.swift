@@ -9,22 +9,32 @@ import SwiftUI // for View
 import CoreData // for NSFetchRequest
 import Photo_Club_Hub_Data // for types like Photographer
 
-// What the People tab shows of a photographer. Membership of a rejected organization is never shown (Data#116).
-// Inactive organizations stay, because the People tab is currently not affected by the corresponding Settings filter.
+// What the People tab shows per photographer. Membership of a rejected organization is never shown (Data#116).
+// Membership of a template organization is shown only when the "Show template" switch is on,
+// whatever its status, as on the other tabs (#900). So the Outlaws' members show with that switch, though rejected.
+// Inactive organizations stay: by design, the People tab ignores the switch for stopped organizations (#900).
 extension Photographer {
 
-    /// The memberships that get a thumbnail: all except those in a rejected organization.
+    /// The memberships that get a thumbnail: all except those in a rejected organization, and those in a template
+    /// organization unless `showingTemplates`.
     /// `isUsable` skips a membership that pull-to-refresh has just deleted, whose `organization` would trap (#802).
-    var peopleTabMemberships: [MemberPortfolio] {
-        memberships.filter { $0.isUsable && ($0.organization.status != .rejected) }
+    func peopleTabMemberships(showingTemplates: Bool) -> [MemberPortfolio] {
+        memberships.filter { membership in
+            guard membership.isUsable else { return false } // exclude through filtering if not isUsable
+
+            if membership.organization.isTemplate { return showingTemplates } // the switch decides, not the status
+            return membership.organization.status != .rejected
+        }
     }
 
-    /// Whether the photographer gets a card: not if every membership is in a rejected organization.
+    /// Whether the photographer gets a card: not if every membership is left out by `peopleTabMemberships`.
     /// A photographer without any membership does get one.
-    var isShownOnPeopleTab: Bool {
-        guard isUsable else { return false } // read no relationships of a deleted photographer (#802)
-        if !peopleTabMemberships.isEmpty { return true } // at least one non-rejected thumbnail to show
-        return !memberships.contains { $0.isUsable } // no thumbnails: a card only if there were no memberships at all
+    func isShownOnPeopleTab(showingTemplates: Bool) -> Bool {
+        guard isUsable else { return false } // avoid reading relationships for a photographer during deletion (#802)
+
+        // A card if there is a thumbnail to show, or if there were no memberships at all
+        return peopleTabMemberships(showingTemplates: showingTemplates).isEmpty == false
+            || memberships.contains { $0.isUsable } == false
     }
 
 }
@@ -52,7 +62,9 @@ struct PhotographersThumbnails: View {
                 // Filtered before sorted(): MemberPortfolio's < operator reads photographer and
                 // organization, which a membership deleted by pull-to-refresh no longer has, so an
                 // unfiltered sorted() traps before the ForEach body ever runs (issue #802).
-                ForEach(photographer.peopleTabMemberships.sorted(), id: \.id) { membership in
+                let showingTemplates = settingsModel.settings.showTemplateOrganizations
+                ForEach(photographer.peopleTabMemberships(showingTemplates: showingTemplates).sorted(),
+                        id: \.id) { membership in
                     PhotographersThumbnail(member: membership,
                                            uiLanguage: uiLanguage,
                                            settings: settingsModel.settings,
