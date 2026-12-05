@@ -474,6 +474,23 @@
         }
       }
     },
+    "Examples for people who edit the data files. Also applies to the Clubs and People tabs." : {
+      "comment" : "Second line of the Show template organizations toggle in Settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Examples for people who edit the data files. Also applies to the Clubs and People tabs."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorbeelden voor wie de databestanden bewerkt. Geldt ook voor de Clubs en Personen tabs."
+          }
+        }
+      }
+    },
     "Expertise tags were assigned %lld times." : {
       "comment" : "Expertise statistics in footnote #4 of Photographers screen",
       "localizations" : {
@@ -1337,6 +1354,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toon musea"
+          }
+        }
+      }
+    },
+    "Show templates %@" : {
+      "comment" : "Label of toggle in Settings: show additional sample clubs and/or museums",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show templates %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon voorbeelden%@"
           }
         }
       }
