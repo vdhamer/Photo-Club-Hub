@@ -278,6 +278,7 @@ or [this schematic one](https://github.com/vdhamer/Photo-Club-Hub/blob/main/JSON
          - `nlSpecific` contains information that only has meaning for Dutch clubs
             - `fotobondNumber` is the Fotobond number (e.g. 1641) of a club that is affiliated with the Fotobond. For Dutch clubs that are no longer affiliated with the Fotobond, the `fotobondNumber` line should be left out. This allows the app to know whether a club is currently a member of the Fotobond.
          - `badWebsites` and `logbook` record addresses that are not allowed for the `website` field. Example: a club that may have stopped. See [the logbook](#when-a-club-may-have-stopped-the-logbook).
+         - `isTemplate` marks the imaginary example clubs and museums in the Template files. The apps hide these unless a special setting explicitly asks for them. The key only works in files whose name starts with Template. Elsewhere, such as in a copy of a Template file, it is ignored.
    - `museums` contains a list of museums with a notable photography collection.
 For the Netherlands, photo clubs and photo museums are stored in separate files,
 so you will not find museums in files about Dutch photo clubs.
