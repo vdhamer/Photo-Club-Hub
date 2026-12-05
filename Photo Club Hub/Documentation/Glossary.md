@@ -43,6 +43,7 @@ and into the topic's table, in the topic's logical order.
 | <a id="inactive"></a>Inactive *(status)* | A club or museum that we are convinced has stopped, usually confirmed by a source. Not: Possibly inactive. | niet meer actief | `"inactive"` | `.inactive` |
 | <a id="possibly-inactive"></a>Possibly inactive *(status)* | A club or museum with clear signs that it may have stopped, but no confirmation. Not: Inactive. | mogelijk niet meer actief | `"possiblyInactive"` | `.possiblyInactive` |
 | <a id="rejected"></a>Rejected *(status)* | Looks like a photo club, but a maintainer decided it does not count as one. Not: Inactive. | afgewezen (proposal, never shown to users) | `"rejected"` | `.rejected` |
+| <a id="in-scope"></a>In scope *(status)* | Any status except rejected: a club or museum the project counts, running or not. Not: Active. | – (never shown to users) | – | `inScopePredicate`, `inScopeOrganizationPredicate`, `inScopeFetchRequest` |
 
 #### Still to define
 
