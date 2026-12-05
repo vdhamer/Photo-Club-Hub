@@ -17,6 +17,7 @@
                 "longitude": -93.05302
             },
             "optional": {
+                "isTemplate": true,
                 "level2URL": "https://raw.githubusercontent.com/vdhamer/Photo-Club-Hub/refs/heads/main/JSON/TemplateOutlaws.level2.json",
                 "remark": [
                     {

@@ -18,6 +18,7 @@
                 "longitude": 4.47972
             },
             "optional": {
+                "isTemplate": true,
                 "website": "https://www.TemplateMax.nl",
                 "badWebsites": [ "https://www.old-hijacked-TemplateMax.nl", "https://www.TemplateMax-for-sale.nl" ],
                 "wikipedia": "https://en.wikipedia.org/wiki/Rotterdam_City_Hall",
@@ -79,6 +80,7 @@
                 "longitude": -93.05102
             },
             "optional": {
+                "isTemplate": true,
                 "website": "https://www.template-stopped.example.org",
                 "remark": [
                     {
@@ -126,6 +128,7 @@
                 "longitude": -93.05502
             },
             "optional": {
+                "isTemplate": true,
                 "website": "https://www.template-gallery.example.org",
                 "wikipedia": "https://en.wikipedia.org/wiki/Gibsland,_Louisiana",
                 "remark": [
@@ -152,6 +155,7 @@
                 "longitude": -93.05502
             },
             "optional": {
+                "isTemplate": true,
                 "website": "https://www.template-museum.example.org",
                 "badWebsites": [ "https://www.old-template-museum.example.org" ],
                 "remark": [
