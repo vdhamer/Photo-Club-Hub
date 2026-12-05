@@ -1358,19 +1358,19 @@
         }
       }
     },
-    "Show templates %@" : {
+    "Show template %@" : {
       "comment" : "Label of toggle in Settings: show additional sample clubs and/or museums",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show templates %@"
+            "value" : "Show template %@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon voorbeelden%@"
+            "value" : "Toon voorbeeld%@"
           }
         }
       }
