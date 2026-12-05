@@ -15,27 +15,6 @@ import Foundation // for JSONEncoder, JSONDecoder, JSONSerialization
 @Suite("Stored settings survive a missing or unreadable field")
 struct SettingsStructDecodingTests {
 
-    /// Settings that differ from `SettingsStruct.defaultValue` in every field that a 3.0.4 blob holds,
-    /// so that a field silently falling back to its default makes a test fail.
-    /// The memberwise initializer doesn't run `didSet`, so the toggle couplings don't interfere
-    /// (and no open/close sound plays).
-    private static let nonDefault = SettingsStruct(
-        showCurrentMembers: false,
-        showOfficers: true,
-        showAspiringMembers: false,
-        showHonoraryMembers: false,
-        showFormerMembers: true,
-        showDeceasedMembers: false,
-        showExternalCoaches: true,
-        preferenceForFeaturedImage: false,
-        showClubs: false,
-        showMuseums: false,
-        showInactiveOrganizations: false, // the one field a 3.0.4 blob doesn't have
-        highlightFotobondNL: true,
-        highlightNonFotobondNL: true,
-        highlightColor: .blue
-    )
-
     /// The JSON of `settings` as a dictionary, so a test can remove or replace a key.
     private func jsonObject(_ settings: SettingsStruct) throws -> [String: Any] {
         let data = try JSONEncoder().encode(settings)
@@ -47,21 +26,72 @@ struct SettingsStructDecodingTests {
         return try JSONDecoder().decode(SettingsStruct.self, from: data)
     }
 
+    /// Settings that differ from `SettingsStruct.defaultValue` in every field except the two organization switches,
+    /// which a blob from an older version lacks and which therefore keep their defaults here (see there),
+    /// so that a field silently falling back to its default makes a test fail.
+    /// The memberwise initializer doesn't run `didSet`, so the toggle couplings don't interfere
+    /// (and no open/close sound plays).
+    private static let nonDefault = SettingsStruct(
+        showCurrentMembers: false,
+        showOfficers: false,
+        showAspiringMembers: false,
+        showHonoraryMembers: false,
+        showFormerMembers: true,
+        showDeceasedMembers: true,
+        showExternalCoaches: true,
+
+        preferenceForFeaturedImage: false,
+
+        showClubs: false,
+        showMuseums: false,
+        showInactiveOrganizations: false, // default: missing from a 3.0.4 blob, so a decoded one reads false
+        showTemplateOrganizations: false, // default: missing from 3.0.4 and 3.0.5 blobs, so a decoded one reads false
+        highlightFotobondNL: true,
+        highlightNonFotobondNL: true,
+        highlightColor: .blue
+    )
+
+    // Guards `nonDefault` against drift: a field added later must differ from its default there too, or the other
+    // tests can't see it fall back. Compares the encoded keys, so a new field is checked without being listed here.
+    // Encoding is used rather than decoding, because decoding is what the other tests check.
+    @Test("nonDefault differs from the defaults in every field but the two organization switches")
+    func nonDefaultDiffersEverywhere() throws {
+        let nonDefault = try jsonObject(Self.nonDefault)
+        let defaults = try jsonObject(SettingsStruct.defaultValue)
+        // NSNumber and NSString compare by value
+        let keysAtDefault = Set(defaults.keys.filter { (nonDefault[$0] as? NSObject) == (defaults[$0] as? NSObject) })
+        #expect(keysAtDefault == ["showInactiveOrganizations", "showTemplateOrganizations"]) // see nonDefault
+    }
+
     @Test("Encoding and decoding gives back the same settings")
     func roundTrip() throws {
-        var settings = Self.nonDefault
+        var settings: SettingsStruct = Self.nonDefault
         settings.showInactiveOrganizations = true
+        settings.showTemplateOrganizations = true
         let decoded = try JSONDecoder().decode(SettingsStruct.self, from: JSONEncoder().encode(settings))
         #expect(decoded == settings)
     }
 
-    @Test("A blob without showInactiveOrganizations, as 3.0.4 stored it, keeps its other values")
+    @Test("A blob without the two organization switches, as 3.0.4 stored it, keeps its other values")
     func blobFromVersion304() throws {
         var object = try jsonObject(Self.nonDefault)
         object.removeValue(forKey: "showInactiveOrganizations")
+        object.removeValue(forKey: "showTemplateOrganizations")
         let decoded = try decode(object)
         #expect(decoded == Self.nonDefault)
         #expect(decoded.showInactiveOrganizations == false)
+        #expect(decoded.showTemplateOrganizations == false)
+    }
+
+    @Test("A blob without showTemplateOrganizations, as 3.0.5 stored it, keeps its other values")
+    func blobFromVersion305() throws {
+        var settings = Self.nonDefault
+        settings.showInactiveOrganizations = true // stored by 3.0.5, so it must survive
+        var object = try jsonObject(settings)
+        object.removeValue(forKey: "showTemplateOrganizations")
+        let decoded = try decode(object)
+        #expect(decoded == settings)
+        #expect(decoded.showTemplateOrganizations == false)
     }
 
     @Test("An unknown highlightColor falls back to the default color, and only that field does")
