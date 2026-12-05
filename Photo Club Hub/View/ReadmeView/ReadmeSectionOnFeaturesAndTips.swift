@@ -11,6 +11,7 @@ import Photo_Club_Hub_Data // for types like Organization
 struct ReadmeSectionOnFeaturesAndTips: View {
     let geo: GeometryProxy
     public init(geo: GeometryProxy) { self.geo = geo }
+    @ObservedObject private var settingsModel = SettingsViewModel.shared // so the club count follows the switches
     // Minor differences between the iOS 26 and 17/18 versions are handled by logic rather than having 2 file copies
     private var iOS2627: Bool { if #available(iOS 26, *) { true } else { false } }
 
@@ -133,7 +134,8 @@ struct ReadmeSectionOnFeaturesAndTips: View {
             let persistenceController = PersistenceController.shared // for Core Data
             let viewContext = persistenceController.container.viewContext
             let orgCount = Organization.count(context: viewContext,
-                                              organizationTypeE: OrganizationTypeEnum.club)
+                                              organizationTypeE: OrganizationTypeEnum.club,
+                                              including: settingsModel.settings.organizationTraits)
             ReadmeSection(LocalizedStringResource("§3.06.b \(orgCount)", // dynamic via query
                                                   table: "PhotoClubHub.Readme",
                                                   comment: "Paragraph in the Readme screen"),
