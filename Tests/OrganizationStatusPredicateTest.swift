@@ -15,7 +15,7 @@ import Photo_Club_Hub_Data // for PersistenceController, Organization, Organizat
 // must agree, so each test of the settings checks both.
 @Suite("Settings hide inactive and rejected organizations")
 @MainActor
-struct createTemplateClubs {
+struct OrganizationStatusPredicateTests {
 
     private let context = PersistenceController(inMemory: true).container.viewContext
 
