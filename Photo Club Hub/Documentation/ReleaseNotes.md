@@ -4,6 +4,16 @@ KNOWN ISSUES IN 3.0.5, PLANNED FOR 3.0.6
 
 - **The app can stop responding while data is loading.** If you unlock a map, or search on the Maps tab, while the data is still loading, the app can stop responding for a minute or longer. It recovers by itself once the data has loaded. ([#906](https://github.com/vdhamer/Photo-Club-Hub/issues/906), [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901))
 
+<details>
+<summary><b>STRUCTURAL</b>: built with Data 3.11.0</summary>
+
+**Built and tested**
+
+* Built using v3.11.0 of the Photo Club Hub Data package ([release notes](https://github.com/vdhamer/Photo-Club-Hub-Data/releases/tag/v3.11.0)). It also carries bundled copies of the data files as they were on 6 Dec 2026, including the five new Belgian files that 3.10.1 lacked.
+  * **3.11.0** adds an `isTemplate` flag, read from Level 1, for the imaginary template organizations, and `OrganizationTrait` with predicates that select organizations by trait ([Data#111](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/111)), which [#900](https://github.com/vdhamer/Photo-Club-Hub/issues/900) builds on. `Organization.count(context:organizationTypeE:including:)` replaces `count(context:organizationTypeE:)`, so the club count in the README follows the same switches as the Maps tab. It adds `PhotographerExpertise.inScopeFetchRequest(expertiseID:)`, moved in from the HTML app ([Data#124](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/124)), and checks whether a name contains the word at all before creating an `NLTokenizer` ([Data#113](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/113)), part of [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901). Its Core Data model `3_11_0` adds the `isTemplate` column.
+
+</details>
+
 ---------------------------------------------------------------------------
 
 ### 3.0.5 (GitHub commit 6094ec6f, build 4670) 30-11-2026

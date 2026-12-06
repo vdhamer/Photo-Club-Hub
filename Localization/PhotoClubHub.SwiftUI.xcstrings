@@ -1188,23 +1188,6 @@
         }
       }
     },
-    "Show prospective members" : {
-      "comment" : "Label of toggle in Settings",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show prospective members"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toon aspirant-leden"
-          }
-        }
-      }
-    },
     "Show clubs" : {
       "comment" : "Label of toggle in Settings",
       "localizations" : {
@@ -1358,8 +1341,25 @@
         }
       }
     },
+    "Show prospective members" : {
+      "comment" : "Label of toggle in Settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show prospective members"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon aspirant-leden"
+          }
+        }
+      }
+    },
     "Show template %@" : {
-      "comment" : "Label of toggle in Settings: show additional sample clubs and/or museums",
+      "comment" : "Label of toggle in Settings: also show example clubs and/or museums",
       "localizations" : {
         "en" : {
           "stringUnit" : {

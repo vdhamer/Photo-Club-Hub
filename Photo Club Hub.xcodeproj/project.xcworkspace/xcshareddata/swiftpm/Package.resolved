@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/vdhamer/Photo-Club-Hub-Data",
       "state" : {
-        "revision" : "e6be6648427af53d96859662f9fd60c349cff8ce",
-        "version" : "3.10.1"
+        "revision" : "9bd5aa5961404cb9c9d731603ee15534bc31b24c",
+        "version" : "3.11.0"
       }
     },
     {
