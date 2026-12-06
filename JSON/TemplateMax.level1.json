@@ -85,7 +85,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A hypothetical club that shows how to record that a club has stopped."
+                        "value": "An imaginary club that shows how to record that a club has stopped."
                     },
                     {
                         "language": "NL",
@@ -134,7 +134,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A hypothetical photo gallery that shows how to record a museum or gallery."
+                        "value": "An imaginary photo gallery that shows how to record a museum or gallery."
                     },
                     {
                         "language": "NL",
@@ -161,14 +161,14 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A hypothetical museum that shows how to record that a museum has closed."
+                        "value": "An imaginary museum that shows how to record that a museum has closed."
                     }
                 ],
                 "logbook": [
                     {
                         "date": "2026-10-29",
                         "author": "list maintainer",
-                        "text": "Example only: this hypothetical museum has closed.",
+                        "text": "Example only: this imaginary museum has closed.",
                         "status": "inactive"
                     }
                 ]
