@@ -1342,7 +1342,7 @@
       }
     },
     "Show standard %@" : {
-      "comment" : "Label of toggle in Settings: show active clubs and/or museums",
+      "comment" : "Label of toggle in Settings: show standard clubs and/or museums",
       "localizations" : {
         "en" : {
           "stringUnit" : {
