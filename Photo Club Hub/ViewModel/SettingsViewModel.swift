@@ -66,6 +66,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
 
     var showClubs: Bool
     var showMuseums: Bool
+    var showStandardOrganizations: Bool // active, non-template clubs and museums, also impacts the Clubs tab (#900)
     var showInactiveOrganizations: Bool // also impacts which clubs/museums the Clubs tab shows (#892)
     var showTemplateOrganizations: Bool // about imaginary template clubs and museums, also impacts the Clubs tab (#900)
     var highlightFotobondNL: Bool
@@ -85,6 +86,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
 
         showClubs: true,
         showMuseums: true,
+        showStandardOrganizations: true,
         showInactiveOrganizations: false,
         showTemplateOrganizations: false,
         highlightFotobondNL: false,
@@ -107,15 +109,18 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         showClubs || showMuseums
     }
 
-    /// The organization traits (Data#111) specified by app switches: ordinary organizations, plus stopped ones while
-    /// `showInactiveOrganizations` is on, plus the template clubs and museums while `showTemplateOrganizations` is on
-    /// (#900). An organization with at least one of them is shown (as with the member switches), so a template museum
-    /// that closed shows with either switch or both switches.
+    /// The organization traits (Data#111) specified by app switches: standard organizations while
+    /// `showStandardOrganizations` is on, stopped ones while `showInactiveOrganizations` is on, and the template clubs
+    /// and museums while `showTemplateOrganizations` is on (#900). An organization with at least one of them is shown
+    /// (as with the member switches), so a template museum that closed shows with either switch or both switches.
+    /// Switching standard organizations off thus leaves only the stopped or the template ones, as switching off
+    /// current members leaves, say, only the former ones.
     /// Rejected organizations are never shown (#891), as no switch adds `.rejected` (yet).
-    /// `organizationPredicate`, `memberPredicate` and the Readme's club count all use this set, so they agree.
+    /// `organizationPredicate` and `memberPredicate` both use this set, so the Maps and Clubs tabs agree.
     var organizationTraits: Set<OrganizationTrait> {
-        var traits: Set<OrganizationTrait> = [.standard]
+        var traits: Set<OrganizationTrait> = []
 
+        if showStandardOrganizations { traits.insert(.standard) }
         if showInactiveOrganizations { traits.insert(.inactive) }
         if showTemplateOrganizations { traits.insert(.template) }
 
@@ -279,6 +284,7 @@ extension SettingsStruct: Codable { // this extension was generated (and was nee
         case showExternalCoaches // Bool
         case showClubs // Bool
         case showMuseums // Bool
+        case showStandardOrganizations // Bool
         case showInactiveOrganizations // Bool
         case showTemplateOrganizations // Bool
         case highlightFotobondNL // Bool
@@ -316,6 +322,7 @@ extension SettingsStruct: Codable { // this extension was generated (and was nee
 
         showClubs                   = value(.showClubs, fallback.showClubs) // Maps-related
         showMuseums                 = value(.showMuseums, fallback.showMuseums)
+        showStandardOrganizations    = value(.showStandardOrganizations, fallback.showStandardOrganizations)
         showInactiveOrganizations   = value(.showInactiveOrganizations, fallback.showInactiveOrganizations)
         showTemplateOrganizations   = value(.showTemplateOrganizations, fallback.showTemplateOrganizations)
         highlightFotobondNL         = value(.highlightFotobondNL, fallback.highlightFotobondNL)

@@ -337,23 +337,6 @@
         }
       }
     },
-    "Also applies to the Clubs tab" : {
-      "comment" : "Second line of the Show inactive organizations toggle in Settings",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Also applies to the Clubs tab"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geldt ook voor de Clubs tab"
-          }
-        }
-      }
-    },
     "Birthday" : {
       "comment" : "Birthday of member (without year). Date not currently localized?",
       "localizations" : {
@@ -474,19 +457,19 @@
         }
       }
     },
-    "Examples for people who edit the data files. Also applies to the Clubs and People tabs." : {
+    "Examples for people who edit the data files." : {
       "comment" : "Second line of the Show template organizations toggle in Settings",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Examples for people who edit the data files. Also applies to the Clubs and People tabs."
+            "value" : "Examples for people who edit the data files."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voorbeelden voor wie de databestanden bewerkt. Geldt ook voor de Clubs en Personen tabs."
+            "value" : "Voorbeelden voor wie de databestanden bewerkt."
           }
         }
       }
@@ -1354,6 +1337,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toon aspirant-leden"
+          }
+        }
+      }
+    },
+    "Show standard %@" : {
+      "comment" : "Label of toggle in Settings: show active clubs and/or museums",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show standard %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon standaard%@"
           }
         }
       }

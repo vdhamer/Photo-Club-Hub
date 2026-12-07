@@ -26,7 +26,7 @@ struct SettingsStructDecodingTests {
         return try JSONDecoder().decode(SettingsStruct.self, from: data)
     }
 
-    /// Settings that differ from `SettingsStruct.defaultValue` in every field except the two organization switches,
+    /// Settings that differ from `SettingsStruct.defaultValue` in every field except the three organization switches,
     /// which a blob from an older version lacks and which therefore keep their defaults here (see there),
     /// so that a field silently falling back to its default makes a test fail.
     /// The memberwise initializer doesn't run `didSet`, so the toggle couplings don't interfere
@@ -44,6 +44,7 @@ struct SettingsStructDecodingTests {
 
         showClubs: false,
         showMuseums: false,
+        showStandardOrganizations: true, // default: missing from 3.0.4 and 3.0.5 blobs, so a decoded one reads true
         showInactiveOrganizations: false, // default: missing from a 3.0.4 blob, so a decoded one reads false
         showTemplateOrganizations: false, // default: missing from 3.0.4 and 3.0.5 blobs, so a decoded one reads false
         highlightFotobondNL: true,
@@ -54,43 +55,49 @@ struct SettingsStructDecodingTests {
     // Guards `nonDefault` against drift: a field added later must differ from its default there too, or the other
     // tests can't see it fall back. Compares the encoded keys, so a new field is checked without being listed here.
     // Encoding is used rather than decoding, because decoding is what the other tests check.
-    @Test("nonDefault differs from the defaults in every field but the two organization switches")
+    @Test("nonDefault differs from the defaults in every field but the three organization switches")
     func nonDefaultDiffersEverywhere() throws {
         let nonDefault = try jsonObject(Self.nonDefault)
         let defaults = try jsonObject(SettingsStruct.defaultValue)
         // NSNumber and NSString compare by value
         let keysAtDefault = Set(defaults.keys.filter { (nonDefault[$0] as? NSObject) == (defaults[$0] as? NSObject) })
-        #expect(keysAtDefault == ["showInactiveOrganizations", "showTemplateOrganizations"]) // see nonDefault
+        #expect(keysAtDefault == ["showStandardOrganizations", "showInactiveOrganizations", // see nonDefault
+                                  "showTemplateOrganizations"])
     }
 
     @Test("Encoding and decoding gives back the same settings")
     func roundTrip() throws {
         var settings: SettingsStruct = Self.nonDefault
+        settings.showStandardOrganizations = false
         settings.showInactiveOrganizations = true
         settings.showTemplateOrganizations = true
         let decoded = try JSONDecoder().decode(SettingsStruct.self, from: JSONEncoder().encode(settings))
         #expect(decoded == settings)
     }
 
-    @Test("A blob without the two organization switches, as 3.0.4 stored it, keeps its other values")
+    @Test("A blob without the three organization switches, as 3.0.4 stored it, keeps its other values")
     func blobFromVersion304() throws {
         var object = try jsonObject(Self.nonDefault)
+        object.removeValue(forKey: "showStandardOrganizations")
         object.removeValue(forKey: "showInactiveOrganizations")
         object.removeValue(forKey: "showTemplateOrganizations")
         let decoded = try decode(object)
         #expect(decoded == Self.nonDefault)
+        #expect(decoded.showStandardOrganizations == true)
         #expect(decoded.showInactiveOrganizations == false)
         #expect(decoded.showTemplateOrganizations == false)
     }
 
-    @Test("A blob without showTemplateOrganizations, as 3.0.5 stored it, keeps its other values")
+    @Test("A blob without the standard and template switches, as 3.0.5 stored it, keeps its other values")
     func blobFromVersion305() throws {
         var settings = Self.nonDefault
         settings.showInactiveOrganizations = true // stored by 3.0.5, so it must survive
         var object = try jsonObject(settings)
+        object.removeValue(forKey: "showStandardOrganizations")
         object.removeValue(forKey: "showTemplateOrganizations")
         let decoded = try decode(object)
         #expect(decoded == settings)
+        #expect(decoded.showStandardOrganizations == true)
         #expect(decoded.showTemplateOrganizations == false)
     }
 

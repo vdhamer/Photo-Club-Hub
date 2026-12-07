@@ -74,35 +74,45 @@ struct SettingsViewOrganizationsSection: View {
                        isOn: $settings.showMuseums.animation())
             }
 
-            // Also decides which clubs the Clubs tab shows, unlike the other toggles in this section (#891, #892),
-            // so its label has a second line that says so.
-            // Hidden while clubs and museums are both off, like the highlighting rows above. Its value then still
-            // applies to the Clubs tab, which ignores those two toggles, but can't be changed until one is back on.
+            // The three toggles below determine which organizations are shown on the Maps tab. The section is named
+            // after the concept, "Organizations", not after a tab, so their labels don't name the tabs they apply to.
+            // The toggles are hidden if clubs and museums are both off. Their values then still
+            // apply to the Clubs tab, which ignores those two toggles, but can't be changed until one is back on.
+
+            // Topmost organization status toggle. Is similar to "Show current members" member toggles.
+            // When switched off, it hides all organization from maps except those defined by the remaining
+            // organization toggles (inactive, template, out-of-scope). So each toggle is about hiding/unhiding
+            // a set of organizations, and these sets have no overlap by design.
+            if settings.couldShowOrganizations {
+                HStack(spacing: SettingsView.iconSpacing) { // Show standard organizations
+                    markerIcon(organizationType: settings.showClubs ? .club : .museum, // as a standard one on the maps
+                               color: .plainMarkerColor, isShown: settings.showStandardOrganizations)
+                    Toggle(isOn: $settings.showStandardOrganizations.animation()) {
+                        // "clubs", "museums" or "organizations", as in the Maps tab's title
+                        Text("Show standard \(settings.organizationLabel().lowercased())",
+                             tableName: "PhotoClubHub.SwiftUI",
+                             comment: "Label of toggle in Settings: show standard clubs and/or museums")
+                    }
+                }
+            }
+
+            // Organizations that stopped, or may have stopped (#891, #892).
             if settings.couldShowOrganizations {
                 HStack(spacing: SettingsView.iconSpacing) { // Show inactive organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // the ghost it brings back
                                color: .ghostMarkerColor, isGhost: true, isShown: settings.showInactiveOrganizations)
                     Toggle(isOn: $settings.showInactiveOrganizations.animation()) {
-                        VStack(alignment: .leading) {
-                            // "clubs", "museums" or "organizations", as in the Maps tab's title
-                            Text("Show inactive \(settings.organizationLabel().lowercased())",
-                                 tableName: "PhotoClubHub.SwiftUI",
-                                 comment: "Label of toggle in Settings: also show clubs and/or museums that stopped")
-                            Text("Also applies to the Clubs tab",
-                                 tableName: "PhotoClubHub.SwiftUI",
-                                 comment: "Second line of the Show inactive organizations toggle in Settings")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
+                        // "clubs", "museums" or "organizations", as in the Maps tab's title
+                        Text("Show inactive \(settings.organizationLabel().lowercased())",
+                             tableName: "PhotoClubHub.SwiftUI",
+                             comment: "Label of toggle in Settings: also show clubs and/or museums that stopped")
                     }
                 }
             }
 
             // Separate from the inactive toggle: a different reason to hide something, so each toggle says exactly
-            // what it shows (#900). Like that toggle, it covers clubs and museums alike, also decides which clubs the
-            // Clubs tab shows and says so, and is hidden while clubs and museums are both off.
-            // Unlike that toggle, it also applies to the People tab, so no imaginary photographer shows there either.
-            // While hidden, it still applies to the Clubs and People tabs, but can't be changed until one is back on.
+            // what it shows (#900). Unlike that toggle, it also applies to the People tab, so no imaginary
+            // photographer shows there either. Its second line says what a template is for.
             if settings.couldShowOrganizations {
                 HStack(spacing: SettingsView.iconSpacing) { // Show template organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // as a template on the maps
@@ -113,8 +123,7 @@ struct SettingsViewOrganizationsSection: View {
                             Text("Show template \(settings.organizationLabel().lowercased())",
                                  tableName: "PhotoClubHub.SwiftUI",
                                  comment: "Label of toggle in Settings: also show example clubs and/or museums")
-                            // swiftlint:disable:next line_length
-                            Text("Examples for people who edit the data files. Also applies to the Clubs and People tabs.",
+                            Text("Examples for people who edit the data files.",
                                  tableName: "PhotoClubHub.SwiftUI",
                                  comment: "Second line of the Show template organizations toggle in Settings")
                                 .font(.footnote)
