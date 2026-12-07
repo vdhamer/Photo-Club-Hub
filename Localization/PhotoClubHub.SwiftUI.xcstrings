@@ -1661,7 +1661,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: de Clubs tab toont geen leden als alle ledencategorieën uit staan."
+            "value" : "Waarschuwing: de Clubs tab toont geen leden indien alle ledencategorieën uit staan."
           }
         }
       }
@@ -1678,7 +1678,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: de Kaarten en Clubs tabs tonen niets als standaard-, inactieve en voorbeeldorganisaties alle drie uit staan."
+            "value" : "Waarschuwing: de Kaarten en Clubs tabs tonen niets indien standaard-, inactieve en voorbeeldorganisaties alle drie uit staan."
           }
         }
       }
@@ -1695,7 +1695,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: de Kaarten tab toont geen spelden als clubs en musea allebei uit staan."
+            "value" : "Waarschuwing: de Kaarten tab toont geen spelden indien clubs en musea allebei uit staan."
           }
         }
       }
