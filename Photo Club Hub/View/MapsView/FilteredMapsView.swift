@@ -13,7 +13,9 @@ import Photo_Club_Hub_Data // for types like Organization
 @MainActor
 struct FilteredMapsView: View {
 
-    private let couldShowOrganizations: Bool // from `SettingsStruct`: if false, the empty list says why
+    // From `SettingsStruct`: if either is false, the empty list says why.
+    private let couldShowOrganizationTypes: Bool // clubs or museums are on
+    private let couldShowOrganizationTraits: Bool // standard, inactive or template organizations are on (#900)
 
     @Environment(\.managedObjectContext) private var viewContext // may not be correct
     @Environment(\.layoutDirection) var layoutDirection // .leftToRight or .rightToLeft
@@ -56,7 +58,8 @@ struct FilteredMapsView: View {
     private let searchText: Binding<String>
 
     // regenerate Section using dynamic FetchRequest with dynamic predicate and dynamic sortDescriptor
-    init(predicate: NSPredicate, couldShowOrganizations: Bool, searchText: Binding<String>) {
+    init(predicate: NSPredicate, couldShowOrganizationTypes: Bool, couldShowOrganizationTraits: Bool,
+         searchText: Binding<String>) {
         let sortDescriptors: [SortDescriptor] = [
             SortDescriptor(\Organization.pinned, order: .reverse), // pinned clubs first
             SortDescriptor(\Organization.organizationType_?.organizationTypeName_, order: .forward),
@@ -69,7 +72,8 @@ struct FilteredMapsView: View {
             predicate: predicate,
             animation: .easeIn
         )
-        self.couldShowOrganizations = couldShowOrganizations
+        self.couldShowOrganizationTypes = couldShowOrganizationTypes
+        self.couldShowOrganizationTraits = couldShowOrganizationTraits
         self.searchText = searchText
     }
 
@@ -155,7 +159,7 @@ struct FilteredMapsView: View {
     /// flashed "pull down to reload" during the pull-to-refresh that had just emptied the store (#821).
     private func emptyListReason() -> EmptyListReason {
         EmptyListReason.resolve(hasVisibleRows: !filteredOrganizations.isEmpty,
-                                allCategoriesOff: couldShowOrganizations == false,
+                                allCategoriesOff: !(couldShowOrganizationTypes && couldShowOrganizationTraits),
                                 storeIsEmpty: anyOrganizationProbe.isEmpty,
                                 searchIsEmpty: searchText.wrappedValue.isEmpty)
     }
@@ -168,7 +172,8 @@ struct FilteredMapsView: View {
         case .listHasRows, .refreshing, .buildingDatabase:
             return nil
 
-        case .noCategoriesEnabled:
+        // Clubs and museums come first: while both are off, the Settings tab hides the other three toggles.
+        case .noCategoriesEnabled where couldShowOrganizationTypes == false:
             return Text("""
                         Warning: \
                         all organization categories (Clubs and Museums) are disabled in the Settings tab. \
@@ -176,6 +181,15 @@ struct FilteredMapsView: View {
                         """,
                         tableName: "PhotoClubHub.SwiftUI",
                         comment: "Hint to the user if all of the Organization toggles are disabled.")
+
+        case .noCategoriesEnabled:
+            return Text("""
+                        Warning: \
+                        standard, inactive and template organizations are all switched off in the Settings tab. \
+                        To see maps, please switch on at least one of them.
+                        """,
+                        tableName: "PhotoClubHub.SwiftUI",
+                        comment: "Hint to the user if the Show standard, inactive and template toggles are all off.")
 
         case .databaseEmpty: // wording unchanged from the NoClubsText this replaced, translations included
             return Text("""
@@ -350,51 +364,4 @@ extension FilteredMapsView { // reverse GeoCoding
         return (town, country)
     }
 
-}
-
-// MARK: - Previews
-
-// Shows the generated sample organizations of `PersistenceController.preview`, not the real clubs.
-// The random coordinates also come from `PersistenceController.preview` and are locations in/nearby the Netherlands.
-struct FilteredMapsView_Previews: PreviewProvider {
-    static let predicate = Organization.inScopePredicate
-    @State static var searchText: String = ""
-
-    // All sample clubs are active, so three pinned ones, shown first, get another status: two ghosts, then an active
-    // club, as the rejected one stays hidden (#892). Unsaved, yet later previews in this process may see it (shared).
-    static let context: NSManagedObjectContext = {
-        let context = PersistenceController.preview.container.viewContext
-        let statuses: [String: OrganizationStatus] = ["PhotoClub4A": .inactive,
-                                                      "PhotoClub4B": .possiblyInactive,
-                                                      "PhotoClub8A": .rejected]
-        for (fullName, status) in statuses {
-            let fetchRequest = NSFetchRequest<Organization>(entityName: "Organization")
-            fetchRequest.predicate = NSPredicate(format: "fullName_ == %@", fullName)
-            for organization in (try? context.fetch(fetchRequest)) ?? [] {
-                organization.status_ = status.rawValue
-            }
-        }
-        return context
-    }()
-
-    static var previews: some View {
-        NavigationStack {
-            if #available(iOS 26, *) {
-                List { // lists are "Lazy" automatically
-                    FilteredMapsView(predicate: predicate, couldShowOrganizations: true, searchText: $searchText)
-                        .environment(\.managedObjectContext, context)
-                }
-                .navigationBarTitle(Text(String("FilteredMapsView"))) // prevent localization
-                .searchable(text: $searchText, placement: .toolbar, prompt: Text("Search names and towns"))
-                .searchToolbarBehavior(.minimize)
-            } else {
-                List { // lists are "Lazy" automatically
-                    FilteredMapsView(predicate: predicate, couldShowOrganizations: true, searchText: $searchText)
-                        .environment(\.managedObjectContext, context)
-                }
-                .navigationBarTitle(Text(String("FilteredMapsView"))) // prevent localization
-                .searchable(text: $searchText, placement: .toolbar, prompt: Text("Search names and towns"))
-            }
-        }
-    }
 }

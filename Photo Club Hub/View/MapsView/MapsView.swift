@@ -55,7 +55,8 @@ struct MapsView: View {
                 /// So the most relevant stuff happens in FilteredMapsView
                 FilteredMapsView(
                     predicate: modelToHoldSettings.settings.organizationPredicate,
-                    couldShowOrganizations: modelToHoldSettings.settings.couldShowOrganizations,
+                    couldShowOrganizationTypes: modelToHoldSettings.settings.couldShowOrganizationTypes,
+                    couldShowOrganizationTraits: modelToHoldSettings.settings.couldShowOrganizationTraits,
                     searchText: $searchText)
             }
             .scrollTargetLayout()

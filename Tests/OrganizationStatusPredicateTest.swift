@@ -53,7 +53,9 @@ struct OrganizationStatusPredicateTests {
         var settings = SettingsStruct.defaultValue
         settings.showClubs = true // the test data holds only clubs
         settings.showCurrentMembers = true // the test data holds only current members
+        settings.showStandardOrganizations = true
         settings.showInactiveOrganizations = showInactive
+        settings.showTemplateOrganizations = false
         settings.showMuseums = allTypesShortcut
         return settings
     }
@@ -158,6 +160,20 @@ struct OrganizationStatusPredicateTests {
         #expect(settings.couldShowMembers == false)
         #expect(settings.organizationPredicate != NSPredicate(format: "FALSEPREDICATE"))
         #expect(settings.couldShowOrganizations == true)
+    }
+
+    // With the standard, inactive and template switches all off, both tabs show nothing, and
+    // `couldShowOrganizationTraits` tells both to explain why (#900). Clubs, museums and members stay on.
+    @Test("Standard, inactive and template organizations off: no organizations, no members", arguments: [true, false])
+    func organizationTraitsOff(allTypesShortcut: Bool) {
+        var settings = settings(showInactive: false, allTypesShortcut: allTypesShortcut) // template switch off
+        settings.showStandardOrganizations = false
+        #expect(settings.organizationPredicate == NSPredicate(format: "FALSEPREDICATE"))
+        #expect(settings.memberPredicate == NSPredicate(format: "FALSEPREDICATE"))
+        #expect(settings.couldShowOrganizationTraits == false)
+        #expect(settings.couldShowOrganizations == false)
+        #expect(settings.couldShowOrganizationTypes == true)
+        #expect(settings.couldShowMembers == true)
     }
 
     // The People tab hides what is never shown, rejected organizations, and follows only the template switch (#900).

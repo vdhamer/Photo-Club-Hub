@@ -58,10 +58,14 @@ struct FilteredMemberPortfoliosView: View {
 
     /// Whether any member category is on (`SettingsStruct.couldShowMembers`): if not, the empty list says why.
     private let couldShowMembers: Bool
+    /// Whether any organization trait is on (`SettingsStruct.couldShowOrganizationTraits`): if not, the empty list
+    /// says why (#900).
+    private let couldShowOrganizationTraits: Bool
 
     /// Replaces `predicateNone` with `memberPredicate` and applies the standard sort order.
     init(memberPredicate: NSPredicate,
          couldShowMembers: Bool,
+         couldShowOrganizationTraits: Bool,
          searchText: Binding<String>,
          selectedPortfolio: Binding<MemberPortfolio?>) {
     // https://developer.apple.com/documentation/SwiftUI/SectionedFetchRequest
@@ -80,6 +84,7 @@ struct FilteredMemberPortfoliosView: View {
             predicate: memberPredicate,
             animation: .default)
         self.couldShowMembers = couldShowMembers
+        self.couldShowOrganizationTraits = couldShowOrganizationTraits
         self.searchText = searchText
         self.selectedPortfolio = selectedPortfolio
     }
@@ -181,7 +186,7 @@ struct FilteredMemberPortfoliosView: View {
     private func emptyListReason(for sections: SectionedFetchResults<String, MemberPortfolio>)
                                 -> EmptyListReason {
         EmptyListReason.resolve(hasVisibleRows: !allSectionsFilterToZero(sections),
-                                allCategoriesOff: couldShowMembers == false,
+                                allCategoriesOff: !(couldShowMembers && couldShowOrganizationTraits),
                                 storeIsEmpty: anyMemberProbe.isEmpty,
                                 searchIsEmpty: searchText.wrappedValue.isEmpty)
     }
@@ -194,13 +199,22 @@ struct FilteredMemberPortfoliosView: View {
         case .listHasRows, .refreshing, .buildingDatabase:
             return nil
 
-        case .noCategoriesEnabled:
+        case .noCategoriesEnabled where couldShowMembers == false:
             return Text("""
                         Warning: all member categories in the Settings tab are disabled. \
                         Please enable one or more of them.
                         """,
                         tableName: "PhotoClubHub.SwiftUI",
                         comment: "Hint to the user if all of the Settings toggles are disabled.")
+
+        case .noCategoriesEnabled:
+            return Text("""
+                        Warning: \
+                        standard, inactive and template organizations are all switched off in the Settings tab. \
+                        Please switch on one or more of them.
+                        """,
+                        tableName: "PhotoClubHub.SwiftUI",
+                        comment: "Hint to the user if the Show standard, inactive and template toggles are all off.")
 
         case .databaseEmpty:
             return Text("""
@@ -319,6 +333,7 @@ struct FilteredMemberPortfoliosView: View {
             List { // lists are "Lazy" automatically
                 FilteredMemberPortfoliosView(memberPredicate: memberPredicate,
                                              couldShowMembers: true,
+                                             couldShowOrganizationTraits: true,
                                              searchText: $searchText,
                                              selectedPortfolio: $selectedPortfolio)
             }
@@ -329,6 +344,7 @@ struct FilteredMemberPortfoliosView: View {
             List { // lists are "Lazy" automatically
                 FilteredMemberPortfoliosView(memberPredicate: memberPredicate,
                                              couldShowMembers: true,
+                                             couldShowOrganizationTraits: true,
                                              searchText: $searchText,
                                              selectedPortfolio: $selectedPortfolio)
             }

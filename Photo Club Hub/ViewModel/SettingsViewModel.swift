@@ -102,11 +102,22 @@ struct SettingsStruct { // order in which they are shown on Preferences page
             showFormerMembers || showDeceasedMembers || showExternalCoaches
     }
 
-    /// Whether clubs or museums are on, so that the maps can show markers. If not, `organizationPredicate` returns
-    /// `FALSEPREDICATE`, the Maps tab explains its empty list, and the Organizations section of the Settings tab shows
-    /// a warning.
-    var couldShowOrganizations: Bool {
+    /// Whether clubs or museums are on. If not, the Settings tab hides the toggles that apply to them.
+    var couldShowOrganizationTypes: Bool {
         showClubs || showMuseums
+    }
+
+    /// Whether at least one of the standard, inactive and template toggles is on (#900). If not, `organizationTraits`
+    /// is empty, so both the Maps and the Clubs tab show nothing, and each explains why.
+    var couldShowOrganizationTraits: Bool {
+        organizationTraits.isEmpty == false
+    }
+
+    /// Whether the maps can show markers: an organization type and an organization trait are both on. If not,
+    /// `organizationPredicate` returns `FALSEPREDICATE`, the Maps tab explains its empty list, and the Organizations
+    /// section of the Settings tab shows a warning.
+    var couldShowOrganizations: Bool {
+        couldShowOrganizationTypes && couldShowOrganizationTraits
     }
 
     /// The organization traits (Data#111) specified by app switches: standard organizations while
@@ -137,10 +148,10 @@ struct SettingsStruct { // order in which they are shown on Preferences page
     ///
     /// `showClubs` and `showMuseums` play no part here: they only filter the Maps tab.
     ///
-    /// Returns `FALSEPREDICATE` when every member category is off.
+    /// Returns `FALSEPREDICATE` when every member category is off, or every organization trait.
     var memberPredicate: NSPredicate {
         // Without any category, nothing is shown. Also needed because an empty format string would not parse.
-        guard couldShowMembers else { return NSPredicate(format: "FALSEPREDICATE") }
+        guard couldShowMembers && couldShowOrganizationTraits else { return NSPredicate(format: "FALSEPREDICATE") }
 
         var format = ""
         let args: [NSManagedObject] = [] // array from which to fetch the %@ values
@@ -201,9 +212,10 @@ struct SettingsStruct { // order in which they are shown on Preferences page
     /// An organization is shown if its type is enabled (`showClubs`, `showMuseums`) and it has at least one of the
     /// `organizationTraits`.
     ///
-    /// Returns `FALSEPREDICATE` when both types are off.
+    /// Returns `FALSEPREDICATE` when both types are off, or every organization trait.
     var organizationPredicate: NSPredicate {
         // Without clubs or museums, nothing is shown. Also needed because an empty format string would not parse.
+        // Without any trait, nothing is shown either.
         guard couldShowOrganizations else { return NSPredicate(format: "FALSEPREDICATE") }
 
         var format = ""

@@ -76,6 +76,8 @@ struct MemberPortfolioView: View {
                 }
                 FilteredMemberPortfoliosView(memberPredicate: settingsModel.settings.memberPredicate,
                                              couldShowMembers: settingsModel.settings.couldShowMembers,
+                                             couldShowOrganizationTraits:
+                                                 settingsModel.settings.couldShowOrganizationTraits,
                                              searchText: $searchText,
                                              selectedPortfolio: $selectedPortfolio)
             }
