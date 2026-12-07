@@ -132,9 +132,12 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                           geo: geo)
             let persistenceController = PersistenceController.shared // for Core Data
             let viewContext = persistenceController.container.viewContext
+
+            // Counts the standard clubs - regardless of the current state of the Settings switches (#900): the sentence
+            // states how many real clubs the app knows, so it shouldn't change when standard clubs are switched off.
             let orgCount = Organization.count(context: viewContext,
                                               organizationTypeE: OrganizationTypeEnum.club,
-                                              including: settingsModel.settings.organizationTraits)
+                                              including: [.standard])
             ReadmeSection(LocalizedStringResource("§3.06.b \(orgCount)", // dynamic via query
                                                   table: "PhotoClubHub.Readme",
                                                   comment: "Paragraph in the Readme screen"),
