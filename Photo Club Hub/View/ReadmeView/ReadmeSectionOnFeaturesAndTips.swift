@@ -11,8 +11,7 @@ import Photo_Club_Hub_Data // for types like Organization
 struct ReadmeSectionOnFeaturesAndTips: View {
     let geo: GeometryProxy
     public init(geo: GeometryProxy) { self.geo = geo }
-    @ObservedObject private var settingsModel = SettingsViewModel.shared // so the club count follows the switches
-    // Minor differences between the iOS 26 and 17/18 versions are handled by logic rather than having 2 file copies
+    // Minor differences between the iOS 26 and 17/18 versions are handled inline rather than having two file versions
     private var iOS2627: Bool { if #available(iOS 26, *) { true } else { false } }
 
     var body: some View {
