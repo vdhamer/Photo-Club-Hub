@@ -5,9 +5,9 @@
 //  Created by Claude Code (guided by Peter van den Hamer) on 23/11/2026.
 //
 
-import Testing
-import CoreData // for NSFetchRequest
-import Photo_Club_Hub_Data // for PersistenceController, Organization, OrganizationStatus, etc.
+import Testing              // for macros like @Test
+import CoreData             // for NSFetchRequest
+import Photo_Club_Hub_Data  // for PersistenceController, Organization, OrganizationStatus, etc.
 @testable import Photo_Club_Hub
 
 // Organizations that stopped, or may have stopped, are hidden unless "showInactiveOrganizations" is on (#891, #892).
@@ -21,21 +21,21 @@ struct OrganizationStatusPredicateTests {
 
     /// Creates one club per `OrganizationStatus`, with that status as its name,
     /// and gives each club one current member, with that status as the member's family name.
-    private func createClubs() throws {
-        for status in OrganizationStatus.allCases {
-            let organization = Organization.findCreateUpdate(
+    private func createClubPerStatus() throws {
+        for status in OrganizationStatus.allCases { // .active, .inactive, .possiblyInactive, .rejected
+            let organization = Organization.findCreateUpdate( // one organization per status
                 context: context,
                 organizationTypeEnum: OrganizationTypeEnum.club,
-                idPlus: OrganizationIdPlus(fullName: status.rawValue, // e.g. "active" or "possiblyInactive"
+                idPlus: OrganizationIdPlus(fullName: status.rawValue, // e.g. "active"
                                            town: "Testtown",
-                                           nickname: status.rawValue) // e.g. "active" or "possiblyInactive"
+                                           nickname: status.rawValue) // e.g. "active"
             )
             organization.status_ = status.rawValue // the public init of OrganizationOptionalFields has no status
-            let photographer = Photographer.findCreateUpdate(
+            let photographer = Photographer.findCreateUpdate( // one photographer per status
                 context: context,
                 personName: PersonName(givenName: "Jan", infixName: "", familyName: status.rawValue)
             )
-            _ = MemberPortfolio.findCreateUpdate(
+            _ = MemberPortfolio.findCreateUpdate( // put photographer "active" in club "active", etc.
                 bgContext: context,
                 organization: organization,
                 photographer: photographer // different photographer for every clubs in the for-loop
@@ -44,25 +44,10 @@ struct OrganizationStatusPredicateTests {
         try context.save()
     }
 
-    /// The default settings, with every setting these tests depend on set explicitly,
-    /// so that a change to `SettingsStruct.defaultValue` can't change what they test.
-    /// `allTypesShortcut` turns museums on as well as clubs, so that `organizationPredicate` takes its shortcut for
-    /// "all types". Off, it builds a "clubs only" clause instead. The test data holds only clubs, so both give the same
-    /// result, and the status clause gets tested on both paths.
-    private func settings(showInactive: Bool, allTypesShortcut: Bool) -> SettingsStruct {
-        var settings = SettingsStruct.defaultValue
-        settings.showClubs = true // the test data holds only clubs
-        settings.showCurrentMembers = true // the test data holds only current members
-        settings.showStandardOrganizations = true
-        settings.showInactiveOrganizations = showInactive
-        settings.showTemplateOrganizations = false
-        settings.showMuseums = allTypesShortcut
-        return settings
-    }
-
-    /// Names of the clubs on the Maps tab, and family names of the members on the Clubs tab.
-    /// Both are status names, so the two sets can be compared directly.
-    private func shown(_ settings: SettingsStruct) throws -> (clubs: Set<String>, members: Set<String>) {
+    /// Names of the clubs (that pass the filters) shown on the Maps tab, and family names of the members on the Clubs tab.
+    /// A club and its member share a name, so the two sets of Strings can be compared directly
+    /// (a status name from `createClubPerStatus`, or a template club's name from `createTemplateClubs`).
+    private func shownClubsAndMembers(_ settings: SettingsStruct) throws -> (clubs: Set<String>, members: Set<String>) {
         let organizationRequest = NSFetchRequest<Organization>(entityName: "Organization")
         organizationRequest.predicate = settings.organizationPredicate // fancily computed property
 
@@ -73,37 +58,21 @@ struct OrganizationStatusPredicateTests {
                 members: Set(try context.fetch(memberRequest).map { $0.photographer.familyName }))
     }
 
-    @Test("By default only active clubs and their members are shown", arguments: [true, false])
-    func activeOnly(allTypesShortcut: Bool) throws {
-        try createClubs()
-        let shown = try shown(settings(showInactive: false, allTypesShortcut: allTypesShortcut))
-        #expect(shown.clubs == ["active"])
-        #expect(shown.members == ["active"])
-    }
-
-    @Test("The setting adds inactive and possibly inactive clubs, but never rejected ones", arguments: [true, false])
-    func inactiveToo(allTypesShortcut: Bool) throws {
-        try createClubs()
-        let shown = try shown(settings(showInactive: true, allTypesShortcut: allTypesShortcut))
-        #expect(shown.clubs == ["active", "inactive", "possiblyInactive"]) // order insensitive because these are Sets
-        #expect(shown.members == ["active", "inactive", "possiblyInactive"])
-    }
-
     /// Adds two template clubs (#900), each with one current member whose family name is the club's name:
     /// "template" (active) and "inactiveTemplate" (stopped, so it has two traits).
     private func createTemplateClubs() throws {
-        for (name, status) in [("template", OrganizationStatus.active),
-                               ("inactiveTemplate", .inactive)] {
+        for (orgName, status) in [("template", OrganizationStatus.active),
+                                  ("inactiveTemplate", .inactive)] {
             let organization = Organization.findCreateUpdate(
                 context: context,
                 organizationTypeEnum: OrganizationTypeEnum.club,
-                idPlus: OrganizationIdPlus(fullName: name, town: "Testtown", nickname: name)
+                idPlus: OrganizationIdPlus(fullName: orgName, town: "Testtown", nickname: orgName)
             )
             organization.status_ = status.rawValue
             organization.isTemplate = true // all these clubs are template clubs
             let photographer = Photographer.findCreateUpdate(
                 context: context,
-                personName: PersonName(givenName: "Jan", infixName: "", familyName: name)
+                personName: PersonName(givenName: "Jan", infixName: "", familyName: orgName)
             )
             _ = MemberPortfolio.findCreateUpdate(bgContext: context, organization: organization,
                                                  photographer: photographer)
@@ -111,31 +80,92 @@ struct OrganizationStatusPredicateTests {
         try context.save()
     }
 
-    // An organization is shown if it has at least one trait that a switch shows (Data#111), so the template club that
-    // stopped is shown with either switch on.
-    @Test("Template clubs and their members follow their own switch", arguments: [
-        (showInactive: false, showTemplates: false, expected: ["active"]),
-        (showInactive: false, showTemplates: true, expected: ["active", "template", "inactiveTemplate"]),
-        (showInactive: true, showTemplates: false,
-            expected: ["active", "inactive", "possiblyInactive", "inactiveTemplate"]),
-        (showInactive: true, showTemplates: true,
-            expected: ["active", "inactive", "possiblyInactive", "template", "inactiveTemplate"])
-    ])
-    func templateClubs(showInactive: Bool, showTemplates: Bool, expected: [String]) throws {
-        try createClubs()
+    /// The default settings, with every setting these tests depend on explicitly given a value inside this function
+    /// so that a change to `SettingsStruct.defaultValue` can't change the test specifications.
+    ///
+    /// `clubsAndMuseumsBothOn` turns museums on as well as clubs, so that `organizationPredicate` uses a shortcut
+    /// for "all types". Off, it builds a "clubs only" clause instead. The test data holds only clubs, so both return the
+    /// same result, and the trait clause gets tested on both paths.
+    private func baselineSettings(showInactive: Bool, clubsAndMuseumsBothOn: Bool) -> SettingsStruct {
+        var settings = SettingsStruct.defaultValue // following lines overrule the defaultValues we care about here
+
+        settings.showClubs = true           // the test data holds only clubs
+        settings.showCurrentMembers = true  // the test data holds only current members
+        settings.showStandardOrganizations = true
+        settings.showInactiveOrganizations = showInactive
+        settings.showTemplateOrganizations = false
+        settings.showMuseums = clubsAndMuseumsBothOn
+        return settings
+    }
+
+    /// One run of `organizationSwitches`: the three switches, and the club names expected on both tabs
+    /// (see `createClubPerStatus` and `createTemplateClubs`).
+    struct OrganizationSwitchCombination: Sendable {
+        let standard: Bool
+        let inactive: Bool
+        let template: Bool
+        let expectedNames: Set<String> // order insensitive
+    }
+
+    // An organization is shown if it has at least one trait who's switch is enabled (Data#111), so the template club
+    // that stopped is shown with either the inactive or the template switch on. The rejected club never shows.
+    // Every combination runs on both paths of `organizationPredicate` (see `baselineSettings`),
+    // except all three switches off, which `organizationTraitsOff` tests.
+    @Test("Organizations and their members follow the standard, inactive and template switches", arguments: [
+        OrganizationSwitchCombination(standard: true,
+                                      inactive: false,
+                                      template: false,
+                                      expectedNames: ["active"]),
+        OrganizationSwitchCombination(standard: true,
+                                      inactive: false,
+                                      template: true,
+                                      expectedNames: ["active", "template", "inactiveTemplate"]),
+        OrganizationSwitchCombination(standard: true,
+                                      inactive: true,
+                                      template: false,
+                                      expectedNames: ["active", "inactive", "possiblyInactive", "inactiveTemplate"]),
+        OrganizationSwitchCombination(standard: true,
+                                      inactive: true,
+                                      template: true,
+                                      expectedNames: ["active", "inactive", "possiblyInactive",
+                                                      "template", "inactiveTemplate"]),
+        // (false,false,false) is redundant with test "Clubs and museums off...", but added for clarity
+        OrganizationSwitchCombination(standard: false,
+                                      inactive: false,
+                                      template: false,
+                                      expectedNames: []),
+        OrganizationSwitchCombination(standard: false,
+                                      inactive: false,
+                                      template: true,
+                                      expectedNames: ["template", "inactiveTemplate"]),
+        OrganizationSwitchCombination(standard: false,
+                                      inactive: true,
+                                      template: false,
+                                      expectedNames: ["inactive", "possiblyInactive", "inactiveTemplate"]),
+        OrganizationSwitchCombination(standard: false,
+                                      inactive: true,
+                                      template: true,
+                                      expectedNames: ["inactive", "possiblyInactive", "template", "inactiveTemplate"])
+    ], [true, false]) // clubsAndMuseumsBothOn
+    func organizationSwitches(switches: OrganizationSwitchCombination, clubsAndMuseumsBothOn: Bool) throws {
+        try createClubPerStatus()
         try createTemplateClubs()
-        var settings = settings(showInactive: showInactive, allTypesShortcut: false)
-        settings.showTemplateOrganizations = showTemplates
-        let shown = try shown(settings)
-        #expect(shown.clubs == Set(expected))
-        #expect(shown.members == Set(expected))
+        // apply the four parameterized settings Toggles
+        var settings: SettingsStruct = baselineSettings(showInactive: switches.inactive, // 1
+                                                        clubsAndMuseumsBothOn: clubsAndMuseumsBothOn) // 2
+        settings.showStandardOrganizations = switches.standard // 3
+        settings.showTemplateOrganizations = switches.template // 4
+        let shownClubsAndMembers = try shownClubsAndMembers(settings)
+        #expect(shownClubsAndMembers.clubs == switches.expectedNames)
+        #expect(shownClubsAndMembers.members == switches.expectedNames)
     }
 
     // With clubs and museums off the maps show nothing, and `couldShowOrganizations` tells the Maps tab to explain why.
     // The Clubs tab ignores these two toggles, so its members stay.
     @Test("Clubs and museums off: no organizations, members still shown", arguments: [true, false])
     func organizationTypesOff(showInactive: Bool) {
-        var settings = settings(showInactive: showInactive, allTypesShortcut: false) // current members on
+        var settings = baselineSettings(showInactive: showInactive,
+                                        clubsAndMuseumsBothOn: false) // current members on
         settings.showClubs = false
         settings.showMuseums = false
         #expect(settings.organizationPredicate == NSPredicate(format: "FALSEPREDICATE"))
@@ -148,7 +178,8 @@ struct OrganizationStatusPredicateTests {
     // The Maps tab doesn't depend on member categories, so its clubs stay.
     @Test("All member categories off: no members, organizations still shown", arguments: [true, false])
     func memberCategoriesOff(showInactive: Bool) {
-        var settings = settings(showInactive: showInactive, allTypesShortcut: false) // clubs on
+        var settings = baselineSettings(showInactive: showInactive,
+                                        clubsAndMuseumsBothOn: false) // clubs on
         settings.showCurrentMembers = false
         settings.showOfficers = false // set after showCurrentMembers, whose didSet also sets it
         settings.showAspiringMembers = false
@@ -163,10 +194,12 @@ struct OrganizationStatusPredicateTests {
     }
 
     // With the standard, inactive and template switches all off, both tabs show nothing, and
-    // `couldShowOrganizationTraits` tells both to explain why (#900). Clubs, museums and members stay on.
+    // `couldShowOrganizationTraits` tells both to explain why (#900). Clubs and current members stay on.
     @Test("Standard, inactive and template organizations off: no organizations, no members", arguments: [true, false])
-    func organizationTraitsOff(allTypesShortcut: Bool) {
-        var settings = settings(showInactive: false, allTypesShortcut: allTypesShortcut) // template switch off
+    func organizationTraitsOff(clubsAndMuseumsBothOn: Bool) {
+        // the inactive and template switches are off
+        var settings = baselineSettings(showInactive: false,
+                                        clubsAndMuseumsBothOn: clubsAndMuseumsBothOn)
         settings.showStandardOrganizations = false
         #expect(settings.organizationPredicate == NSPredicate(format: "FALSEPREDICATE"))
         #expect(settings.memberPredicate == NSPredicate(format: "FALSEPREDICATE"))
@@ -179,7 +212,7 @@ struct OrganizationStatusPredicateTests {
     // The People tab hides what is never shown, rejected organizations, and follows only the template switch (#900).
     @Test("People tab: a photographer known only from a rejected club is hidden, inactive clubs stay")
     func peopleTabHidesRejected() throws {
-        try createClubs()
+        try createClubPerStatus()
         let photographers = try context.fetch(NSFetchRequest<Photographer>(entityName: "Photographer"))
         let shown = Set(photographers.filter { $0.isShownOnPeopleTab(showingTemplates: false) }.map { $0.familyName })
         #expect(shown == ["active", "inactive", "possiblyInactive"]) // "rejected" case not shown
@@ -193,7 +226,7 @@ struct OrganizationStatusPredicateTests {
          expected: ["active", "inactive", "possiblyInactive", "template", "inactiveTemplate", "rejectedTemplate"])
     ])
     func peopleTabFollowsTemplateSwitch(showingTemplates: Bool, expected: [String]) throws {
-        try createClubs()
+        try createClubPerStatus()
         try createTemplateClubs()
         let rejectedTemplate = Organization.findCreateUpdate(
             context: context,
@@ -219,7 +252,7 @@ struct OrganizationStatusPredicateTests {
 
     @Test("People tab: only the membership of the rejected club is left out")
     func peopleTabLeavesOutRejectedMembership() throws {
-        try createClubs()
+        try createClubPerStatus()
         let photographer = Photographer.findCreateUpdate(
             context: context,
             personName: PersonName(givenName: "Jan", infixName: "", familyName: "both")
