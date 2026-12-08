@@ -119,6 +119,7 @@
 
 /* Begin PBXFileReference section */
 		2EDFF7B2966DDEFB3F084C23 /* LocationAuthorizationObserver1717.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationAuthorizationObserver1717.swift; sourceTree = "<group>"; };
+		32BC7FD743CB990E6933D267 /* FilteredMapsView+Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilteredMapsView+Preview.swift"; sourceTree = "<group>"; };
 		3384213C8E634E3BA2235CD8 /* draft-level2.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "draft-level2.py"; sourceTree = "<group>"; };
 		3705AFC52E7381D10067CE6B /* fkGestel.level2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fkGestel.level2.json; sourceTree = "<group>"; };
 		370752E0300A257600B0654C /* MemberPortfolioView+Screenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MemberPortfolioView+Screenshot.swift"; sourceTree = "<group>"; };
@@ -252,7 +253,6 @@
 		37F7F53C2EC8A028000F1889 /* PreludeImage2627.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreludeImage2627.swift; sourceTree = "<group>"; };
 		37F890A12FB0C0DE00A1B2C3 /* Language+InterfaceLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Language+InterfaceLanguage.swift"; sourceTree = "<group>"; };
 		37F890A32FB0C0DE00A1B2C3 /* FilteredMapsView+Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilteredMapsView+Search.swift"; sourceTree = "<group>"; };
-		32BC7FD743CB990E6933D267 /* FilteredMapsView+Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilteredMapsView+Preview.swift"; sourceTree = "<group>"; };
 		7BFC92003F253A5239217BC7 /* LocationAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationAccess.swift; sourceTree = "<group>"; };
 		92188A9A6BD04E6D8A835019 /* restore-workspace.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "restore-workspace.sh"; sourceTree = "<group>"; };
 		AFE6A106F832D12AEC32F9D1 /* LocationDeniedTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationDeniedTip.swift; sourceTree = "<group>"; };
@@ -698,7 +698,6 @@
 			children = (
 				D03DE5CC2C28439800130680 /* App */,
 				D0831A18277F72110049AB84 /* View */,
-				37EA14EA2FB0CCD6000D8EDF /* DualImageWithCaptionAndControls.swift */,
 				D0831A23277F72340049AB84 /* ViewModel */,
 				D0831A48277F736C0049AB84 /* Documentation */,
 				D0831A3F277F731C0049AB84 /* Extensions */,
@@ -723,6 +722,7 @@
 				D081655D278616710078AB16 /* SinglePortFolioView */,
 				D0FE77E32BB9AE9000272077 /* ItemFilterStatsView */,
 				D0FCF2E429B558B500F31442 /* VoteOnRoadmapView */,
+				37EA14EA2FB0CCD6000D8EDF /* DualImageWithCaptionAndControls.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
