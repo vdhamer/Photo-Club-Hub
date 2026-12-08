@@ -19,7 +19,7 @@ USER-FACING CHANGES
   * **3.11.1** stops nearly every organization being saved again when unchanged data is reloaded: each such save made an unlocked map redo all its markers ([Data#123](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/123)), part of [#906](https://github.com/vdhamer/Photo-Club-Hub/issues/906). An empty `maintainerEmail` now leaves a stored address alone. Its Core Data model `3_11_1` is identical to `3_11_0`.
   * **3.11.0** adds an `isTemplate` flag, read from Level 1, for the imaginary template organizations, and `OrganizationTrait` with predicates that select organizations by trait ([Data#111](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/111)), which [#900](https://github.com/vdhamer/Photo-Club-Hub/issues/900) builds on. `Organization.count(context:organizationTypeE:including:)` replaces `count(context:organizationTypeE:)`; the README passes it `[.standard]`, so its club count covers the regular clubs whatever the Settings switches show. It adds `PhotographerExpertise.inScopeFetchRequest(expertiseID:)`, moved in from the HTML app ([Data#124](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/124)), and checks whether a name contains the word at all before creating an `NLTokenizer` ([Data#113](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/113)), part of [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901). Its Core Data model `3_11_0` adds the `isTemplate` column.
 
-- Tested with Xcode 27.3 RC1 (27C47) and iOS 27.3 RC (24C60)
+- Tested with Xcode 27.3 RC1 (27C47) and iOS 27.3 RC (24C64)
 
 </details>
 
