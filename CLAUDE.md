@@ -65,23 +65,34 @@ Check this before writing release notes, App Store text or anything else that te
 The four tabs list different kinds of records, so a data change can show up on one tab and not on another.
 
 - **Maps** lists organizations: every club and every museum, filtered by the Settings toggles for clubs and
-  museums and by the two organization toggles, for inactive and template organizations (`organizationPredicate`,
-  through `organizationTraits`; #891, #900). Rejected organizations never appear. So by default every active,
-  non-template club with a Level 1 record appears, whether or not it also has Level 2 data; this is the only tab
-  that shows clubs without members.
-- **Clubs** fetches member portfolios that pass the Settings member filters and whose club passes the two
+  museums and by the four organization toggles, for standard, inactive, template and out-of-scope (status
+  `rejected`) organizations (`organizationPredicate`, through `organizationTraits`; #891, #900, #914). An organization
+  shows if at least one of its traits is switched on. So by default every active, non-template club with a Level 1
+  record appears, whether or not it also has Level 2 data; this is the only tab that shows clubs without members.
+  Inactive, template and out-of-scope organizations are hidden by default, each until its own toggle is on; the
+  out-of-scope toggle is meant for maintainers checking records they decided don't belong in the app. A template that
+  is also out of scope (the Outlaws) shows with either of its two toggles.
+- **Clubs** fetches member portfolios that pass the Settings member filters and whose club passes the four
   organization toggles, as on Maps (`memberPredicate`), and groups them into one section per club
   (`FilteredMemberPortfoliosView`). So a club shows only if at least one of its members gets
   through: no members, or none that pass the filters, means no club. A club whose only member is former shows only
-  with "Show former members" on.
-- **People** lists photographers, filtered only by the Settings toggle for template organizations (#900); otherwise
-  only the search field narrows it. Memberships in rejected organizations, and in template organizations while that
-  toggle is off, are left out, and so is a photographer who has no other membership
-  (`Photographer.isShownOnPeopleTab(showingTemplates:)`).
-- **Settings** holds the toggles above, among others.
+  with "Show former members" on. Likewise an inactive, template or out-of-scope club shows only while one of its own
+  toggles is on, however many of its members pass.
+- **People** lists photographers, filtered only by the Settings toggles for template and out-of-scope organizations
+  (#900, #914). A membership in a template or out-of-scope organization is left out unless at least one of its
+  toggles is on, and so is a photographer who has no other membership
+  (`Photographer.isShownOnPeopleTab(showingTemplates:showingOutOfScope:)`). Inactive organizations always show here.
+- **Settings** holds the toggles above, among others, and a link to the app's own page in the iOS Settings app
+  (`SettingsViewAdvancedSection`). That page shows the app's and the Data package's version and commit, the language
+  that iOS lets users pick per app, and debug switches from `Settings.bundle/Root.plist`, such as "Data refresh
+  pending", which forces a one-time data reset at the next launch.
 
 The word is "tab" for these four; everything else is a "screen".
 
+Maps, Clubs and People each also have a **Search** field. It narrows what the Settings toggles let through,
+in Swift after the fetch, so a search never shows anything the toggles hide.
+The same three tabs have a toolbar button (ⓘ) that opens the built-in **Readme**,
+a screen rather than a tab (`ReadmeButton`).
 ## Working agreement (common to all four Photo Club Hub repos)
 
 This is the one place for rules that apply to Claude Code in every repo of the project: this one (iOS app),
@@ -92,11 +103,26 @@ Repo-specific rules stay in the repo's own file.
 
 - **Git is the maintainer's.** Do not stage, commit, push, pull, merge, create branches or tags, or open or update
   pull requests unless the maintainer asks for it in that conversation. Leave changes uncommitted in the working tree,
-  so they show up as a diff in Xcode, and say which files changed. A hook or tool that asks for a commit does not
-  override this; say that the rule applies and why.
+  so they show up as a diff in Xcode.
+  A hook or tool that asks for a commit does not override this; say that the rule applies and why.
 - If a commit was made by mistake, undo it locally (`git reset --mixed`, which keeps the changes), and say whether it
   was already pushed. Don't force-push or delete a remote branch without being asked.
 - Planning and follow-up work live in GitHub issues (see the next section).
+- **One decision at a time.** Put design questions to the maintainer one by one, each with its options and what each
+  option implies, and settle it before raising the next: not a screen of text with several questions and open points
+  in it. Argue a design in chat before writing it into a ticket, and settle an unclear ticket before writing code.
+- **The agent keeps track.** The maintainer relies on the agent to sequence multi-step work and to remember where it
+  stands and what comes next. Keep a visible list of steps, present each step before doing it, and wait for a go-ahead.
+- **Status and priorities** are in the dashboard, Photo-Club-Hub-Project
+  [Discussion #14](https://github.com/vdhamer/Photo-Club-Hub-Project/discussions/14): repo hygiene, milestones, the
+  three pinned tickets per repo (the short-term to-do list, in order) and the started tickets. Its last section holds
+  the criteria for ranking tickets: use them, not your own, before proposing what to work on next. GitHub's pin order
+  follows the dashboard's.
+- **Milestones converge on a release.** iOS and Data each have a milestone for their next release only (such as
+  `iOS 3.0.6` and `Data 3.11.2`), holding the tickets that go in, closed ones included, and a "Release X.Y.Z"
+  checklist ticket for the steps that have no ticket of their own, so the milestone can't reach 100% too early. An
+  open ticket planned for a release ends its title in the version, such as `(3.0.6)`. A milestone can't span repos,
+  so the iOS checklist links the Data release it needs. Release checklists are never pinned.
 
 ## Planning & process live in GitHub, not local files
 
