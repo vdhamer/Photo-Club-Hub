@@ -83,7 +83,8 @@ struct SettingsViewOrganizationsSection: View {
             // Topmost organization status toggle. Is similar to "Show current members" member toggles.
             // When switched off, it hides all organization from maps except those defined by the remaining
             // organization toggles (inactive, template, out-of-scope). So each toggle is about hiding/unhiding
-            // a set of organizations, and these sets have no overlap by design.
+            // a set of organizations. The standard set overlaps with none of the others by design, but the others can
+            // overlap: "Template Club That Stopped" is both inactive and template, and shows while either toggle is on.
             if settings.couldShowOrganizationTypes {
                 HStack(spacing: SettingsView.iconSpacing) { // Show standard organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // as a standard one on the maps
