@@ -44,6 +44,7 @@ and into the topic's table, in the topic's logical order.
 | <a id="possibly-inactive"></a>Possibly inactive *(status)* | A club or museum with clear signs that it may have stopped, but no confirmation. Not: Inactive. | mogelijk niet meer actief | `"possiblyInactive"` | `.possiblyInactive` |
 | <a id="rejected"></a>Rejected *(status)* | Looks like a photo club, but a maintainer decided it does not count as one. Not: Inactive. | afgewezen (proposal, never shown to users) | `"rejected"` | `.rejected` |
 | <a id="in-scope"></a>In scope *(status)* | Any status except rejected: a club or museum the project counts, running or not. Not: Active. | – (never shown to users) | – | `inScopePredicate`, `inScopeOrganizationPredicate`, `inScopeFetchRequest` |
+| <a id="standard"></a>Standard *(organization)* | An active club or museum that is not a template: what the app shows by default. Not: Active, since an active template club is not standard. | standaard | – (no stored flag: none of the other traits) | `OrganizationTrait.standard`, `showStandardOrganizations` |
 
 #### Still to define
 

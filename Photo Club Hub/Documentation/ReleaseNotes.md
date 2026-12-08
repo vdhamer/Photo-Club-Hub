@@ -4,6 +4,12 @@ KNOWN ISSUES IN 3.0.5, PLANNED FOR 3.0.6
 
 - **The app can stop responding while data is loading.** If you unlock a map, or search on the Maps tab, while the data is still loading, the app can stop responding for a minute or longer. It recovers by itself once the data has loaded. ([#906](https://github.com/vdhamer/Photo-Club-Hub/issues/906), [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901))
 
+USER-FACING CHANGES
+
+- **Sample clubs and museums are hidden.** A few clubs and museums in the app are imaginary: they exist as examples for the people who edit the club data files. They no longer appear on the Maps, Clubs and People tabs, and the club count in the Readme no longer includes them. To see them anyway, turn on "Show template organizations" in the Organizations section of the Settings tab; the line below it says what they are for. Since 3.0.3 they were shown like any other club, so that a maintainer could compare a data file with what the app shows; the new toggle keeps that possible. ([#900](https://github.com/vdhamer/Photo-Club-Hub/issues/900), [Data#111](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/111))
+
+- **Three toggles decide which clubs and museums you see.** The Organizations section of the Settings tab now starts with "Show standard organizations", on by default, followed by "Show inactive organizations" and "Show template organizations". Each toggle adds its own group: with only "Show inactive organizations" on, the maps show just the clubs and museums that stopped or may have stopped. All three apply to the Clubs tab as well; the template toggle also applies to the People tab. With all three off, the Maps and Clubs tabs stay empty and say why, and a warning below the toggles says so too. While only clubs or only museums are shown, the toggles say "clubs" or "museums" instead of "organizations". ([#900](https://github.com/vdhamer/Photo-Club-Hub/issues/900))
+
 <details>
 <summary><b>STRUCTURAL</b>: built with Data 3.11.1</summary>
 

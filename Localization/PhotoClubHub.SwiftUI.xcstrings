@@ -1370,7 +1370,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon voorbeeld%@"
+            "value" : "Toon template %@"
           }
         }
       }
@@ -1678,7 +1678,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: de Kaarten en Clubs tabs tonen niets indien standaard-, inactieve en voorbeeldorganisaties alle drie uit staan."
+            "value" : "Waarschuwing: de Kaarten en Clubs tabs tonen niets als standaard-, inactieve en template organisaties alle drie uitstaan."
           }
         }
       }
@@ -1712,7 +1712,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: standaard-, inactieve en voorbeeldorganisaties staan alle drie uit in de Instellingen tab. Zet er minstens één aan."
+            "value" : "Waarschuwing: standaard-, inactieve en template organisaties staan alle drie uit in de Instellingen tab. Zet er minstens één aan."
           }
         }
       }
@@ -1729,7 +1729,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: standaard-, inactieve en voorbeeldorganisaties staan alle drie uit in de Instellingen tab. Om landkaarten te zien, moet er minstens één aanstaan."
+            "value" : "Waarschuwing: standaard-, inactieve en template organisaties staan alle drie uit in de Instellingen tab. Om landkaarten te zien, moet er minstens één aanstaan."
           }
         }
       }
