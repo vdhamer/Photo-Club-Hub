@@ -1700,36 +1700,36 @@
         }
       }
     },
-    "Warning: standard, inactive and template organizations are all switched off in the Settings tab. Please switch on one or more of them." : {
-      "comment" : "Hint to the user if the Show standard, inactive and template toggles are all off.",
+    "Warning: standard, inactive, template and out-of-scope organizations are all switched off in the Settings tab. Please switch on one or more of them." : {
+      "comment" : "Hint to the user if the Show standard, inactive, template and out-of-scope toggles are all off.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warning: standard, inactive and template organizations are all switched off in the Settings tab. Please switch on one or more of them."
+            "value" : "Warning: standard, inactive, template and out-of-scope organizations are all switched off in the Settings tab. Please switch on one or more of them."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: standaard-, inactieve en template organisaties staan alle drie uit in de Instellingen tab. Zet er minstens één aan."
+            "value" : "Waarschuwing: standaard-, inactieve, template en afgekeurde organisaties staan alle vier uit in de Instellingen tab. Zet er minstens één aan."
           }
         }
       }
     },
-    "Warning: standard, inactive and template organizations are all switched off in the Settings tab. To see maps, please switch on at least one of them." : {
-      "comment" : "Hint to the user if the Show standard, inactive and template toggles are all off.",
+    "Warning: standard, inactive, template and out-of-scope organizations are all switched off in the Settings tab. To see maps, please switch on at least one of them." : {
+      "comment" : "Hint to the user if the Show standard, inactive, template and out-of-scope toggles are all off.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warning: standard, inactive and template organizations are all switched off in the Settings tab. To see maps, please switch on at least one of them."
+            "value" : "Warning: standard, inactive, template and out-of-scope organizations are all switched off in the Settings tab. To see maps, please switch on at least one of them."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waarschuwing: standaard-, inactieve en template organisaties staan alle drie uit in de Instellingen tab. Om landkaarten te zien, moet er minstens één aanstaan."
+            "value" : "Waarschuwing: standaard-, inactieve, template en afgekeurde organisaties staan alle vier uit in de Instellingen tab. Om landkaarten te zien, moet er minstens één aanstaan."
           }
         }
       }
