@@ -74,17 +74,18 @@ struct SettingsViewOrganizationsSection: View {
                        isOn: $settings.showMuseums.animation())
             }
 
-            // The three toggles below determine which organizations are shown on the Maps tab. The section is named
+            // The four toggles below determine which organizations are shown on the Maps tab. The section is named
             // after the concept, "Organizations", not after a tab, so their labels don't name the tabs they apply to.
             // The toggles are hidden if clubs and museums are both off. Their values then still
             // apply to the Clubs tab, which ignores those two toggles, but can't be changed until one is back on.
-            // They stay visible while all three are off, so that they can be switched back on (#900).
+            // They stay visible while all four are off, so that they can be switched back on (#900, #914).
 
             // Topmost organization status toggle. Is similar to "Show current members" member toggles.
             // When switched off, it hides all organization from maps except those defined by the remaining
             // organization toggles (inactive, template, out-of-scope). So each toggle is about hiding/unhiding
             // a set of organizations. The standard set overlaps with none of the others by design, but the others can
             // overlap: "Template Club That Stopped" is both inactive and template, and shows while either toggle is on.
+            // Likewise the Outlaws, both template and out of scope.
             if settings.couldShowOrganizationTypes {
                 HStack(spacing: SettingsView.iconSpacing) { // Show standard organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // as a standard one on the maps
@@ -102,7 +103,7 @@ struct SettingsViewOrganizationsSection: View {
             if settings.couldShowOrganizationTypes {
                 HStack(spacing: SettingsView.iconSpacing) { // Show inactive organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // the ghost it brings back
-                               color: .ghostMarkerColor, isGhost: true, isShown: settings.showInactiveOrganizations)
+                               color: .mutedMarkerColor, isGhost: true, isShown: settings.showInactiveOrganizations)
                     Toggle(isOn: $settings.showInactiveOrganizations.animation()) {
                         // "clubs", "museums" or "organizations", as in the Maps tab's title
                         Text("Show inactive \(settings.organizationLabel().lowercased())",
@@ -134,13 +135,37 @@ struct SettingsViewOrganizationsSection: View {
                     }
                 }
             }
+
+            // Organizations that maintainers examined and left out, such as an art circle (status rejected, #914).
+            // Like the template toggle, it is meant for maintainers, applies to the People tab too, and its second
+            // line says who it is for. "Out of scope" is the user-facing name; Data#125 plans the same name in code.
+            if settings.couldShowOrganizationTypes {
+                HStack(spacing: SettingsView.iconSpacing) { // Show out-of-scope organizations
+                    markerIcon(organizationType: settings.showClubs ? .club : .museum, // the cross it brings
+                               color: .mutedMarkerColor, isOutOfScope: true,
+                               isShown: settings.showOutOfScopeOrganizations)
+                    Toggle(isOn: $settings.showOutOfScopeOrganizations.animation()) {
+                        VStack(alignment: .leading) {
+                            // "clubs", "museums" or "organizations", as in the Maps tab's title
+                            Text("Show out-of-scope \(settings.organizationLabel().lowercased())",
+                                 tableName: "PhotoClubHub.SwiftUI",
+                                 comment: "Label of toggle in Settings: also show clubs and/or museums left out")
+                            Text("Checked and left out, for people who edit the data files.",
+                                 tableName: "PhotoClubHub.SwiftUI",
+                                 comment: "Second line of the Show out-of-scope organizations toggle in Settings")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
         }) // end of section
     } // end of body
 
-    /// A note below the section while clubs and museums are both off, or the standard, inactive and template toggles
+    /// A note below the section while clubs and museums are both off, or the four organization trait toggles
     /// are all off, so an empty Maps or Clubs tab doesn't come as a surprise. The tabs say so too, but only once
     /// opened. `couldShowOrganizations` also decides `organizationPredicate`, so the two can't disagree.
-    /// Clubs and museums come first, because while both are off the other three toggles are hidden.
+    /// Clubs and museums come first, because while both are off the other four toggles are hidden.
     @ViewBuilder
     private var emptyMapsFooter: some View {
         if settings.couldShowOrganizationTypes == false {
@@ -149,11 +174,11 @@ struct SettingsViewOrganizationsSection: View {
                  comment: "In Settings, footer of the Organizations section while Show clubs and Show museums are off")
         } else if settings.couldShowOrganizationTraits == false {
             Text("""
-                 Warning: Maps and Clubs will show nothing when standard, inactive and template organizations \
-                 are all off.
+                 Warning: Maps and Clubs will show nothing when standard, inactive, template and out-of-scope \
+                 organizations are all off.
                  """,
                  tableName: "PhotoClubHub.SwiftUI",
-                 comment: "In Settings, footer of the Organizations section while its last three toggles are off")
+                 comment: "In Settings, footer of the Organizations section while its last four toggles are off")
         }
     }
 
@@ -179,12 +204,13 @@ struct SettingsViewOrganizationsSection: View {
     /// `.title2`, so the labels line up with those of other Settings sections, also while the marker is not shown.
     /// The marker is shrunk to about that size.
     private func markerIcon(organizationType: OrganizationTypeEnum, color: Color, isGhost: Bool = false,
-                            isShown: Bool = true) -> some View {
+                            isOutOfScope: Bool = false, isShown: Bool = true) -> some View {
         Image(systemName: "mappin.square")
             .font(.title2)
             .hidden()
             .overlay {
-                MapMarkerBalloonDrawing(organizationType: organizationType, color: color, isGhost: isGhost)
+                MapMarkerBalloonDrawing(organizationType: organizationType, color: color, isGhost: isGhost,
+                                        isOutOfScope: isOutOfScope)
                     .scaleEffect(0.75)
                     .opacity(isShown ? 1 : 0) // keeps the space, so the label doesn't move
             }

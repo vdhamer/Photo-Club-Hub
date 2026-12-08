@@ -165,11 +165,14 @@ struct FilteredPhotographerView2627: View {
     }
 
     // Leaves out rows that pull-to-refresh has just deleted (their relationships are already nullified, so
-    // rendering them trips the accessors, issue #802) and photographers who only belong to rejected organizations,
-    // or to template organizations while those are switched off (#900).
+    // rendering them trips the accessors, issue #802) and photographers who only belong to template or out-of-scope
+    // organizations while those are switched off (#900, #914).
     private var shownPhotographers: [Photographer] {
-        let showingTemplates = settingsModel.settings.showTemplateOrganizations
-        return fetchedPhotographers.filter { $0.isShownOnPeopleTab(showingTemplates: showingTemplates) }
+        let settings = settingsModel.settings
+        return fetchedPhotographers.filter {
+            $0.isShownOnPeopleTab(showingTemplates: settings.showTemplateOrganizations,
+                                  showingOutOfScope: settings.showOutOfScopeOrganizations)
+        }
     }
 
     private var filteredPhotographers: [Photographer] {

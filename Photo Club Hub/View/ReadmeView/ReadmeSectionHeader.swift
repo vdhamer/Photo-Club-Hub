@@ -28,8 +28,8 @@ struct ReadmeSectionHeader: View {
         HStack {
             ForEach(0..<boxCount, id: \.self) { integer in
                 Image(systemName: "square.fill")
-                    .foregroundColor((boxCount-integer-1) % 3 == 0 ? .fgwBlue :
-                                        (boxCount-integer-1) % 3 == 1 ? .fgwGreen : .fgwRed)
+                    .foregroundColor((boxCount-integer-1) % 3 == 0 ? .pchBlue :
+                                        (boxCount-integer-1) % 3 == 1 ? .pchGreen : .pchRed)
                     .scaleEffect(const3 + const2 * CGFloat(integer))
             }
             Text(self.localizedString) // can receive an empty string
@@ -40,8 +40,8 @@ struct ReadmeSectionHeader: View {
                 .font(.title3)
             ForEach(0..<boxCount, id: \.self) { integer in
                 Image(systemName: "square.fill")
-                    .foregroundColor(integer % 3 == 0 ? .fgwBlue :
-                                        integer % 3 == 1 ? .fgwGreen : .fgwRed)
+                    .foregroundColor(integer % 3 == 0 ? .pchBlue :
+                                        integer % 3 == 1 ? .pchGreen : .pchRed)
                     .scaleEffect(const1 - const2 * CGFloat(integer))
             }
         }

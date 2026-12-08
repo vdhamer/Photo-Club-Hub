@@ -21,15 +21,17 @@ extension ShapeStyle where Self == Color {
         Color("_OrganizationColor") // from asset catalog
     }
 
-    /// A club or museum on a map that is not the map's own organization, highlighted or a ghost (`markerTint`).
+    /// A club or museum on a map that is not the map's own organization, highlighted, inactive or out of scope
+    /// (`markerTint`).
     /// Also the icons of "Show clubs" and "Show museums" in the Settings tab.
     static var plainMarkerColor: Color {
         .blue // system blue, not from the asset catalog
     }
 
-    /// A ghost on a map: an inactive or possibly inactive organization that is not the map's own (`markerTint`).
-    /// Also the icon of "Show inactive organizations" in the Settings tab, and an inactive club's Clubs tab header.
-    static var ghostMarkerColor: Color {
+    /// A club or museum on a map that shouldn't draw attention to itself: one that is inactive (a "ghost") or out of
+    /// scope, and not the map's own organization (`markerTint`). Also the icons of "Show inactive organizations" and
+    /// "Show out-of-scope organizations" in the Settings tab, and the Clubs tab header of such a club.
+    static var mutedMarkerColor: Color {
         .gray // system gray, not from the asset catalog
     }
 
@@ -45,16 +47,16 @@ extension ShapeStyle where Self == Color {
         Color("_LinkColor") // from asset catalog (this color differs in dark and in light mode)
     }
 
-    static var fgwRed: Color {
-        Color("_FGWRed") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
+    static var pchRed: Color {
+        Color("_PCHRed") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
     }
 
-    static var fgwGreen: Color {
-        Color("_FGWGreen") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
+    static var pchGreen: Color {
+        Color("_PCHGreen") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
     }
 
-    static var fgwBlue: Color {
-        Color("_FGWBlue") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
+    static var pchBlue: Color {
+        Color("_PCHBlue") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
     }
 
     static var sliderColor: Color {

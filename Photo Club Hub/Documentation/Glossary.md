@@ -13,8 +13,8 @@ the review pages should all use one agreed Dutch term per concept.
 Each topic has one table, with one row per defined term, so the whole glossary stays short enough to print.
 
 - **Term:** the word as readers meet it. The broader term it belongs to follows in italics, for example
-  *Rejected (status)*, and a parent comes before its parts. Each term carries an invisible anchor, so other documents
-  can link to it (for example `Glossary.md#rejected`).
+  *Out of scope (status)*, and a parent comes before its parts. Each term carries an invisible anchor, so other
+  documents can link to it (for example `Glossary.md#out-of-scope`).
 - **Meaning:** at most 15 words, in plain language. A term that needs more is probably two concepts. A nearby term
   that means something else gets a short closing sentence: "Not: Inactive."
 - **Dutch:** the agreed Dutch term, as used in the app and on the website.
@@ -38,20 +38,22 @@ and into the topic's table, in the topic's logical order.
 
 | Term | Meaning | Dutch | JSON | Swift |
 |---|---|---|---|---|
-| <a id="organization-status"></a>Organization status | Whether a club or museum still counts as running, judged by the maintainers. Not: Member status. | status (proposal) | `"status"` in the last log entry that has one | `OrganizationStatus` |
+| <a id="organization-status"></a>Organization status | Maintainers' verdict on a club or museum: active, inactive, possibly inactive or out of scope. Not: Member status. | status | `"status"` of a `"logbook"` entry; the last one decides | `OrganizationStatus` |
 | <a id="active"></a>Active *(status)* | A club or museum that is running, or has no log entry saying otherwise. A paused club stays active. | actief | `"active"`, or none | `.active` |
-| <a id="inactive"></a>Inactive *(status)* | A club or museum that we are convinced has stopped, usually confirmed by a source. Not: Possibly inactive. | niet meer actief | `"inactive"` | `.inactive` |
+| <a id="inactive"></a>Inactive *(status)* | A club or museum that we are convinced has stopped, usually confirmed by a source. Not: Possibly inactive, or Inactive (trait). | niet meer actief | `"inactive"` | `.inactive` |
 | <a id="possibly-inactive"></a>Possibly inactive *(status)* | A club or museum with clear signs that it may have stopped, but no confirmation. Not: Inactive. | mogelijk niet meer actief | `"possiblyInactive"` | `.possiblyInactive` |
-| <a id="rejected"></a>Rejected *(status)* | Looks like a photo club, but a maintainer decided it does not count as one. Not: Inactive. | afgewezen (proposal, never shown to users) | `"rejected"` | `.rejected` |
-| <a id="in-scope"></a>In scope *(status)* | Any status except rejected: a club or museum the project counts, running or not. Not: Active. | – (never shown to users) | – | `inScopePredicate`, `inScopeOrganizationPredicate`, `inScopeFetchRequest` |
-| <a id="standard"></a>Standard *(organization)* | An active club or museum that is not a template: what the app shows by default. Not: Active, since an active template club is not standard. | standaard | – (no stored flag: none of the other traits) | `OrganizationTrait.standard`, `showStandardOrganizations` |
+| <a id="out-of-scope"></a>Out of scope *(status)* | A club or museum the maintainers checked and left out, such as an art circle. Not: Inactive. | afgekeurd | `"rejected"` | `.rejected` |
+| <a id="in-scope"></a>In scope *(status)* | Any status but out of scope: accepted by the maintainers, whether running or not. Not: Active. | – (never shown to users) | – | `Organization.inScopePredicate` |
+| <a id="organization-trait"></a>Organization trait | One of four groups a Settings switch shows: standard, inactive, template, out of scope. A club or museum shows if any of its traits is on. | – (never shown to users) | – (derived from status and `"isTemplate"`) | `OrganizationTrait` |
+| <a id="standard"></a>Standard *(trait)* | An active club or museum that is not a template: shown by default. Not: Active. | standaard | – (derived) | `.standard` |
+| <a id="inactive-trait"></a>Inactive *(trait)* | A club or museum that is inactive or possibly inactive. Not: Inactive (status). | inactief | – (derived) | `.inactive` |
+| <a id="template"></a>Template *(trait)* | An imaginary club or museum: an example for people who edit the data files. | template | `"isTemplate": true`, only in files named `Template…` | `.template` |
 
 #### Still to define
 
 - Organization
 - Club
 - Museum (includes photo galleries)
-- Template club
 - Town
 - Full name
 - Nickname

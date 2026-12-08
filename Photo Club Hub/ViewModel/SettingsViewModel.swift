@@ -69,6 +69,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
     var showStandardOrganizations: Bool // active, non-template clubs and museums, also impacts the Clubs tab (#900)
     var showInactiveOrganizations: Bool // also impacts which clubs/museums the Clubs tab shows (#892)
     var showTemplateOrganizations: Bool // about imaginary template clubs and museums, also impacts the Clubs tab (#900)
+    var showOutOfScopeOrganizations: Bool // status rejected, for maintainers, also impacts Clubs and People tabs (#914)
     var highlightFotobondNL: Bool
     var highlightNonFotobondNL: Bool
     var highlightColor: SemanticColor // convert to Color using highlightColor.color
@@ -89,6 +90,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         showStandardOrganizations: true,
         showInactiveOrganizations: false,
         showTemplateOrganizations: false,
+        showOutOfScopeOrganizations: false,
         highlightFotobondNL: false,
         highlightNonFotobondNL: false,
         highlightColor: .orange
@@ -107,7 +109,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         showClubs || showMuseums
     }
 
-    /// Whether at least one of the standard, inactive and template toggles is on (#900). If not, `organizationTraits`
+    /// Whether at least one of the four organization trait toggles is on (#900, #914). If not, `organizationTraits`
     /// is empty, so both the Maps and the Clubs tab show nothing, and each explains why.
     var couldShowOrganizationTraits: Bool {
         organizationTraits.isEmpty == false
@@ -122,11 +124,11 @@ struct SettingsStruct { // order in which they are shown on Preferences page
 
     /// The organization traits (Data#111) specified by app switches: standard organizations while
     /// `showStandardOrganizations` is on, stopped ones while `showInactiveOrganizations` is on, and the template clubs
-    /// and museums while `showTemplateOrganizations` is on (#900). An organization with at least one of them is shown
+    /// and museums while `showTemplateOrganizations` is on (#900), and the out-of-scope (rejected) ones while
+    /// `showOutOfScopeOrganizations` is on (#914). An organization with at least one of them is shown
     /// (as with the member switches), so a template museum that closed shows with either switch or both switches.
-    /// Switching standard organizations off thus leaves only the stopped or the template ones, as switching off
-    /// current members leaves, say, only the former ones.
-    /// Rejected organizations are never shown (#891), as no switch adds `.rejected` (yet).
+    /// Switching standard organizations off thus leaves only the stopped, template or out-of-scope ones, as switching
+    /// off current members leaves, say, only the former ones.
     /// `organizationPredicate` and `memberPredicate` both use this set, so the Maps and Clubs tabs agree.
     var organizationTraits: Set<OrganizationTrait> {
         var traits: Set<OrganizationTrait> = []
@@ -134,6 +136,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         if showStandardOrganizations { traits.insert(.standard) }
         if showInactiveOrganizations { traits.insert(.inactive) }
         if showTemplateOrganizations { traits.insert(.template) }
+        if showOutOfScopeOrganizations { traits.insert(.rejected) } // Data#125 plans to rename it .outOfScope
 
         return traits
     }
@@ -196,8 +199,8 @@ struct SettingsStruct { // order in which they are shown on Preferences page
             format = format.predicateOrAppend(suffix: "(isMentor = TRUE)")
         }
 
-        // Members of inactive and template clubs are hidden unless asked for, so that this tab agrees with the
-        // Maps tab. Members of rejected clubs are never shown in any "normal" user interface (#891, #892, #900).
+        // Members of inactive, template and out-of-scope clubs are hidden unless asked for, so that this tab agrees
+        // with the Maps tab (#891, #892, #900, #914).
         let traitsPredicate = MemberPortfolio.organizationPredicate(including: organizationTraits)
         return NSCompoundPredicate(andPredicateWithSubpredicates: [NSPredicate(format: format, argumentArray: args),
                                                                   traitsPredicate])
@@ -221,8 +224,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         var format = ""
         var args: [String] = [] // array from which to fetch the %@ values
 
-        // Inactive and template organizations are hidden unless asked for. Rejected ones are never shown
-        // (#891, #892, #900).
+        // Inactive, template and out-of-scope organizations are hidden unless asked for (#891, #892, #900, #914).
         let traitPredicate = Organization.predicate(including: organizationTraits)
         let showAll = showClubs && showMuseums // for query optimization
         if showAll { return traitPredicate } // kind of a guard statement, but avoiding Not()
@@ -299,6 +301,7 @@ extension SettingsStruct: Codable { // this extension was generated (and was nee
         case showStandardOrganizations // Bool
         case showInactiveOrganizations // Bool
         case showTemplateOrganizations // Bool
+        case showOutOfScopeOrganizations // Bool
         case highlightFotobondNL // Bool
         case highlightNonFotobondNL // Bool
         case highlightColor // SemanticColor
@@ -334,9 +337,10 @@ extension SettingsStruct: Codable { // this extension was generated (and was nee
 
         showClubs                   = value(.showClubs, fallback.showClubs) // Maps-related
         showMuseums                 = value(.showMuseums, fallback.showMuseums)
-        showStandardOrganizations    = value(.showStandardOrganizations, fallback.showStandardOrganizations)
+        showStandardOrganizations   = value(.showStandardOrganizations, fallback.showStandardOrganizations)
         showInactiveOrganizations   = value(.showInactiveOrganizations, fallback.showInactiveOrganizations)
         showTemplateOrganizations   = value(.showTemplateOrganizations, fallback.showTemplateOrganizations)
+        showOutOfScopeOrganizations = value(.showOutOfScopeOrganizations, fallback.showOutOfScopeOrganizations)
         highlightFotobondNL         = value(.highlightFotobondNL, fallback.highlightFotobondNL)
         highlightNonFotobondNL      = value(.highlightNonFotobondNL, fallback.highlightNonFotobondNL)
         highlightColor              = value(.highlightColor, fallback.highlightColor)

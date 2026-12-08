@@ -210,11 +210,15 @@ struct FilteredMemberPortfoliosView: View {
         case .noCategoriesEnabled:
             return Text("""
                         Warning: \
-                        standard, inactive and template organizations are all switched off in the Settings tab. \
+                        standard, inactive, template and out-of-scope organizations \
+                        are all switched off in the Settings tab. \
                         Please switch on one or more of them.
                         """,
                         tableName: "PhotoClubHub.SwiftUI",
-                        comment: "Hint to the user if the Show standard, inactive and template toggles are all off.")
+                        comment: """
+                                 Hint to the user if the Show standard, inactive, template and out-of-scope toggles \
+                                 are all off.
+                                 """)
 
         case .databaseEmpty:
             return Text("""

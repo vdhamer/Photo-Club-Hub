@@ -22,13 +22,14 @@ import Photo_Club_Hub_Data // for types such as Organization
 ///   - organizationType: The organization's type.
 ///   - isOwn: Whether the organization is the one the map is about.
 ///   - isInFotobond: Whether the organization is a club that is a member of the Dutch Fotobond.
-///   - isGhost: Whether the organization is drawn as a ghost (see `OrganizationStatus.isGhost`).
+///   - status: The organization's status, for inactive and out-of-scope organizations
+///     (`OrganizationStatus.hasInactiveTrait`, `OrganizationStatus.isOutOfScope`).
 ///   - settings: The app's settings, for cases when highlighting feature in Settings is used (for now a Fotobond thing)
 /// - Returns: The `Color` in which to tint the marker.
 func markerTint(organizationType: OrganizationTypeEnum,
                 isOwn: Bool,
                 isInFotobond: Bool,
-                isGhost: Bool,
+                status: OrganizationStatus,
                 settings: SettingsStruct
                ) -> Color {
     let errorColor: Color = .red
@@ -38,7 +39,11 @@ func markerTint(organizationType: OrganizationTypeEnum,
 
     // A ghost is grey whatever its type, and Fotobond highlighting doesn't apply: a club that may have stopped
     // shouldn't draw attention to itself (#892).
-    if isGhost { return .ghostMarkerColor }
+    if status.hasInactiveTrait { return .mutedMarkerColor }
+
+    // Out of scope: the same grey, but a solid balloon with a cross (✘). It only reaches a map while
+    // "Show out-of-scope organizations" is on, for maintainers, and Fotobond highlighting doesn't apply (#914).
+    if status.isOutOfScope { return .mutedMarkerColor }
 
     switch organizationType {
     case .unknown:
@@ -76,7 +81,8 @@ func markerTint(organizationType: OrganizationTypeEnum,
 ///
 /// An organization that is inactive or possibly inactive gets a "ghost" instead: the same balloon, pale, with a dotted
 /// outline and its symbol in the tint (#892). Such organizations only reach a map while the setting
-/// "Show inactive organizations" is on.
+/// "Show inactive organizations" is on. An out-of-scope organization gets a cross instead of its type's symbol
+/// (#914), and only reaches a map while "Show out-of-scope organizations" is on.
 ///
 /// This view decides the color; `MapMarkerBalloonDrawing` draws the balloon.
 struct MapMarkerBalloon: View {
@@ -85,7 +91,7 @@ struct MapMarkerBalloon: View {
     private let organizationType: OrganizationTypeEnum
     private let isOwn: Bool
     private let isInFotobond: Bool
-    private let isGhost: Bool
+    private let status: OrganizationStatus
 
     /// Observed, so the marker can immediately change color as soon as any highlight setting changes (#885).
     /// Merely reading the settings when the marker is created is not enough: SwiftUI keeps the map cards, and with
@@ -98,17 +104,17 @@ struct MapMarkerBalloon: View {
         self.organizationType = organization.organizationType.organizationTypeEnum
         self.isOwn = MapsViewMap.isMapOrganization(organization, mapOrganization: mapOrganization)
         self.isInFotobond = organization.fotobondClubNumber?.id != nil // is club member of Dutch photo club federation
-        self.isGhost = organization.status.isGhost
+        self.status = organization.status
     }
 
-    /// For the purple marker of the organization a map is about, shown next to its name by `MapsViewInfo`,
-    /// or its purple ghost if the organization is inactive.
+    /// For the purple marker of the organization a map is about, shown next to its name by `MapsViewInfo`:
+    /// a purple ghost if the organization is inactive, a purple cross if it is out of scope.
     /// The map's own organization is always purple, so Fotobond membership and the settings don't matter.
-    init(mapOrganizationType: OrganizationTypeEnum, isGhost: Bool) {
+    init(mapOrganizationType: OrganizationTypeEnum, status: OrganizationStatus) {
         self.organizationType = mapOrganizationType
         self.isOwn = true
         self.isInFotobond = false
-        self.isGhost = isGhost
+        self.status = status
     }
 
     static let width: CGFloat = 30 // matches MapKit's own marker (iPhone simulator, Oct 2026)
@@ -119,21 +125,28 @@ struct MapMarkerBalloon: View {
                                 color: markerTint(organizationType: organizationType,
                                                   isOwn: isOwn,
                                                   isInFotobond: isInFotobond,
-                                                  isGhost: isGhost,
+                                                  status: status,
                                                   settings: settingsModel.settings),
-                                isGhost: isGhost)
+                                isGhost: status.hasInactiveTrait,
+                                isOutOfScope: status.isOutOfScope)
     }
 }
 
 extension OrganizationStatus {
-    /// Whether an organization with this status gets a ghost marker, and the line "No longer active" or
+    /// Whether an organization with this status has the inactive trait: the in-memory counterpart of the predicate of
+    /// `OrganizationTrait.inactive`. Such an organization gets a ghost marker, and the line "No longer active" or
     /// "May no longer be active" (`displayNameForAppUI`) on its Maps card and Clubs tab header (#892).
-    /// A rejected organization is never fetched, so it never needs a marker.
-    var isGhost: Bool {
+    var hasInactiveTrait: Bool {
         switch self {
         case .inactive, .possiblyInactive: true
         case .active, .rejected: false
         }
+    }
+
+    /// Whether an organization with this status gets the out-of-scope marker, a cross (#914).
+    /// Data#125 plans to rename `.rejected` to `.outOfScope`; this app already says "out of scope" to users.
+    var isOutOfScope: Bool {
+        self == .rejected
     }
 }
 
@@ -147,13 +160,14 @@ struct MapMarkerBalloonDrawing: View {
     let organizationType: OrganizationTypeEnum
     let color: Color // from `markerTint`
     let isGhost: Bool
+    var isOutOfScope: Bool = false // only out-of-scope markers (and their Settings icon) pass true
 
     private static let outlineWidth: CGFloat = 1.5
 
     /// A ghost's outline: round dots, because a zero-length dash with a round cap is drawn as a dot.
     private static let ghostOutline = StrokeStyle(lineWidth: 2, lineCap: .round, dash: [0, 4])
 
-    /// The SF Symbol drawn in the round part, for the organization's type.
+    /// The SF Symbol for the organization's type, drawn in the round part unless the organization is out of scope.
     private var systemImage: String {
         switch organizationType {
         case .club: "camera.fill"
@@ -162,10 +176,22 @@ struct MapMarkerBalloonDrawing: View {
         }
     }
 
+    /// What the round part shows: for an out-of-scope organization the character ✘ (U+2718, heavy ballot X), which
+    /// looks as if someone crossed it out by hand, else the type's symbol. SF Symbols has no hand-drawn cross.
+    /// So an out-of-scope club and museum look the same, which is fine for a marker meant for maintainers.
+    @ViewBuilder private var symbol: some View {
+        if isOutOfScope {
+            Text(verbatim: "✘") // not an emoji, so it takes the tint, unlike ❌ or ✖️
+                .font(.system(size: 16, weight: .semibold)) // overrides the 14 pt in `body`: ✘ looks small at 14
+        } else {
+            Image(systemName: systemImage)
+        }
+    }
+
     var body: some View {
         balloon
             .overlay(alignment: .top) {
-                Image(systemName: systemImage)
+                symbol
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(isGhost ? color : .white)
                     .frame(width: MapMarkerBalloon.width, height: MapMarkerBalloon.width) // centered in the round part
@@ -238,10 +264,13 @@ private struct MapMarkerBalloonShape: Shape {
                        isInFotobond: true, settings: .highlighting(fotobond: false)),
         TintPreviewRow("other CLUB, highlight others", .club, settings: .highlighting(fotobond: false)),
         TintPreviewRow("unknown type", .unknown),
-        TintPreviewRow("inactive MUSEUM", .museum, isGhost: true),
-        TintPreviewRow("inactive CLUB", .club, isGhost: true),
+        TintPreviewRow("inactive MUSEUM", .museum, status: .inactive),
+        TintPreviewRow("inactive CLUB", .club, status: .inactive),
         TintPreviewRow("inactive Fotobond CLUB, highlight", .club,
-                       isInFotobond: true, isGhost: true, settings: .highlighting(fotobond: true))
+                       isInFotobond: true, status: .inactive, settings: .highlighting(fotobond: true)),
+        TintPreviewRow("out-of-scope CLUB", .club, status: .rejected),
+        TintPreviewRow("out-of-scope Fotobond CLUB, highlight", .club,
+                       isInFotobond: true, status: .rejected, settings: .highlighting(fotobond: true))
     ]
 
     Grid(horizontalSpacing: 20, verticalSpacing: 10) { // a Grid, so the cells line up in columns
@@ -261,9 +290,10 @@ private struct MapMarkerBalloonShape: Shape {
                                             color: markerTint(organizationType: row.type,
                                                               isOwn: isOwn,
                                                               isInFotobond: row.isInFotobond,
-                                                              isGhost: row.isGhost,
+                                                              status: row.status,
                                                               settings: row.settings),
-                                            isGhost: row.isGhost)
+                                            isGhost: row.status.hasInactiveTrait,
+                                            isOutOfScope: row.status.isOutOfScope)
                 }
             }
         }
@@ -271,8 +301,7 @@ private struct MapMarkerBalloonShape: Shape {
     .font(.footnote) // small enough for the longest label to fit on one line
     .padding()
     .background(Color(.systemGray4))
-    Text(verbatim: "Highlight color is set in Settings tab.")
-    Text(verbatim: "Rejected: never fetched, so no marker.")
+    Text(verbatim: "The highlight color is set in the Settings tab.")
 }
 
 /// One row of the preview: an organization type, and what else its marker's tint depends on.
@@ -280,15 +309,15 @@ private struct TintPreviewRow {
     let label: String
     let type: OrganizationTypeEnum
     let isInFotobond: Bool
-    let isGhost: Bool
+    let status: OrganizationStatus
     let settings: SettingsStruct
 
     init(_ label: String, _ type: OrganizationTypeEnum,
-         isInFotobond: Bool = false, isGhost: Bool = false, settings: SettingsStruct = .defaultValue) {
+         isInFotobond: Bool = false, status: OrganizationStatus = .active, settings: SettingsStruct = .defaultValue) {
         self.label = label
         self.type = type
         self.isInFotobond = isInFotobond
-        self.isGhost = isGhost
+        self.status = status
         self.settings = settings
     }
 }

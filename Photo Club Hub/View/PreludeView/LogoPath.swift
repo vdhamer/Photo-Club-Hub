@@ -45,10 +45,10 @@ struct LogoPath: Shape {
     let logCellRepeat: Double = 2 // log2(4)
     let relPixelSize: Double = 5.5 / 18 // as in the Prelude screen
     ZStack {
-        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .zero).fill(.fgwGreen)
-        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .top).fill(.fgwBlue)
-        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .leading).fill(.fgwRed)
-        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .center).fill(.fgwGreen)
+        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .zero).fill(.pchGreen)
+        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .top).fill(.pchBlue)
+        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .leading).fill(.pchRed)
+        LogoPath(logCellRepeat: logCellRepeat, relPixelSize: relPixelSize, offsetPoint: .center).fill(.pchGreen)
     }
     .aspectRatio(1, contentMode: .fit)
     .border(.gray)
