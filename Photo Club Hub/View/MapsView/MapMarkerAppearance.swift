@@ -22,13 +22,14 @@ import Photo_Club_Hub_Data // for types such as Organization
 ///   - organizationType: The organization's type.
 ///   - isOwn: Whether the organization is the one the map is about.
 ///   - isInFotobond: Whether the organization is a club that is a member of the Dutch Fotobond.
-///   - isGhost: Whether the organization is drawn as a ghost (see `OrganizationStatus.isGhost`).
+///   - status: The organization's status, for inactive and out-of-scope organizations
+///     (`OrganizationStatus.hasInactiveTrait`, `OrganizationStatus.isOutOfScope`).
 ///   - settings: The app's settings, for cases when highlighting feature in Settings is used (for now a Fotobond thing)
 /// - Returns: The `Color` in which to tint the marker.
 func markerTint(organizationType: OrganizationTypeEnum,
                 isOwn: Bool,
                 isInFotobond: Bool,
-                isGhost: Bool,
+                status: OrganizationStatus,
                 settings: SettingsStruct
                ) -> Color {
     let errorColor: Color = .red
@@ -38,7 +39,11 @@ func markerTint(organizationType: OrganizationTypeEnum,
 
     // A ghost is grey whatever its type, and Fotobond highlighting doesn't apply: a club that may have stopped
     // shouldn't draw attention to itself (#892).
-    if isGhost { return .ghostMarkerColor }
+    if status.hasInactiveTrait { return .mutedMarkerColor }
+
+    // Out of scope: the same grey, but a solid balloon with a cross (✘). It only reaches a map while
+    // "Show out-of-scope organizations" is on, for maintainers, and Fotobond highlighting doesn't apply (#914).
+    if status.isOutOfScope { return .mutedMarkerColor }
 
     switch organizationType {
     case .unknown:
@@ -76,7 +81,8 @@ func markerTint(organizationType: OrganizationTypeEnum,
 ///
 /// An organization that is inactive or possibly inactive gets a "ghost" instead: the same balloon, pale, with a dotted
 /// outline and its symbol in the tint (#892). Such organizations only reach a map while the setting
-/// "Show inactive organizations" is on.
+/// "Show inactive organizations" is on. An out-of-scope organization gets a cross instead of its type's symbol
+/// (#914), and only reaches a map while "Show out-of-scope organizations" is on.
 ///
 /// This view decides the color; `MapMarkerBalloonDrawing` draws the balloon.
 struct MapMarkerBalloon: View {
@@ -85,7 +91,7 @@ struct MapMarkerBalloon: View {
     private let organizationType: OrganizationTypeEnum
     private let isOwn: Bool
     private let isInFotobond: Bool
-    private let isGhost: Bool
+    private let status: OrganizationStatus
 
     /// Observed, so the marker can immediately change color as soon as any highlight setting changes (#885).
     /// Merely reading the settings when the marker is created is not enough: SwiftUI keeps the map cards, and with
@@ -98,17 +104,17 @@ struct MapMarkerBalloon: View {
         self.organizationType = organization.organizationType.organizationTypeEnum
         self.isOwn = MapsViewMap.isMapOrganization(organization, mapOrganization: mapOrganization)
         self.isInFotobond = organization.fotobondClubNumber?.id != nil // is club member of Dutch photo club federation
-        self.isGhost = organization.status.isGhost
+        self.status = organization.status
     }
 
-    /// For the purple marker of the organization a map is about, shown next to its name by `MapsViewInfo`,
-    /// or its purple ghost if the organization is inactive.
+    /// For the purple marker of the organization a map is about, shown next to its name by `MapsViewInfo`:
+    /// a purple ghost if the organization is inactive, a purple cross if it is out of scope.
     /// The map's own organization is always purple, so Fotobond membership and the settings don't matter.
-    init(mapOrganizationType: OrganizationTypeEnum, isGhost: Bool) {
+    init(mapOrganizationType: OrganizationTypeEnum, status: OrganizationStatus) {
         self.organizationType = mapOrganizationType
         self.isOwn = true
         self.isInFotobond = false
-        self.isGhost = isGhost
+        self.status = status
     }
 
     static let width: CGFloat = 30 // matches MapKit's own marker (iPhone simulator, Oct 2026)
@@ -119,9 +125,10 @@ struct MapMarkerBalloon: View {
                                 color: markerTint(organizationType: organizationType,
                                                   isOwn: isOwn,
                                                   isInFotobond: isInFotobond,
-                                                  isGhost: isGhost,
+                                                  status: status,
                                                   settings: settingsModel.settings),
-                                isGhost: isGhost)
+                                isGhost: status.hasInactiveTrait,
+                                isOutOfScope: status.isOutOfScope)
     }
 }
 

@@ -102,7 +102,7 @@ struct SettingsViewOrganizationsSection: View {
             if settings.couldShowOrganizationTypes {
                 HStack(spacing: SettingsView.iconSpacing) { // Show inactive organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // the ghost it brings back
-                               color: .ghostMarkerColor, isGhost: true, isShown: settings.showInactiveOrganizations)
+                               color: .mutedMarkerColor, isGhost: true, isShown: settings.showInactiveOrganizations)
                     Toggle(isOn: $settings.showInactiveOrganizations.animation()) {
                         // "clubs", "museums" or "organizations", as in the Maps tab's title
                         Text("Show inactive \(settings.organizationLabel().lowercased())",

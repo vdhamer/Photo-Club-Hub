@@ -60,7 +60,7 @@ struct MapsViewInfo: View {
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
             // The same balloon as this organization's own (purple) marker on the map below.
-            MapMarkerBalloon(mapOrganizationType: organizationType, isGhost: status.isGhost)
+            MapMarkerBalloon(mapOrganizationType: organizationType, status: status)
                 .padding(.leading, 5)
                 .padding(.trailing, 12) // the gap to the text
 
