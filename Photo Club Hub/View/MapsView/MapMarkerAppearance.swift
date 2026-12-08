@@ -133,14 +133,20 @@ struct MapMarkerBalloon: View {
 }
 
 extension OrganizationStatus {
-    /// Whether an organization with this status gets a ghost marker, and the line "No longer active" or
+    /// Whether an organization with this status has the inactive trait: the in-memory counterpart of the predicate of
+    /// `OrganizationTrait.inactive`. Such an organization gets a ghost marker, and the line "No longer active" or
     /// "May no longer be active" (`displayNameForAppUI`) on its Maps card and Clubs tab header (#892).
-    /// A rejected organization is never fetched, so it never needs a marker.
-    var isGhost: Bool {
+    var hasInactiveTrait: Bool {
         switch self {
         case .inactive, .possiblyInactive: true
         case .active, .rejected: false
         }
+    }
+
+    /// Whether an organization with this status gets the out-of-scope marker, a cross (#914).
+    /// Data#125 plans to rename `.rejected` to `.outOfScope`; this app already says "out of scope" to users.
+    var isOutOfScope: Bool {
+        self == .rejected
     }
 }
 
@@ -154,13 +160,14 @@ struct MapMarkerBalloonDrawing: View {
     let organizationType: OrganizationTypeEnum
     let color: Color // from `markerTint`
     let isGhost: Bool
+    var isOutOfScope: Bool = false // only out-of-scope markers (and their Settings icon) pass true
 
     private static let outlineWidth: CGFloat = 1.5
 
     /// A ghost's outline: round dots, because a zero-length dash with a round cap is drawn as a dot.
     private static let ghostOutline = StrokeStyle(lineWidth: 2, lineCap: .round, dash: [0, 4])
 
-    /// The SF Symbol drawn in the round part, for the organization's type.
+    /// The SF Symbol for the organization's type, drawn in the round part unless the organization is out of scope.
     private var systemImage: String {
         switch organizationType {
         case .club: "camera.fill"
@@ -169,10 +176,22 @@ struct MapMarkerBalloonDrawing: View {
         }
     }
 
+    /// What the round part shows: for an out-of-scope organization the character ✘ (U+2718, heavy ballot X), which
+    /// looks as if someone crossed it out by hand, else the type's symbol. SF Symbols has no hand-drawn cross.
+    /// So an out-of-scope club and museum look the same, which is fine for a marker meant for maintainers.
+    @ViewBuilder private var symbol: some View {
+        if isOutOfScope {
+            Text(verbatim: "✘") // not an emoji, so it takes the tint, unlike ❌ or ✖️
+                .font(.system(size: 16, weight: .semibold)) // overrides the 14 pt in `body`: ✘ looks small at 14
+        } else {
+            Image(systemName: systemImage)
+        }
+    }
+
     var body: some View {
         balloon
             .overlay(alignment: .top) {
-                Image(systemName: systemImage)
+                symbol
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(isGhost ? color : .white)
                     .frame(width: MapMarkerBalloon.width, height: MapMarkerBalloon.width) // centered in the round part
@@ -273,7 +292,7 @@ private struct MapMarkerBalloonShape: Shape {
                                                               isInFotobond: row.isInFotobond,
                                                               status: row.status,
                                                               settings: row.settings),
-                                            isGhost: row.status.isGhost,
+                                            isGhost: row.status.hasInactiveTrait,
                                             isOutOfScope: row.status.isOutOfScope)
                 }
             }
@@ -290,15 +309,15 @@ private struct TintPreviewRow {
     let label: String
     let type: OrganizationTypeEnum
     let isInFotobond: Bool
-    let isGhost: Bool
+    let status: OrganizationStatus
     let settings: SettingsStruct
 
     init(_ label: String, _ type: OrganizationTypeEnum,
-         isInFotobond: Bool = false, isGhost: Bool = false, settings: SettingsStruct = .defaultValue) {
+         isInFotobond: Bool = false, status: OrganizationStatus = .active, settings: SettingsStruct = .defaultValue) {
         self.label = label
         self.type = type
         self.isInFotobond = isInFotobond
-        self.isGhost = isGhost
+        self.status = status
         self.settings = settings
     }
 }

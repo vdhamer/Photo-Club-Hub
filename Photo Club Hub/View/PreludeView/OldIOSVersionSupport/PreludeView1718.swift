@@ -29,10 +29,10 @@ struct PreludeView1718: View {
 
     var body: some View {
         ZStack {
-            AngularGradient(gradient: Gradient(colors: [.white, .fgwGreen,
-                                                        .white, .fgwBlue,
-                                                        .white, .fgwGreen,
-                                                        .white, .fgwRed,
+            AngularGradient(gradient: Gradient(colors: [.white, .pchGreen,
+                                                        .white, .pchBlue,
+                                                        .white, .pchGreen,
+                                                        .white, .pchRed,
                                                         .white]
             ), center: .center)
             .saturation(0.5)
@@ -53,19 +53,19 @@ struct PreludeView1718: View {
                             LogoPath(logCellRepeat: PreludeView1718.log2CellRepeat, // upper left part of logo
                                      relPixelSize: PreludeView1718.squareSize,
                                      offsetPoint: .zero)
-                            .fill(.fgwGreen)
+                            .fill(.pchGreen)
                             LogoPath(logCellRepeat: PreludeView1718.log2CellRepeat, // upper right part of logo
                                      relPixelSize: PreludeView1718.squareSize,
                                      offsetPoint: .top)
-                            .fill(.fgwBlue)
+                            .fill(.pchBlue)
                             LogoPath(logCellRepeat: PreludeView1718.log2CellRepeat, // lower left part of logo
                                      relPixelSize: PreludeView1718.squareSize,
                                      offsetPoint: .leading)
-                            .fill(.fgwRed)
+                            .fill(.pchRed)
                             LogoPath(logCellRepeat: PreludeView1718.log2CellRepeat, // lower righ part of logo
                                      relPixelSize: PreludeView1718.squareSize,
                                      offsetPoint: .center)
-                            .fill(.fgwGreen)
+                            .fill(.pchGreen)
                         }
                         .blendMode(.multiply)
                         .opacity(logScale == 0  ? 0.5 : 1)

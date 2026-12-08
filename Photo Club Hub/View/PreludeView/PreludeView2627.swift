@@ -51,10 +51,10 @@ struct PreludeView2627: View {
 
     var body: some View {
         ZStack {
-            AngularGradient(gradient: Gradient(colors: [.white, .fgwGreen,
-                                                        .white, .fgwBlue,
-                                                        .white, .fgwGreen,
-                                                        .white, .fgwRed,
+            AngularGradient(gradient: Gradient(colors: [.white, .pchGreen,
+                                                        .white, .pchBlue,
+                                                        .white, .pchGreen,
+                                                        .white, .pchRed,
                                                         .white]
             ), center: .center)
             .saturation(0.5)
@@ -85,19 +85,19 @@ struct PreludeView2627: View {
                             LogoPath(logCellRepeat: Const.log2CellRepeat, // upper left part of logo
                                      relPixelSize: Const.squareSize,
                                      offsetPoint: .zero)
-                            .fill(.fgwGreen)
+                            .fill(.pchGreen)
                             LogoPath(logCellRepeat: Const.log2CellRepeat, // upper right part of logo
                                      relPixelSize: Const.squareSize,
                                      offsetPoint: .top)
-                            .fill(.fgwBlue)
+                            .fill(.pchBlue)
                             LogoPath(logCellRepeat: Const.log2CellRepeat, // lower left part of logo
                                      relPixelSize: Const.squareSize,
                                      offsetPoint: .leading)
-                            .fill(.fgwRed)
+                            .fill(.pchRed)
                             LogoPath(logCellRepeat: Const.log2CellRepeat, // lower righ part of logo
                                      relPixelSize: Const.squareSize,
                                      offsetPoint: .center)
-                            .fill(.fgwGreen)
+                            .fill(.pchGreen)
                         }
                         .blendMode(.multiply)
                         .opacity(isZoomedOut ? 0 : 25) // hack to influence animation: 0 : 1 would alter timing

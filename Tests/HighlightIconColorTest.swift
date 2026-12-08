@@ -27,9 +27,9 @@ struct HighlightIconColorTests {
         return settings
     }
 
-    /// The tint the maps give a club that is not the map's own and not a ghost.
+    /// The tint the maps give a club that is not the map's own, not a ghost and not out of scope.
     private func mapTint(isInFotobond: Bool, settings: SettingsStruct) -> Color {
-        markerTint(organizationType: .club, isOwn: false, isInFotobond: isInFotobond, isGhost: false,
+        markerTint(organizationType: .club, isOwn: false, isInFotobond: isInFotobond, status: .active,
                    settings: settings)
     }
 

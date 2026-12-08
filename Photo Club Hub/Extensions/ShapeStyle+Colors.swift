@@ -47,16 +47,16 @@ extension ShapeStyle where Self == Color {
         Color("_LinkColor") // from asset catalog (this color differs in dark and in light mode)
     }
 
-    static var fgwRed: Color {
-        Color("_FGWRed") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
+    static var pchRed: Color {
+        Color("_PCHRed") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
     }
 
-    static var fgwGreen: Color {
-        Color("_FGWGreen") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
+    static var pchGreen: Color {
+        Color("_PCHGreen") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
     }
 
-    static var fgwBlue: Color {
-        Color("_FGWBlue") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
+    static var pchBlue: Color {
+        Color("_PCHBlue") // from asset catalog (used in AnimatedLogo of Fotogroep Waalre)
     }
 
     static var sliderColor: Color {

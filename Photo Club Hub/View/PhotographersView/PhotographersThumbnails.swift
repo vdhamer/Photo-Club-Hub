@@ -9,31 +9,36 @@ import SwiftUI // for View
 import CoreData // for NSFetchRequest
 import Photo_Club_Hub_Data // for types like Photographer
 
-// What the People tab shows per photographer. Membership of a rejected organization is never shown (Data#116).
-// Membership of a template organization is shown only when the "Show template" switch is on,
-// whatever its status, as on the other tabs (#900). So the Outlaws' members show with that switch, though rejected.
+// What the People tab shows per photographer. Memberships of template and out-of-scope (rejected) organizations
+// follow the "Show template" and "Show out-of-scope" switches, as on the other tabs (#900, #914), with the same
+// any-trait rule: the Outlaws' members, a template that is also out of scope, show while either switch is on.
 // Inactive organizations stay: by design, the People tab ignores the switch for stopped organizations (#900).
 extension Photographer {
 
-    /// The memberships that get a thumbnail: all except those in a rejected organization, and those in a template
-    /// organization unless `showingTemplates`.
+    /// The memberships that get a thumbnail: all except those in a template organization unless `showingTemplates`,
+    /// and those in an out-of-scope organization unless `showingOutOfScope`. A membership with both traits needs
+    /// only one of the two.
     /// `isUsable` skips a membership that pull-to-refresh has just deleted, whose `organization` would trap (#802).
-    func peopleTabMemberships(showingTemplates: Bool) -> [MemberPortfolio] {
+    func peopleTabMemberships(showingTemplates: Bool, showingOutOfScope: Bool) -> [MemberPortfolio] {
         memberships.filter { membership in
             guard membership.isUsable else { return false } // exclude through filtering if not isUsable
 
-            if membership.organization.isTemplate { return showingTemplates } // the switch decides, not the status
-            return membership.organization.status != .rejected
+            let isTemplate = membership.organization.isTemplate
+            let isOutOfScope = membership.organization.status == .rejected
+            guard isTemplate || isOutOfScope else { return true } // the People tab has no switch for the rest
+
+            return (isTemplate && showingTemplates) || (isOutOfScope && showingOutOfScope)
         }
     }
 
     /// Whether the photographer gets a card: not if every membership is left out by `peopleTabMemberships`.
     /// A photographer without any membership does get one.
-    func isShownOnPeopleTab(showingTemplates: Bool) -> Bool {
+    func isShownOnPeopleTab(showingTemplates: Bool, showingOutOfScope: Bool) -> Bool {
         guard isUsable else { return false } // avoid reading relationships for a photographer during deletion (#802)
 
         // A card if there is a thumbnail to show, or if there were no memberships at all
-        return peopleTabMemberships(showingTemplates: showingTemplates).isEmpty == false
+        return peopleTabMemberships(showingTemplates: showingTemplates,
+                                    showingOutOfScope: showingOutOfScope).isEmpty == false
             || memberships.contains { $0.isUsable } == false
     }
 
@@ -62,8 +67,10 @@ struct PhotographersThumbnails: View {
                 // Filtered before sorted(): MemberPortfolio's < operator reads photographer and
                 // organization, which a membership deleted by pull-to-refresh no longer has, so an
                 // unfiltered sorted() traps before the ForEach body ever runs (issue #802).
-                let showingTemplates = settingsModel.settings.showTemplateOrganizations
-                ForEach(photographer.peopleTabMemberships(showingTemplates: showingTemplates).sorted(),
+                let settings = settingsModel.settings
+                ForEach(photographer.peopleTabMemberships(showingTemplates: settings.showTemplateOrganizations,
+                                                          showingOutOfScope: settings.showOutOfScopeOrganizations)
+                            .sorted(),
                         id: \.id) { membership in
                     PhotographersThumbnail(member: membership,
                                            uiLanguage: uiLanguage,
