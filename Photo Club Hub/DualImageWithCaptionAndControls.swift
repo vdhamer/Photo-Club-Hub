@@ -1,5 +1,5 @@
 //
-//  DualImageMicroToolbar.swift
+//  DualImageWithCaptionAndControls.swift
 //  Photo Club Hub
 //
 //  Created by Peter van den Hamer on 10/05/2026.
