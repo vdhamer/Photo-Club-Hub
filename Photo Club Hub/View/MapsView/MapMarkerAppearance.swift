@@ -238,10 +238,13 @@ private struct MapMarkerBalloonShape: Shape {
                        isInFotobond: true, settings: .highlighting(fotobond: false)),
         TintPreviewRow("other CLUB, highlight others", .club, settings: .highlighting(fotobond: false)),
         TintPreviewRow("unknown type", .unknown),
-        TintPreviewRow("inactive MUSEUM", .museum, isGhost: true),
-        TintPreviewRow("inactive CLUB", .club, isGhost: true),
+        TintPreviewRow("inactive MUSEUM", .museum, status: .inactive),
+        TintPreviewRow("inactive CLUB", .club, status: .inactive),
         TintPreviewRow("inactive Fotobond CLUB, highlight", .club,
-                       isInFotobond: true, isGhost: true, settings: .highlighting(fotobond: true))
+                       isInFotobond: true, status: .inactive, settings: .highlighting(fotobond: true)),
+        TintPreviewRow("out-of-scope CLUB", .club, status: .rejected),
+        TintPreviewRow("out-of-scope Fotobond CLUB, highlight", .club,
+                       isInFotobond: true, status: .rejected, settings: .highlighting(fotobond: true))
     ]
 
     Grid(horizontalSpacing: 20, verticalSpacing: 10) { // a Grid, so the cells line up in columns
@@ -261,9 +264,10 @@ private struct MapMarkerBalloonShape: Shape {
                                             color: markerTint(organizationType: row.type,
                                                               isOwn: isOwn,
                                                               isInFotobond: row.isInFotobond,
-                                                              isGhost: row.isGhost,
+                                                              status: row.status,
                                                               settings: row.settings),
-                                            isGhost: row.isGhost)
+                                            isGhost: row.status.isGhost,
+                                            isOutOfScope: row.status.isOutOfScope)
                 }
             }
         }
@@ -271,8 +275,7 @@ private struct MapMarkerBalloonShape: Shape {
     .font(.footnote) // small enough for the longest label to fit on one line
     .padding()
     .background(Color(.systemGray4))
-    Text(verbatim: "Highlight color is set in Settings tab.")
-    Text(verbatim: "Rejected: never fetched, so no marker.")
+    Text(verbatim: "The highlight color is set in the Settings tab.")
 }
 
 /// One row of the preview: an organization type, and what else its marker's tint depends on.
