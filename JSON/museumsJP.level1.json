@@ -4,7 +4,7 @@
         "level1URLIncludes": [ ],
         "maintainerEmail": "vdhamer@msn.com"
     },
-    
+
     "museums": [
 
         {
@@ -32,7 +32,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Tokyo",
@@ -58,6 +58,6 @@
                 ]
             }
         }
-        
+
     ]
 }

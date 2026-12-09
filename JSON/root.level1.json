@@ -1,6 +1,6 @@
 {
     "clubs": [
-        
+
         {
             "idPlus": {
                 "town": "Assen",
@@ -30,7 +30,7 @@
                 }
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Beilen",
@@ -59,7 +59,7 @@
                 }
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Borger",
@@ -88,7 +88,7 @@
                 }
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Gieten",
@@ -117,7 +117,7 @@
                 }
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Hardenberg",
@@ -143,7 +143,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Drenthe - Vechtdal",
@@ -171,7 +171,7 @@
                 }
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Hoogeveen",
@@ -229,7 +229,7 @@
                 }
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Ruinen",
@@ -255,7 +255,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Westerveld",
@@ -2525,7 +2525,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Berlin",
@@ -2972,7 +2972,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Oslo",
@@ -3284,7 +3284,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Tallinn",
@@ -3414,7 +3414,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Wetzlar",

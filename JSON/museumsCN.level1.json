@@ -4,9 +4,9 @@
         "level1URLIncludes": [ ],
         "maintainerEmail": "vdhamer@msn.com"
     },
-    
+
     "museums": [
-        
+
         {
             "idPlus": {
                 "town": "Lianzhou",
@@ -38,7 +38,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Shanghai",
@@ -64,6 +64,6 @@
                 ]
             }
         }
-            
+
     ]
 }

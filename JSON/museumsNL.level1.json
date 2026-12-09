@@ -4,9 +4,9 @@
         "level1URLIncludes": [ ],
         "maintainerEmail": "vdhamer@msn.com"
     },
-    
+
     "museums": [
-        
+
         {
             "idPlus": {
                 "town": "Amsterdam",
@@ -108,7 +108,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Den Haag",
@@ -134,7 +134,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Eindhoven",
@@ -159,7 +159,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Groningen",
@@ -211,7 +211,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Maastricht",
@@ -237,7 +237,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Rotterdam",
@@ -263,7 +263,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Utrecht",
@@ -289,7 +289,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Zierikzee",
@@ -314,6 +314,6 @@
                 ]
             }
         }
-        
+
     ]
 }

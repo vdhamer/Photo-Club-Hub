@@ -12,9 +12,9 @@
         ],
         "maintainerEmail": "vdhamer@msn.com"
     },
-    
+
     "museums": [
-        
+
         {
             "idPlus": {
                 "town": "Antwerpen",
@@ -40,7 +40,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Dublin",
@@ -66,7 +66,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Gurugram",
@@ -92,7 +92,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Lausanne",
@@ -147,7 +147,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Oslo",
@@ -251,7 +251,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Seoul",
@@ -303,7 +303,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Tallinn",
@@ -355,6 +355,6 @@
                 ]
             }
         }
-        
+
     ]
 }

@@ -4,9 +4,9 @@
         "level1URLIncludes": [ ],
         "maintainerEmail": "vdhamer@msn.com"
     },
-    
+
     "museums": [
-        
+
         {
             "idPlus": {
                 "town": "Riverside",
@@ -32,7 +32,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "Rochester",
@@ -58,7 +58,7 @@
                 ]
             }
         },
-        
+
         {
             "idPlus": {
                 "town": "New York City",
