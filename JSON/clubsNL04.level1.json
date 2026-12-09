@@ -142,6 +142,43 @@
 
         {
             "idPlus": {
+                "town": "Deventer",
+                "fullName": "Fotografiewerkgroep IVN Deventer",
+                "nickName": "fwgIVNDeventer"
+            },
+            "coordinates": {
+                "latitude": 52.25110,
+                "longitude": 6.15930
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/deventer/fotografiewerkgroep/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its outings involve little walking, on the idea that the subjects are right in front of you if you look closely. Each member hands in their two best photos per outing for a photo archive the branch can draw on."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Tijdens de uitstapjes wordt weinig gewandeld: wie goed kijkt, ziet de onderwerpen vlak voor zich. Elke deelnemer levert per keer de twee mooiste foto's in voor een fotoarchief waar de afdeling uit kan putten."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Overijssel. An IVN nature photography working group. Confirmed through search summaries of its page on ivn.nl (meets on the second Friday of the month; contact foto@ivndeventer.nl) and of the IVN Deventer newsletters of February and March 2025 (the group had then existed for one year). The pages could not be opened from the search environment. No meeting venue was found, so the pin is the Brink in Deventer, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group page works. The group meets on location in nature areas, so the pin stays at the Brink."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Emmeloord",
                 "fullName": "Fotoclub Noordoostpolder",
                 "nickName": "fcNoordoostpolder"

@@ -62,6 +62,43 @@
 
         {
             "idPlus": {
+                "town": "Almelo",
+                "fullName": "Fotowerkgroep IVN Almelo",
+                "nickName": "fwgIVNAlmelo"
+            },
+            "coordinates": {
+                "latitude": 52.35722,
+                "longitude": 6.65929
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/almelo/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Nature photo group of IVN Almelo; after its 2025 exhibition, part of the photos moved on to be shown in a care home."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Natuurfotowerkgroep van IVN Almelo; na de expositie van 2025 verhuisde een deel van de foto's naar een zorgcentrum, waar ze opnieuw te zien waren."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Overijssel. An IVN nature photography working group, not a Fotobond club, and not the same as the listed Fotogroep Eninver '73 or Fotogroep Schelfhorst. Confirmed through search summaries of the 'Jaarverslag 2025 Fotowerkgroep' (uploaded Feb 2026 to the IVN Almelo pages): 22 members, four club evenings in 2025, a visit to the observatory at Buitencentrum Sallandse Heuvelrug, and an exhibition in September 2025, part of which later moved to the care home Hoog Schuilenburg. The members also supply the seasonal photos for the branch website. The pages could not be opened from the search environment. The branch is based in the Natuurhus in Almelo; the pin is central Almelo, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The branch site works but has no page for the photo group. No meeting venue was found, so the pin was moved to the exhibition venue: the Huis voor Cultuur en Bestuur (town hall), Haven Zuidzijde 30, 7607 EW Almelo, geocoded with OpenStreetMap. The remark no longer repeats a member count."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Boekelo",
                 "fullName": "Fotogroep Boekelo",
                 "nickName": "fgBoekelo"
@@ -115,6 +152,43 @@
                 "nlSpecific": {
                     "fotobondNumber": 510
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Enschede",
+                "fullName": "A.F.V.D. Foton",
+                "nickName": "Foton"
+            },
+            "coordinates": {
+                "latitude": 52.24350,
+                "longitude": 6.85312
+            },
+            "optional": {
+                "website": "https://www.foton.utwente.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Student photo club of the University of Twente, open to all students in Enschede; members use its studio equipment and its darkroom for developing film free of charge."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Studentenfotoclub van de Universiteit Twente, open voor alle studenten in Enschede; leden gebruiken gratis de studioapparatuur en de donkere kamer voor het ontwikkelen van film."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo groups in Twente. A student club: membership is open to all students in Enschede, for 20 euro a year. Confirmed through search summaries of foton.utwente.nl (events on 30 Sep, 3 Oct and 14 Oct 2026; at least two exhibitions a year in the Vrijhof) and a U-Today article of February 2025 (the club was seeking official recognition again from the Student Union). It has also called itself Foton Arts, and fotonutwente.nl appears to be a second domain. The pages could not be opened from the search environment. The pin is the Vrijhof culture centre on the campus, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The website works (events on 30 Sep, 3 Oct and 14 Oct 2026). The pin was geocoded with OpenStreetMap to the Vrijhof on the campus, where its darkroom is."
+                    }
+                ]
             }
         },
 

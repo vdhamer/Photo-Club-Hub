@@ -9,6 +9,204 @@
 
         {
             "idPlus": {
+                "town": "Aalsmeer",
+                "fullName": "Fotogroep Aalsmeer",
+                "nickName": "fgAalsmeer"
+            },
+            "coordinates": {
+                "latitude": 52.26644,
+                "longitude": 4.74993
+            },
+            "optional": {
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 9 Dec 2026 while following up a lead from Project#30. The only trace is a news item in the Nieuwe Meerbode of April 2016 (week 17) about a royal honour for a local volunteer, which names Fotogroep Aalsmeer among his activities. Searches found no website, no meeting place and no later activity. Recorded so that it is recognized if it turns up again. No venue is known, so the pin is the Raadhuisplein in Aalsmeer. Assumed stopped.",
+                        "status": "possiblyInactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Beverwijk",
+                "fullName": "Fotoclub De Fotostropers",
+                "nickName": "fcFotostropers"
+            },
+            "coordinates": {
+                "latitude": 52.47822,
+                "longitude": 4.65512
+            },
+            "optional": {
+                "website": "https://defotostropers.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Besides its club evenings it runs a monthly 'Foto Doe Avond', a hands-on evening open to anyone, where everybody photographs the same subjects, such as herbs and spices, or everyday objects turned abstract."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Naast de clubavonden is er maandelijks een 'Foto Doe Avond', een praktijkavond voor iedereen, waarop alle deelnemers dezelfde onderwerpen fotograferen, zoals kruiden en specerijen, of alledaagse voorwerpen die abstract worden."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Beverwijk, which led to ISOO.nu, the photography centre at Stationsplein 46B, Beverwijk, where several clubs meet. Confirmed through search summaries of the agenda on defotostropers.nl (club evenings on 28 Sep and 26 Oct 2026, and entries for the 2026-2027 season, 20:00-22:00 at ISOO) and of a column on heemskerk.nieuws.nl (nine club evenings a year). The pages could not be opened from the search environment. The pin is ISOO, placed by hand next to Beverwijk station and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The website works (blog posts of 9 Oct and 13 Nov 2026). The pin was geocoded with OpenStreetMap to ISOO, Stationsplein 46B, 1948 LC Beverwijk; the other clubs at ISOO are stepped 0.0001 degree from it."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Beverwijk",
+                "fullName": "Fotoclub Focus 1.2",
+                "nickName": "fcFocus12"
+            },
+            "coordinates": {
+                "latitude": 52.47852,
+                "longitude": 4.65542
+            },
+            "optional": {
+                "website": "https://www.isoo.nu/fotoclub-focus-1-2/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Every club evening someone else brings the treats for the coffee; the club also runs a photo chain each year."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Op elke clubavond verzorgt iemand anders het lekkers bij de koffie; ook is er elk jaar een kettingfoto."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 9 Dec 2026 through the clubs page of ISOO, the photography centre at Stationsplein 46B, Beverwijk (www.isoo.nu/fotoclubs/), which names three clubs meeting there: De Fotostropers, Focus 1.2 and Lucky Shot. ISOO's page on the club says it has existed for over 10 years and meets monthly, except in July and August, to review theme photos; it takes new members. No website of its own was found, so the website is ISOO's page. The pin is ISOO, geocoded with OpenStreetMap (postcode 1948 LC), stepped 0.0001 degree from the other clubs there."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Beverwijk",
+                "fullName": "Fotoclub Lucky Shot",
+                "nickName": "fcLuckyShotBeverwijk"
+            },
+            "coordinates": {
+                "latitude": 52.47862,
+                "longitude": 4.65552
+            },
+            "optional": {
+                "website": "https://www.isoo.nu/fotoclub-lucky-shot/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Each month's theme, such as shadows, reflections or street photography, often comes with a deeper assignment for those who want an extra challenge."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Het maandthema, zoals schaduwen, reflecties of straatfotografie, heeft vaak een verdiepende opdracht voor wie extra uitdaging zoekt."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 9 Dec 2026 through the clubs page of ISOO, the photography centre at Stationsplein 46B, Beverwijk (www.isoo.nu/fotoclubs/), which names three clubs meeting there. ISOO's page on the club says it has existed since 2018 and meets monthly at ISOO; it also has an Instagram account, fotoclub_lucky_shot. Not the same club as Fotoclub Lucky Shot in Otterlo (fcLuckyShot). No website of its own was found, so the website is ISOO's page. The pin is ISOO, geocoded with OpenStreetMap (postcode 1948 LC), stepped 0.0001 degree from the other clubs there."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Beverwijk",
+                "fullName": "Fotoclub ZIEN!",
+                "nickName": "fcZien"
+            },
+            "coordinates": {
+                "latitude": 52.47832,
+                "longitude": 4.65522
+            },
+            "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Started by former students of a photography course who wanted to go on together; members carry out a monthly assignment and discuss the results at the next meeting."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht door oud-cursisten van een fotografiecursus die samen verder wilden; leden voeren een maandopdracht uit en bespreken het resultaat de volgende keer."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Beverwijk. Seen through search summaries of isoo.nu (exhibition page 'Expositie fotoclub ZIEN!', theme 'Drieluik', on Saturdays 4 to 25 November, which fits 2023, for the club's tenth anniversary) and of the Beverwijker Dagblad and a 2022 YouTube video 'Fotoclub Zien! bestaat 10 jaar'. The club met monthly at ISOO, Stationsplein 46B, Beverwijk. The website fotoclub-zien.nl was named on the ISOO page but could not be opened from the search environment. No dated activity after November 2023 was found. The pin is ISOO, placed by hand next to Beverwijk station and not geocoded, offset slightly from the other ISOO clubs. Assumed stopped.",
+                        "status": "possiblyInactive"
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The domain fotoclub-zien.nl no longer exists (no DNS record), so the website was removed; this supports the assumption above that the club stopped. The pin was geocoded with OpenStreetMap to ISOO, Stationsplein 46B, Beverwijk, stepped 0.0001 degree from the other clubs there."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Beverwijk",
+                "fullName": "Photoclubhouse",
+                "nickName": "Photoclubhouse"
+            },
+            "coordinates": {
+                "latitude": 52.47842,
+                "longitude": 4.65532
+            },
+            "optional": {
+                "website": "https://photoclubhouse.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A large club of about 180 members that organizes lectures, photo walks, courses, masterclasses and photo trips, based at photography centre ISOO."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een grote club van zo'n 180 leden die lezingen, fotowandelingen, cursussen, masterclasses en fotoreizen organiseert, met als thuisbasis fotografiecentrum ISOO."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Beverwijk. Confirmed through search summaries of rodi.nl and isoo.nu: a members' exhibition 'Doe het, Beleef het' at ISOO, Stationsplein 46B, Beverwijk, from 18 Jan to 22 Feb 2025, and of photoclubhouse.nl (course 'Vervolgcursus Stadfotografie', autumn 2024, held at ISOO). It has about 180 members but much of its programme is courses and workshops, so it may be closer to a course provider with members than to a photo club. No 2026 activity was seen. The pages could not be opened from the search environment. The pin is ISOO, placed by hand next to Beverwijk station and not geocoded, offset slightly from the other ISOO clubs."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The website works. Rejected by the list maintainer on 9 Dec 2026: most of its programme is courses and workshops. The pin was geocoded with OpenStreetMap to ISOO, Stationsplein 46B, Beverwijk, stepped 0.0001 degree from the other clubs there.",
+                        "status": "rejected"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Castricum",
                 "fullName": "Fotoclub Castricum",
                 "nickName": "fcCastricum"
@@ -68,6 +266,43 @@
         {
             "idPlus": {
                 "town": "Haarlem",
+                "fullName": "Audio-Visuele Club Kennemerland",
+                "nickName": "avKennemerland"
+            },
+            "coordinates": {
+                "latitude": 52.39805,
+                "longitude": 4.64256
+            },
+            "optional": {
+                "website": "https://nvbg.nl/av-kennemerland",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "An audiovisual club in the NVBG: members turn their own photos and recorded sound into HDAV shows, all handed in as MP4 video for projection and discussion on club evenings."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een audiovisuele club binnen de NVBG: leden maken van eigen foto's en opgenomen geluid HDAV-shows, die allemaal als MP4-video worden ingeleverd voor vertoning en bespreking op de clubavonden."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo groups in Haarlem. Confirmed through search summaries of a rodi.nl article (season start on Thursday 15 October, which fits 2026; meets on the third Thursday of the month from October to April at 20:00 in De Schakel, Haarlem Noord) and of nvbg.nl/av-kennemerland (De Schakel, Pijnboomstraat 17, 2023 VN Haarlem). An older NVBG page, nvbg.nl/av-groep-kennemerland/, gives a hall of the Dorpskerk in Santpoort-Noord instead. It is an AV club in the NVBG, so whether it counts as a photo club is a judgment call: its productions are built mainly from members' photos. The pages could not be opened from the search environment. The pin is De Schakel, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The NVBG page works and confirms De Schakel. The list maintainer decided on 9 Dec 2026 to list this AV club as a club. The pin was geocoded with OpenStreetMap to De Schakel, Pijnboomstraat 17, 2023 VN Haarlem, and stepped 0.0001 degree from Fotogroep Haarlem, which also meets there."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Haarlem",
                 "fullName": "Fotogroep Haarlem",
                 "nickName": "fgHaarlem"
             },
@@ -81,16 +316,38 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A two-person assignment where members pair up, plus a 'Haarlem assignment' on the railway station and a series-of-five contest."
+                        "value": "For 'De rode draad' every member's photo had something red midway along its left and right edges, so the 42 photos could be laid out as one chain. For its centenary in 2026 it staged De Beeldwacht, a militia piece in the tradition of Frans Hals with cameras as weapons."
                     },
                     {
                         "language": "NL",
-                        "value": "Een tweetallenopdracht waarbij leden samen werken, een Haarlemopdracht over het station en een wedstrijd met series van vijf."
+                        "value": "Voor 'De rode draad' had de foto van elk lid halverwege de linker- en rechterrand iets roods, zodat de 42 foto's als één ketting konden worden gelegd. Voor het 100-jarig bestaan in 2026 maakte de club De Beeldwacht, een schuttersstuk in de traditie van Frans Hals met camera's als wapens."
                     }
                 ],
                 "nlSpecific": {
                     "fotobondNumber": 904
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Haarlem",
+                "fullName": "Haarlem Photo Club",
+                "nickName": "haarlemPhotoClub"
+            },
+            "coordinates": {
+                "latitude": 52.38136,
+                "longitude": 4.63661
+            },
+            "optional": {
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Seen by the cloud search for Project#30 on 7 Dec 2026 and recorded on 9 Dec 2026 at the list maintainer's request. A Meetup group whose events included photo walks in the dunes, in Haarlem and on Forteiland IJmuiden, a portrait workshop and exhibition visits; the newest dated events seen are from about 2017 to 2019. An open Meetup group without fixed membership, so it is not listed as a club; rejected by the list maintainer on 9 Dec 2026. Recorded so that it is recognized if it turns up again. On 9 Dec 2026 the Meetup page answered 'Group not found' in a browser (another Meetup group loaded normally as a check), so the group no longer exists on Meetup and the website was removed. No venue, so the pin is the Grote Markt in Haarlem.",
+                        "status": "rejected"
+                    }
+                ]
             }
         },
 

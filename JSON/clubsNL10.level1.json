@@ -100,6 +100,43 @@
         {
             "idPlus": {
                 "town": "Amstelveen",
+                "fullName": "Fotoclub Amstelveen",
+                "nickName": "fcAmstelveen"
+            },
+            "coordinates": {
+                "latitude": 52.28129,
+                "longitude": 4.85564
+            },
+            "optional": {
+                "website": "https://www.fotoclubamstelveen.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Run by a professional photographer: members buy a punch card and spend three hours photographing a theme on location, with the place and assignment adapted to the weather, then look at the photos together over a drink."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Wordt geleid door een professionele fotografe: leden kopen een strippenkaart en fotograferen drie uur lang een thema op locatie, waarbij plek en opdracht zich aanpassen aan het weer, en bekijken daarna samen de foto's bij een drankje."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Amstelveen. Confirmed through search summaries of fotoclubamstelveen.nl/welkom.htm (meets every third Saturday of the month, 10:00-13:00, first visit free), of amateurkunstamstelveen.nl/vereniging/fotoclub-amstelveen/ (listed as an amateur arts society) and of the Amstelveens Nieuwsblad (yearly exhibition in Ontmoetingscentrum De Meent, February 2024). Newest dated activity: an exhibition by the photographer who leads the meetings at KunstLokaal SAKB, March 2025. The pages themselves could not be opened from the search environment. Meetings are led by that photographer; whether members pay her as a course was not established, but the club is listed as a society. The meeting venue was not found, so the pin is the town centre (Stadshart), placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The website works. Members pay per session with a punch card, and a professional photographer runs the meetings; the list maintainer decided on 9 Dec 2026 to list it as a club. It photographs on location, so the pin was moved to its exhibition venue, De Meent, Orion 3, 1188 AM Amstelveen, geocoded with OpenStreetMap."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Amstelveen",
                 "fullName": "Verenigde Amateur Natuurfotografen",
                 "nickName": "nfVAN"
             },
@@ -118,6 +155,52 @@
                     {
                         "language": "NL",
                         "value": "Tijdens de maandelijkse clubavonden worden er maximaal vier foto's per clublid besproken."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Amsterdam",
+                "fullName": "Amsterdam Photo Club",
+                "nickName": "amsterdamPhotoClub"
+            },
+            "coordinates": {
+                "latitude": 52.37294,
+                "longitude": 4.89320
+            },
+            "optional": {
+                "website": "https://amsphotoclub.com/",
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Seen by the cloud search for Project#30 on 7 Dec 2026 and recorded on 9 Dec 2026 at the list maintainer's request. Run by a foundation, in English, for locals and internationals. In a 2016 interview by Broadcast Amsterdam (SO DAM LOCAL on Salto, on YouTube as 'Amsterdam Photo Club interview | SDL S05E01') its organizers said they started it because Amsterdam had no local photo club for them to join; membership was free, with 2,700 members, and most of its more than 30 events a year were free, including photo walks of 22 to 150 people every two months, besides paid courses. Its site now lists events and exhibitions in the city, paid courses and Darkroom, a paid online mentorship membership. It is still active: the list maintainer noted a course on 30 Apr 2026, and the site announces a new Basics Course for Oct 2026. Its Meetup group answered 'Group not found' in a browser on 9 Dec 2026 (another Meetup group loaded normally as a check). Rejected by the list maintainer on 9 Dec 2026: its membership is a free sign-up list, like a mailing list, and its events are open to whoever signs up for them, so it is an organizer of events and courses rather than a club. Recorded so that it is recognized if it turns up again. No meeting venue; the address on iamsterdam.com (Nieuwpoortstraat) looks like an office, so the pin is the Dam.",
+                        "status": "rejected"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Amsterdam",
+                "fullName": "Analog Club Amsterdam",
+                "nickName": "analogClubAmsterdam"
+            },
+            "coordinates": {
+                "latitude": 52.36124,
+                "longitude": 4.91483
+            },
+            "optional": {
+                "website": "https://analogclubamsterdam.substack.com/",
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 9 Dec 2026 while looking for student photo associations in Amsterdam (Project#30). An Ilford 'Community Focus' interview of 12 Nov 2025 describes its open darkroom ('open doka'), run with the art institute MK24 at Mauritskade 24, with community events about every two months; its Substack newsletter covers analog techniques. Not to be confused with Klub Analog, a vinyl night at Doka (Volkshotel). An open community around a darkroom, with no fixed membership, so it is not listed as a club; rejected by the list maintainer on 9 Dec 2026. Recorded so that it is recognized if it turns up again. The pin is Mauritskade 24, geocoded with OpenStreetMap (postcode 1091 GC).",
+                        "status": "rejected"
                     }
                 ]
             }
@@ -178,6 +261,44 @@
                 "nlSpecific": {
                     "fotobondNumber": 1014
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Amsterdam",
+                "fullName": "Fotoclub New Metropolis",
+                "nickName": "fcNewMetropolis"
+            },
+            "coordinates": {
+                "latitude": 52.37361,
+                "longitude": 4.82653
+            },
+            "optional": {
+                "website": "https://newmetropolis.amsterdam/programma/fotoclub-new-metropolis",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Residents of Amsterdam Nieuw-West who meet monthly on assignments; in 2025 they exhibited their view of the neighbourhood at New Metropolis."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Bewoners van Amsterdam Nieuw-West die maandelijks samenkomen rond opdrachten; in 2025 exposeerden ze hun blik op de buurt in New Metropolis."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Amsterdam. Confirmed through search summaries of newmetropolis.amsterdam and dezwijger.nl (programme series 'Nieuw-West in Beeld', at least 15 editions), rodi.nl and amsterdam750.nl. Newest dated activity: a meeting on 18 Jan 2025 and an exhibition from 27 Feb to 6 Jun 2025. No 2026 dates were found. It is run as a programme of New Metropolis, a community venue linked to Pakhuis de Zwijger, with registration per meeting, so it may be closer to an open group than a society with fixed membership. Meets at New Metropolis, Burgemeester Rendorpstraat, 1064 EL Amsterdam. The pin is placed by hand on that street (between Louis Couperusbuurt and the north shore of the Sloterplas) and was not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. Rejected by the list maintainer on 9 Dec 2026: a programme of a community venue with sign-up per meeting rather than a club. The venue's own site also says Pakhuis de Zwijger stops running New Metropolis this summer. The pin was geocoded with OpenStreetMap to Burgemeester Rendorpstraat 1, 1064 EL Amsterdam.",
+                        "status": "rejected"
+                    }
+                ]
             }
         },
 
@@ -268,6 +389,38 @@
         {
             "idPlus": {
                 "town": "Purmerend",
+                "fullName": "De Fotomeute",
+                "nickName": "fgFotomeute"
+            },
+            "coordinates": {
+                "latitude": 52.50626,
+                "longitude": 4.94212
+            },
+            "optional": {
+                "website": "https://www.defotomeute.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Also known as Fotogroep Purmerend. It keeps a permanent exhibition whose collection changes three times a year, and members help plan the photo walks and workshops."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Ook bekend als Fotogroep Purmerend. Heeft een vaste expositie waarvan de collectie drie keer per jaar wisselt, en de leden bedenken en organiseren mee de fotowandelingen en workshops."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 9 Dec 2026 by trying club domain names for towns in afdeling 10: fotogroeppurmerend.nl shows defotomeute.nl in a frame. The site calls the group 'De Fotomeute (Fotogroep Purmerend)' and lists its meetings for 2027 (photo reviews and workshops on Thursday evenings, photo walks on Sundays). Not the same as the listed Fotoclub Purmerend. The pin is its meeting place, Grand Cafe Heel Europa, Genuahaven 48, 1448 KK Purmerend, geocoded with OpenStreetMap; the postcode matches the site."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Purmerend",
                 "fullName": "Fotoclub Purmerend",
                 "nickName": "fcPurmerend"
             },
@@ -286,6 +439,43 @@
                     {
                         "language": "NL",
                         "value": "Een antieke weegschaal ging het hele seizoen van lid naar lid; ieder maakte er binnen een week een foto van."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Zeewolde",
+                "fullName": "Fotogroep IVN Zeewolde",
+                "nickName": "fgIVNZeewolde"
+            },
+            "coordinates": {
+                "latitude": 52.33020,
+                "longitude": 5.54040
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/zeewolde/natuurfotografie/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Started in 2015 by people who had taken IVN Zeewolde's first nature photography course; it supplies the IVN department with photos for its publications."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "In 2015 opgericht door deelnemers aan de eerste natuurfotografiecursus van IVN Zeewolde; levert beeldmateriaal voor de publicaties van de IVN-afdeling."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Zeewolde. An IVN nature photography working group: the IVN page ivn.nl/afdeling/zeewolde/natuurfotografie/ says it was founded on 4 Aug 2015 and had 16 members, who meet regularly. Newest dated activity: the IVN Zeewolde annual report for 2025 (published Feb 2026) has a section on the photo group and a plan for it. Seen through search summaries only; the pages could not be opened from the search environment. The group's own meeting place was not found; IVN Zeewolde is based at De Roode Schuur, Dasselaarweg 45. The pin is the centre of Zeewolde, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group page works. It names no venue for the group's meetings, so the pin stays at the town centre."
                     }
                 ]
             }

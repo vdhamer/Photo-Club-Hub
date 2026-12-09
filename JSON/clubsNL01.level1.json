@@ -185,6 +185,43 @@
         {
             "idPlus": {
                 "town": "Groningen",
+                "fullName": "Fotowerkgroep KNNV Groningen",
+                "nickName": "fwgKNNVGroningen"
+            },
+            "coordinates": {
+                "latitude": 53.23303,
+                "longitude": 6.56436
+            },
+            "optional": {
+                "website": "https://groningen.knnv.nl/werkgroep/fotografiewerkgroep/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Nature photo group of the KNNV Groningen branch; every year it compiles a calendar of members' photos, and it also organizes an excursion for the whole branch."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Natuurfotowerkgroep van KNNV afdeling Groningen; stelt elk jaar een kalender met foto's van leden samen en organiseert ook een excursie voor de hele afdeling."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN and KNNV photo groups in Groningen. A KNNV nature photography working group. Confirmed through search summaries of groningen.knnv.nl: an agenda item for a meeting on Tuesday 10 Nov 2026 at 19:30 (photo discussion and a short talk on aerial photography), yearly calendars for 2024, 2025 and 2026, and the newsletter 'Padloper' 2024-2. Meets in the meeting room of the Natuur en Milieufederatie Groningen, Bankastraat 77, Groningen; a local paper also mentions a nature photo evening in the Gorechthuis in Haren. The pages could not be opened from the search environment. The pin is Bankastraat 77, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on groningen.knnv.nl works and is now the website. The pin was geocoded with OpenStreetMap to Bankastraat 77 (postcode 9715 CJ), the meeting venue named in the branch agenda; the hand-placed pin was about 2 km off."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Groningen",
                 "fullName": "Trefshot",
                 "nickName": "Trefshot"
             },

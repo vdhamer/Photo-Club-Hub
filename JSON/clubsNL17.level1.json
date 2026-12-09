@@ -701,6 +701,43 @@
 
         {
             "idPlus": {
+                "town": "Roermond",
+                "fullName": "Fotowerkgroep IVN Roermond",
+                "nickName": "fwgIVNRoermond"
+            },
+            "coordinates": {
+                "latitude": 51.19420,
+                "longitude": 5.98700
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/roermond-eo/werkgroepen/fotowerkgroep/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Each outing pairs a place with one technical topic announced in advance, such as white balance or camera viewpoint; a few professional photographers in the group give tips on the spot."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Elke fotosessie koppelt een plek aan één vooraf aangekondigd technisch onderwerp, zoals witbalans of camerastandpunt; enkele professionele fotografen in de groep geven ter plekke tips."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Limburg. An IVN nature photography working group, not a Fotobond club, and not the same as the listed Fotogroep Interfocus Roermond. Confirmed through search summaries of documents on the IVN Roermond pages: yearly programmes of the Fotowerkgroep for 2021 to 2025 (the 2025 one ends with a plenary meeting on 10 Dec 2025), the branch annual report 2024 (20 members, 10 to 12 per session) and annual report 2025 (published Mar 2026). A search summary also tied a remark about members supplying the seasonal photos for the IVN website to this group, but that may belong to another IVN branch's report (uploads site 105), so it is left out. The pages could not be opened from the search environment. Sessions are held at changing nature sites; the pin is central Roermond, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Roermond site works and is now the website. It meets at a different place for each session, so the pin stays at the centre of Roermond. The remark no longer gives a member count or times."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Roosteren",
                 "fullName": "Fotokring Echt",
                 "nickName": "fkEcht"
@@ -1002,6 +1039,43 @@
                 "nlSpecific": {
                     "fotobondNumber": 1710
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Weert",
+                "fullName": "Natuurfotowerkgroep IVN Weert",
+                "nickName": "nfwgIVNWeert"
+            },
+            "coordinates": {
+                "latitude": 51.25150,
+                "longitude": 5.70700
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/weert-eo/natuurfoto-werkgroep/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its outings regularly cross the border into Belgium; the photos are then reviewed together on a big screen, with the focus on how each one was made."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De uitstapjes gaan regelmatig de grens over naar België; de foto's worden daarna samen op een groot scherm bekeken, met de aanpak centraal."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Limburg. An IVN nature photography working group, not a Fotobond club, and not the same as the listed Fotogroep Weert. Confirmed through search summaries of IVN Weert e.o. documents: a member programme for 2023 with a meeting of the natuurfotowerkgroep on Fri 28 Apr 2023, and the combined report of all working groups for 2025 (published May 2026), which has a section on the nature photo group. The website is the usual URL pattern for IVN branch pages and could not be opened from the search environment. Meeting place unknown; the pin is central Weert, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Weert site works and is now the website; it says the group first went out on 23 Feb 2018. It meets in nature areas, so the pin stays at the centre of Weert."
+                    }
+                ]
             }
         }
 

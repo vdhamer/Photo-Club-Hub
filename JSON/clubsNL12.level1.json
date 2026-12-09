@@ -508,6 +508,42 @@
 
         {
             "idPlus": {
+                "town": "Rotterdam",
+                "fullName": "PHOS Erasmus Creator Association",
+                "nickName": "PHOS"
+            },
+            "coordinates": {
+                "latitude": 51.91734,
+                "longitude": 4.52580
+            },
+            "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Student association started by an American student who found no creative student club at the university; it holds meet-ups of photographers, models and other creatives."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Studentenvereniging opgericht door een Amerikaanse student die aan de universiteit geen creatieve studentenvereniging vond; organiseert meet-ups van fotografen, modellen en andere creatieven."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for student photo clubs in Rotterdam. A student club at Erasmus University Rotterdam, founded in 2022 by three students, with a board (treasurer, content committee). It calls itself a creator association rather than a photo club, but photography is its main activity. Confirmed through search summaries of erasmusmagazine.nl (April 2023 article on its founding) and eur.nl (photo exhibition 'Home Away Home' at the Erasmus Paviljoen, January 2026, and 'Our Campus - Our Stories' with Studium Generale, from 28 Sep 2026). No website was found. The pages could not be opened from the search environment. The pin is the Erasmus Paviljoen on the Woudestein campus, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. Still no website found. The pin was geocoded with OpenStreetMap to its exhibition venue, the Erasmus Paviljoen, Burgemeester Oudlaan 350, 3062 PA Rotterdam."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Schiedam",
                 "fullName": "Fotoclub Schiedam",
                 "nickName": "fcSchiedam"

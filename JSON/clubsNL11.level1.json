@@ -39,6 +39,43 @@
         {
             "idPlus": {
                 "town": "Alphen aan den Rijn",
+                "fullName": "De Natuurkiekers IVN Alphen aan den Rijn",
+                "nickName": "NatuurkiekersAlphen"
+            },
+            "coordinates": {
+                "latitude": 52.14225,
+                "longitude": 4.68950
+            },
+            "optional": {
+                "website": "https://www.facebook.com/Natuurkiekers/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its members are also active in the branch's other working groups, such as butterflies and birds; their photos go into an image bank that the branch draws on for its website, social media and print."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De leden zijn ook actief in andere werkgroepen van de afdeling, zoals de vlinder- en vogelwerkgroep; hun foto's gaan naar een beeldbank waaruit de afdeling put voor website, sociale media en drukwerk."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups. An IVN nature photography group, not a Fotobond club, and not the same as the three listed clubs in Alphen aan den Rijn. Confirmed through search summaries of IVN Alphen aan den Rijn documents: 'De Natuurkiekers leren onze NatureXplorers mooie foto's maken' (Apr 2025; a workshop for 12- to 18-year-olds in the Irenebos) and the newsletter 'Bont Allerlei' 2025-03 (Aug 2025; the exhibition and photobook presented at the anniversary). The pages could not be opened from the search environment, so meeting days and size are unknown. The pin is central Alphen aan den Rijn, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Alphen aan den Rijn site works; it says the group started in April 2015 and meets monthly at the visitor centre, which the branch names as Bezoekerscentrum De Veenweiden. The pin was geocoded there with OpenStreetMap. The site natuurkiekers.nl named on that page does not respond, so the website is the group's Facebook page, supplied by the list maintainer on 9 Dec 2026; the IVN page is https://www.ivn.nl/afdeling/alphen-aan-den-rijn/fotowerkgroep-natuurkiekers/."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Alphen aan den Rijn",
                 "fullName": "Fotoclub Alphoto",
                 "nickName": "fcAlphoto"
             },
@@ -501,6 +538,43 @@
                     {
                         "language": "NL",
                         "value": "Bij de fotoestafette krijgt elk lid anoniem een foto en maakt er een vervolgfoto op, met een verhaal waarom die erbij hoort."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Naaldwijk",
+                "fullName": "Westlandse Amateur Fotografen Vereniging",
+                "nickName": "WAFV"
+            },
+            "coordinates": {
+                "latitude": 51.98995,
+                "longitude": 4.20866
+            },
+            "optional": {
+                "website": "https://www.wafv.eu/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its competitions alternate between unedited and edited photos; one recurring category is 'ABN', short for Alles Behalve Natuur (anything but nature)."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De wedstrijden wisselen tussen onbewerkte en bewerkte foto's; een terugkerende categorie is 'ABN': Alles Behalve Natuur."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in the Westland. Confirmed through search summaries of wafv.eu (about 30 members; meets every other Thursday at 20:00 in De Ontmoetingskerk, Anjerlaan 47, Naaldwijk; club news from November 2025) and a rodi.nl agenda item (photography day for the 70th anniversary on Saturday 14 November 2026 in the Ontmoetingskerk). The pages could not be opened from the search environment. The pin is the Ontmoetingskerk, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The website works (programme for 2027). The pin was geocoded with OpenStreetMap to De Ontmoetingskerk, Anjerlaan 47, 2671 KH Naaldwijk. The remark no longer gives the founding date."
                     }
                 ]
             }

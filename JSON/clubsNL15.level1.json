@@ -226,6 +226,43 @@
         {
             "idPlus": {
                 "town": "Breda",
+                "fullName": "Fotowerkgroep IVN Mark en Donge",
+                "nickName": "fwgIVNMarkEnDonge"
+            },
+            "coordinates": {
+                "latitude": 51.58880,
+                "longitude": 4.77590
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/mark-donge/werkgroepen/natuurfotografie/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Tries to give its nature photos a creative twist, in the field or in editing: deliberate under- or overexposure, unexpected angles, or moving the camera during the exposure."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Probeert natuurfoto's een creatieve draai te geven, in het veld of bij de nabewerking: bewust onder- of overbelichten, vanuit een onverwachte hoek fotograferen, of de camera tijdens de opname bewegen."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Breda. An IVN nature photography working group, not a Fotobond club. Confirmed through search summaries only: the annual reports of IVN Mark en Donge for 2021, 2022 and 2023 have a section 'Fotowerkgroep', and so does the report for 2025 (published Feb 2026). The content of those sections was not visible and the pages could not be opened from the search environment, so members, meeting days and meeting place are unknown. The branch address is Wolfslaardreef 95, Breda; the pin is central Breda, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Mark en Donge site works and is now the website. It names no venue for its photo reviews, so the pin stays at the centre of Breda."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Breda",
                 "fullName": "Het Fotopaleis",
                 "nickName": "Fotopaleis"
             },

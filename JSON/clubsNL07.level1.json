@@ -96,6 +96,43 @@
 
         {
             "idPlus": {
+                "town": "Amersfoort",
+                "fullName": "Fotowerkgroep IVN Eemland",
+                "nickName": "fwgIVNEemland"
+            },
+            "coordinates": {
+                "latitude": 52.15610,
+                "longitude": 5.38760
+            },
+            "optional": {
+                "website": "https://www.ivn.nl/afdeling/eemland/werkgroepen/fotografie/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "The best photos are turned into placemats, sold at the IVN stall on local markets; the photos also illustrate the branch magazine NatuurNabij and the branch's projects."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Van de mooiste foto's worden placemats gemaakt, die bij de IVN-kraam op markten worden verkocht; de foto's illustreren ook het afdelingsblad NatuurNabij en de projecten van de afdeling."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Eemland. An IVN nature photography working group, not a Fotobond club. Confirmed through search summaries of IVN Eemland newsletters: the November 2025 'NatuurNabij' lists a photo safari by the group on Sunday 23 Nov 2025 (sign-up via the group's own fotografie@ address of IVN Eemland); the May 2022 newsletter points to an older gallery site, fwg-eemland.pgserve.nl. The website is the usual URL pattern for IVN branch pages and could not be opened from the search environment. Meeting place unknown; the pin is central Amersfoort, placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Eemland site works and is now the website; it says the group has existed since 2011. It photographs on location only, so the pin stays at the centre of Amersfoort."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Austerlitz",
                 "fullName": "Fotogroep De Essentie",
                 "nickName": "fgDeEssentie"
@@ -861,6 +898,43 @@
                 "nlSpecific": {
                     "fotobondNumber": 760
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Zeist",
+                "fullName": "Natuurfotografie Heuvelrug IVN-KNNV",
+                "nickName": "nfHeuvelrugIVNKNNV"
+            },
+            "coordinates": {
+                "latitude": 52.08940,
+                "longitude": 5.23300
+            },
+            "optional": {
+                "website": "https://www.natuurfotografieheuvelrug-ivn-knnv.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A project group for members of both nature associations; at its theory evenings members review the outings' photos and elect a photo of the month, shown on the group's website."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een projectgroep voor leden van beide natuurverenigingen; op de theorieavonden bespreken de leden de foto's van de excursies en kiezen ze een foto van de maand, die op de website van de groep komt."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-07",
+                        "author": "list maintainer",
+                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN and KNNV photo groups on the Utrechtse Heuvelrug. A nature photography working group shared by two nature associations, not a Fotobond club, and not the same as the listed Fotokring Heuvelrug in Maarn. Confirmed through search summaries of the joint newsletter 'Grote Ratelaar': a 2021 cover photo is credited to 'Natuurfotografie Heuvelrug IVN-KNNV', and the issues for Oct-Dec 2023, Apr-Jun 2024 and Apr-Jun 2025 list its photo excursions and photo evenings. An earlier search also showed the domain natuurfotografieheuvelrug-ivn-knnv.nl, which may be the group's own site; it could not be opened, so the KNNV branch site is used instead. Meeting place unknown; the pin is central Zeist (KNNV branch name), placed by hand and not geocoded."
+                    },
+                    {
+                        "date": "2026-12-09",
+                        "author": "list maintainer",
+                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own domain, natuurfotografieheuvelrug-ivn-knnv.nl, works and is now the website (photo of the month for Nov 2026); it calls itself a project group, started in 2018. Its theory evenings have no venue on the site, so the pin stays at the centre of Zeist."
+                    }
+                ]
             }
         }
 
