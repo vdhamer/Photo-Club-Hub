@@ -148,6 +148,16 @@
             },
             "optional": {
                 "website": "https://photoclubhouse.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Organizes lectures, photo walks, courses, masterclasses and photo trips, based at photography center ISOO."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Organiseert lezingen, fotowandelingen, cursussen, masterclasses en fotoreizen, vanuit fotografiecentrum ISOO."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-12-09",
