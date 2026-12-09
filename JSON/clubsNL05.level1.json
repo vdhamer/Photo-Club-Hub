@@ -79,19 +79,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Natuurfotowerkgroep van IVN Almelo; na de expositie van 2025 verhuisde een deel van de foto's naar een zorgcentrum, waar ze opnieuw te zien waren."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Overijssel. An IVN nature photography working group, not a Fotobond club, and not the same as the listed Fotogroep Eninver '73 or Fotogroep Schelfhorst. Confirmed through search summaries of the 'Jaarverslag 2025 Fotowerkgroep' (uploaded Feb 2026 to the IVN Almelo pages): 22 members, four club evenings in 2025, a visit to the observatory at Buitencentrum Sallandse Heuvelrug, and an exhibition in September 2025, part of which later moved to the care home Hoog Schuilenburg. The members also supply the seasonal photos for the branch website. The pages could not be opened from the search environment. The branch is based in the Natuurhus in Almelo; the pin is central Almelo, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The branch site works but has no page for the photo group. No meeting venue was found, so the pin was moved to the exhibition venue: the Huis voor Cultuur en Bestuur (town hall), Haven Zuidzijde 30, 7607 EW Almelo, geocoded with OpenStreetMap. The remark no longer repeats a member count."
+                        "value": "Natuurfotowerkgroep van IVN Almelo; na de expositie van 2025 was een deel van de foto's te zien in een zorgcentrum."
                     }
                 ]
             }
@@ -170,23 +158,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Student photo club of the University of Twente, open to all students in Enschede; members use its studio equipment and its darkroom for developing film free of charge."
+                        "value": "University of Twente student photo club; members use its studio equipment and darkroom free of charge."
                     },
                     {
                         "language": "NL",
-                        "value": "Studentenfotoclub van de Universiteit Twente, open voor alle studenten in Enschede; leden gebruiken gratis de studioapparatuur en de donkere kamer voor het ontwikkelen van film."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo groups in Twente. A student club: membership is open to all students in Enschede, for 20 euro a year. Confirmed through search summaries of foton.utwente.nl (events on 30 Sep, 3 Oct and 14 Oct 2026; at least two exhibitions a year in the Vrijhof) and a U-Today article of February 2025 (the club was seeking official recognition again from the Student Union). It has also called itself Foton Arts, and fotonutwente.nl appears to be a second domain. The pages could not be opened from the search environment. The pin is the Vrijhof culture centre on the campus, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The website works (events on 30 Sep, 3 Oct and 14 Oct 2026). The pin was geocoded with OpenStreetMap to the Vrijhof on the campus, where its darkroom is."
+                        "value": "Studentenfotoclub van de Universiteit Twente; leden gebruiken gratis de studioapparatuur en de donkere kamer."
                     }
                 ]
             }
@@ -208,7 +184,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Elects a yearly \"jaarfoto\" (photo of the year) and organizes outings and workshops on themes such as macro and evening photography."
+                        "value": "Elects a yearly \"jaarfoto\" (photo of the year) and holds outings and workshops on themes such as macro."
                     },
                     {
                         "language": "NL",
@@ -263,11 +239,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Each month the board sets a theme and members shoot one new photo for it, never one from the archive, to learn to see differently."
+                        "value": "Each month members shoot one new photo for a theme, never one from the archive, in order to learn to see differently."
                     },
                     {
                         "language": "NL",
-                        "value": "Elke maand geeft het bestuur een thema en maken leden daar één nieuwe foto voor, geen archieffoto, om anders te leren kijken."
+                        "value": "Elke maand maken leden één nieuwe foto bij een thema, geen archieffoto - om anders te leren kijken."
                     }
                 ],
                 "nlSpecific": {
@@ -292,7 +268,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Every other year the club turns the village center into an open-air gallery, with photos on pipes, pallets and wooden frames."
+                        "value": "Every other year the club turns the village center into an open-air gallery, with photos on pipes and pallets."
                     },
                     {
                         "language": "NL",
@@ -423,11 +399,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "In its photo chain each member reacts to a photo only they have seen; at a club evening the others then try to put the chain back in order."
+                        "value": "In its photo chain each member reacts to a photo only they have seen; the others then try to restore the order."
                     },
                     {
                         "language": "NL",
-                        "value": "Bij de fotoketting reageert elk lid op een foto die alleen hij of zij heeft gezien; op een clubavond proberen de anderen daarna de volgorde van de ketting te reconstrueren."
+                        "value": "Bij de fotoketting reageert elk lid op een foto die alleen hij of zij zag; de anderen reconstrueren daarna de volgorde."
                     }
                 ]
             }
@@ -449,7 +425,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Members continue each other's photos in a photo chain: the start photo gets a follow-up, then goes to the next member, etc."
+                        "value": "Members continue each other's photos in a photo chain passed on from one member to the next."
                     },
                     {
                         "language": "NL",

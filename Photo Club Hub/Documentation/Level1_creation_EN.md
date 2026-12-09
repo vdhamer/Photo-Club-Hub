@@ -66,7 +66,7 @@ Separate instructions exist for adding lists of _club members_ ("Level 2" JSON).
       Avoid a standard sentence that applies to almost all clubs (avoid "we strive to take better photos" or "our meetings are very friendly").
     - One good choice is an activity that sets the club apart, such as a photo chain in which each member responds only to the previous member's photo.
       Other clubs sometimes read such remarks as a source of new ideas. A club's program pages are often a better source for this than its home page.
-    - Keep the text to at most 120 characters per language. The app shows the remark on two lines, and cuts off a longer text. One idea per remark is enough.
+    - Keep the text to at most 120 characters per language. The app shows the remark on two lines, and cuts off a longer text. One idea per remark is often enough.
     - `remark` contains at least an English (EN) translation, but Dutch (NL) would be nice too. The iOS app automatically chooses the language to display based on the iOS settings.
 
 7. Unless you are based in the Netherlands, "fotobondNumber" doesn't apply to you. The Fotobond is a national federation of amateur photo clubs.

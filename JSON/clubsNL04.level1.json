@@ -127,11 +127,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Runs two photo chains a year: a visual one that builds on the previous photo's form and color, and one that follows its emotion."
+                        "value": "Runs two photo chains a year: a visual one on the previous photo's form and color, and one that follows its emotion."
                     },
                     {
                         "language": "NL",
-                        "value": "Maakt jaarlijks twee fotokettingen: een visuele op vorm en kleur van de vorige foto, en een gevoelsketting op de emotie ervan."
+                        "value": "Maakt jaarlijks twee fotokettingen: een visuele op vorm en kleur van de vorige foto, en één op de emotie ervan."
                     }
                 ],
                 "nlSpecific": {
@@ -155,23 +155,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Its outings involve little walking, on the idea that the subjects are right in front of you if you look closely. Each member hands in their two best photos per outing for a photo archive the branch can draw on."
+                        "value": "There is little walking on its outings: look closely and discover subjects right in front of you."
                     },
                     {
                         "language": "NL",
-                        "value": "Tijdens de uitstapjes wordt weinig gewandeld: wie goed kijkt, ziet de onderwerpen vlak voor zich. Elke deelnemer levert per keer de twee mooiste foto's in voor een fotoarchief waar de afdeling uit kan putten."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Overijssel. An IVN nature photography working group. Confirmed through search summaries of its page on ivn.nl (meets on the second Friday of the month; contact foto@ivndeventer.nl) and of the IVN Deventer newsletters of February and March 2025 (the group had then existed for one year). The pages could not be opened from the search environment. No meeting venue was found, so the pin is the Brink in Deventer, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group page works. The group meets on location in nature areas, so the pin stays at the Brink."
+                        "value": "Op de uitstapjes wordt weinig gewandeld: wie goed kijkt, ziet de onderwerpen vlak voor zich."
                     }
                 ]
             }
@@ -261,11 +249,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Living-room groups: members team up by interest, such as street, nature or portrait, pick their own topics and present the results."
+                        "value": "Living-room groups: members team up by interest, such as street, nature or portrait, and present their results."
                     },
                     {
                         "language": "NL",
-                        "value": "Huiskamergroepen: leden vormen groepjes rond een interesse, zoals straat, natuur of portret, kiezen eigen onderwerpen en tonen de resultaten."
+                        "value": "Huiskamergroepen: leden vormen groepjes rond een interesse, zoals straat, natuur of portret, en tonen de resultaten."
                     }
                 ],
                 "nlSpecific": {
@@ -368,11 +356,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Besides the monthly club evening, there is a monthly Saturday outing, plus a yearly club championship with external jurors."
+                        "value": "Besides the monthly club evening there is a monthly Saturday outing, and a club championship with outside jurors."
                     },
                     {
                         "language": "NL",
-                        "value": "Naast de maandelijkse clubavond is er elke maand een zaterdagactiviteit en jaarlijks een clubkampioenschap met externe jury."
+                        "value": "Naast de maandelijkse clubavond is er elke maand een zaterdagactiviteit, en een clubkampioenschap met externe jury."
                     }
                 ]
             }
@@ -447,7 +435,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Eens per twee jaar een openbare avond, waarop leden hun mooiste natuurbeelden laten zien en vertellen hoe die tot stand kwamen."
+                        "value": "Eens per twee jaar een openbare avond, waarop leden hun mooiste natuurbeelden tonen en vertellen hoe die ontstonden."
                     }
                 ]
             }

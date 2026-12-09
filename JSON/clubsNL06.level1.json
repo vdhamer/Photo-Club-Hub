@@ -75,11 +75,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Every other month a few members explain a technique, such as focusing or flash; the next month the club discusses the results."
+                        "value": "Every other month a few members explain a technique, such as focusing or flash; the results are discussed a month later."
                     },
                     {
                         "language": "NL",
-                        "value": "Om de maand legt een groepje leden een techniek uit, zoals scherpstellen of flitsen; de maand erna bespreekt de club de resultaten."
+                        "value": "Om de maand legt een groepje leden een techniek uit, zoals scherpstellen of flitsen; de maand erna volgen de resultaten."
                     }
                 ]
             }
@@ -148,7 +148,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Each member picks a personal challenge for the year, such as macro, minimalism or high-key, and shows the result in spring."
+                        "value": "Each member picks a personal challenge for the year, such as macro, minimalism or high-key, shown in spring."
                     },
                     {
                         "language": "NL",
@@ -176,25 +176,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Each monthly evening of sharing knowledge and reviewing photos is followed that weekend by a morning photo safari, each time at a different place in or around Arnhem."
+                        "value": "Each monthly evening of sharing knowledge and reviewing photos is followed that weekend by a morning photo safari."
                     },
                     {
                         "language": "NL",
-                        "value": "Op elke maandelijkse avond met kennisdelen en fotobespreking volgt in het weekend erna een ochtendfotosafari, steeds op een andere plek in of rond Arnhem."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Gelderland. An IVN nature photography working group, not a Fotobond club. The only evidence is a search summary of the folder 'Nieuwe IVN folder' (uploaded to the IVN Arnhem pages in Sep 2024), which lists a 'werkgroep Natuurfotografie' and refers to ivn.nl/afdeling/arnhem. No dated meeting or activity of the group itself was found, and the pages could not be opened from the search environment, so it is unclear whether the group still meets. Meeting place unknown; the pin is central Arnhem, placed by hand and not geocoded. Assumed stopped.",
-                        "status": "possiblyInactive"
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group has its own page on the IVN Arnhem site: it started in May 2023, meets monthly and is full, with a waiting list. So it is active, contrary to the entry above. The pin was geocoded with OpenStreetMap to its meeting venue, Natuurcentrum Arnhem in Stadsboerderij Presikhaaf, Ruitenberglaan 4, 6826 CC Arnhem.",
-                        "status": "active"
+                        "value": "Op elke maandelijkse avond met kennisdelen en fotobespreking volgt het weekend erna een ochtendfotosafari."
                     }
                 ]
             }
@@ -215,23 +201,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "The photo of the month, chosen from up to six entries per member, is printed in the Barneveldse Krant. Members also give nature slide talks to groups, such as seniors' afternoons of local churches."
+                        "value": "The photo of the month, chosen from up to six entries per member, is featured in the Barneveldse Krant."
                     },
                     {
                         "language": "NL",
-                        "value": "De foto van de maand, gekozen uit maximaal zes inzendingen per lid, komt in de Barneveldse Krant. Leden geven ook natuurpresentaties voor groepen, zoals ouderenmiddagen van kerken."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for photo clubs in Harderwijk, Ermelo and Barneveld. An IVN nature photography working group, not a Fotobond club. Confirmed through search summaries of IVN Barneveld documents: the newsletter of Jan 2023 (travelling exhibition at five locations in 2023, new members welcome on Saturday mornings) and the winter issue 2025 of the magazine 'Natuurlijkerwijze' (Dec 2025), with the article 'Op paddenstoelenjacht met de Fotowerkgroep'. The pages could not be opened from the search environment. No other club in Barneveld is listed, so the choice of clubsNL06 (next to Ede and Lunteren) rather than clubsNL07 is the list maintainer's call. Meeting place unknown; the pin is central Barneveld, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Barneveld site works and is now the website. The pin was geocoded with OpenStreetMap to its meeting venue, the IVN rooms at Barnseweg 3, 3771 RN Barneveld (Aeres MBO)."
+                        "value": "De foto van de maand, gekozen uit maximaal zes inzendingen per lid, komt in de Barneveldse Krant."
                     }
                 ]
             }
@@ -304,23 +278,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Holds photo safaris in changing nature areas for IVN and KNNV members; sessions to look at the photos together are held only when the participants ask for them."
+                        "value": "Photo safaris for IVN and KNNV members; the photos are only reviewed together when participants ask for it."
                     },
                     {
                         "language": "NL",
-                        "value": "Houdt fotosafari's in wisselende natuurgebieden voor leden van IVN en KNNV; fotokijkbijeenkomsten zijn er alleen als de deelnemers daar behoefte aan hebben."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in the Achterhoek. An IVN nature photography working group (open to IVN and KNNV members), not a Fotobond club. Confirmed through search summaries of IVN Oost-Achterhoek documents: the 2023 year programme introduces the new group 'Natuurkiekers' with safaris at Landgoed Hagenbeek (Barchem), Wooldse Veen, Needse Achterveld (Neede) and Grevengracht (Beltrum); photos credited to 'IVN Natuurkiekers' appear in the newsletter 'De Groenling' in 2024 and 2025; and De Groenling 7 (Dec 2025) says the group will set up its own image bank in 2026. The group has no fixed meeting place, and the pages could not be opened from the search environment. The town and pin (central Borculo) are a placeholder in the middle of the 2023 safari sites, placed by hand and not geocoded; the maintainer may prefer another town in the branch area."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Oost-Achterhoek site works and is now the website. The group meets on location only, so the pin stays at the centre of Borculo."
+                        "value": "Fotosafari's voor leden van IVN en KNNV; samen foto's bekijken gebeurt alleen als de deelnemers daarom vragen."
                     }
                 ]
             }
@@ -482,11 +444,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Organized the 2024 Regional Digital Photo contest, in which clubs from the region each enter one series of eight related photos."
+                        "value": "Organized the 2024 Regional Digital Photo contest, where each club enters one series of eight photos."
                     },
                     {
                         "language": "NL",
-                        "value": "Organiseerde in 2024 de Regionale Digitale Fotowedstrijd, waarin clubs uit de regio meedoen met een serie van acht samenhangende foto's per club."
+                        "value": "Organiseerde in 2024 de Regionale Digitale Fotowedstrijd, waarin elke club meedoet met een serie van acht foto's."
                     }
                 ],
                 "nlSpecific": {
@@ -593,7 +555,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Leden tonen vrije natuurfoto's plus een facultatieve maandelijkse foto-opdracht; excursies volgen het seizoen, zoals de hertenbronst."
+                        "value": "Leden tonen vrije natuurfoto's plus een facultatieve maandopdracht; excursies volgen het seizoen, zoals de hertenbronst."
                     }
                 ]
             }
@@ -692,7 +654,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Een collectief van fotografen dat samen portfolio's opbouwt en ook een gratis open fotoclubavond rond een thema organiseert."
+                        "value": "Een collectief van fotografen dat samen portfolio's opbouwt en ook een gratis open clubavond rond een thema houdt."
                     }
                 ]
             }
@@ -919,23 +881,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Photo club of PV Radboud, the staff association of Radboud University, also open to non-staff. Members share a small studio they may use outside club evenings, and work on a yearly project, such as Catholic heritage in Nijmegen in 2026."
+                        "value": "Club of the Radboud University staff association, also open to others; members share a studio and a yearly project."
                     },
                     {
                         "language": "NL",
-                        "value": "Fotoclub van PV Radboud, de personeelsvereniging van de Radboud Universiteit, ook open voor niet-medewerkers. Leden delen een kleine studio die ze ook buiten de clubavonden mogen gebruiken, en werken aan een jaarproject, zoals het katholieke erfgoed van Nijmegen in 2026."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for student photo clubs in Nijmegen. A company (staff association) club, not a Fotobond club and not a student club. Confirmed through search summaries of ru.nl: a staff news item on the exhibition 'Het Rooms Leven Voorbij' (4 Sep to 2 Oct 2026) with photos by members of Flash, and a news item on PV Radboud's 4Daagse refreshment posts in 2026 photographed by Flash members. The club meets in Villa Oud Heyendael on the university campus. The website is the clubs page of PV Radboud; the club's own pages could not be opened from the search environment. The pin is Villa Oud Heyendael, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The PV Radboud clubs page names the club's own website, www.fotoclubflash.nl, which works and is now the website (exhibition 'Het Rooms Leven Voorbij', Sep 2026; a new project for 2026-2027). Non-staff may join at a higher fee. The pin was geocoded with OpenStreetMap to Villa Oud Heyendael, its meeting venue."
+                        "value": "Club van de personeelsvereniging van de Radboud Universiteit, ook voor anderen; met een eigen studio en een jaarproject."
                     }
                 ]
             }
@@ -1011,11 +961,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A mixed group of beginners and experienced photographers. With short member presentations, working in pairs and a few outings a year."
+                        "value": "A mix of beginners and experienced photographers, with short member presentations, work in pairs and a few outings."
                     },
                     {
                         "language": "NL",
-                        "value": "Gemengde groep van beginners en ervaren fotografen met korte presentaties, werken in tweetallen en een paar uitstapjes per jaar."
+                        "value": "Gemengde groep van beginners en ervaren fotografen, met korte presentaties, werken in tweetallen en enkele uitjes."
                     }
                 ]
             }
@@ -1087,11 +1037,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Members share photos made for a monthly theme and discuss each other's work; beginners and advanced photographers are welcome."
+                        "value": "Members share photos made for a monthly theme and discuss each other's work; beginners and experts are welcome."
                     },
                     {
                         "language": "NL",
-                        "value": "Leden delen foto's bij een maandthema en bespreken elkaars werk; zowel beginners als gevorderden zijn welkom."
+                        "value": "Leden delen foto's bij een maandthema en bespreken elkaars werk. Zowel beginners als gevorderden zijn welkom."
                     }
                 ],
                 "logbook": [
@@ -1186,7 +1136,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Bestaat in 2026 75 jaar; gaat geregeld Samen op pad, van Fort Honswijk tot Radio Kootwijk. In Beuningen heeft een andere club dezelfde naam."
+                        "value": "Bestaat in 2026 75 jaar; gaat geregeld op pad, van Fort Honswijk tot Radio Kootwijk. Een club in Beuningen heet ook zo."
                     }
                 ]
             }
@@ -1238,7 +1188,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Doet documentaire projecten, zoals het fotograferen van de collectie van een boerderijmuseum en een expositie over veteranen."
+                        "value": "Doet documentaire projecten, zoals de collectie van een boerderijmuseum fotograferen of een expositie over veteranen."
                     }
                 ]
             }
@@ -1368,7 +1318,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Whoever hosts the evening gives a presentation and hands out an assignment on paper, which is also saved in the club archive."
+                        "value": "Whoever hosts the evening gives a presentation and hands out an assignment on paper, building a club archive."
                     },
                     {
                         "language": "NL",

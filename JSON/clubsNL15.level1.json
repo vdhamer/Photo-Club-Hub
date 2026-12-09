@@ -130,7 +130,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Thema-avonden gaan niet alleen over techniek, maar ook over zeggingskracht, seriematig werken en het verhaal achter de foto's."
+                        "value": "Thema-avonden gaan niet alleen over techniek, maar ook over zeggingskracht, series en het verhaal achter de foto's."
                     }
                 ],
                 "nlSpecific": {
@@ -238,23 +238,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Tries to give its nature photos a creative twist, in the field or in editing: deliberate under- or overexposure, unexpected angles, or moving the camera during the exposure."
+                        "value": "Gives nature photos a creative twist: deliberate under- or overexposure, unexpected angles, or moving the camera."
                     },
                     {
                         "language": "NL",
-                        "value": "Probeert natuurfoto's een creatieve draai te geven, in het veld of bij de nabewerking: bewust onder- of overbelichten, vanuit een onverwachte hoek fotograferen, of de camera tijdens de opname bewegen."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Breda. An IVN nature photography working group, not a Fotobond club. Confirmed through search summaries only: the annual reports of IVN Mark en Donge for 2021, 2022 and 2023 have a section 'Fotowerkgroep', and so does the report for 2025 (published Feb 2026). The content of those sections was not visible and the pages could not be opened from the search environment, so members, meeting days and meeting place are unknown. The branch address is Wolfslaardreef 95, Breda; the pin is central Breda, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Mark en Donge site works and is now the website. It names no venue for its photo reviews, so the pin stays at the centre of Breda."
+                        "value": "Geeft natuurfoto's een creatieve draai: bewust onder- of overbelichten, onverwachte hoeken, of de camera bewegen."
                     }
                 ]
             }
@@ -305,11 +293,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Every member works for a whole season on the same theme (2026: Abstract); past assignments included photographing in the style of Chema Madoz."
+                        "value": "Every member works for a whole season on the same theme (2026: Abstract); once, in the style of Chema Madoz."
                     },
                     {
                         "language": "NL",
-                        "value": "Ieder lid werkt een heel seizoen aan hetzelfde thema (2026: Abstract); eerdere opdrachten waren onder meer fotograferen in de stijl van Chema Madoz."
+                        "value": "Ieder lid werkt een heel seizoen aan hetzelfde thema (2026: Abstract); ooit in de stijl van Chema Madoz."
                     }
                 ]
             }
@@ -447,7 +435,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A photo chain ran for two years (2021-2023): each member received only the previous photo and explained why they made their own."
+                        "value": "A photo chain ran for two years (2021-2023): each member saw only the previous photo and explained their own."
                     },
                     {
                         "language": "NL",
@@ -475,11 +463,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Started out as a course in developing and printing your own film; now often works around themes such as mechanics or light versus dark."
+                        "value": "Started out as a course in developing and printing film; now often works around themes such as mechanics."
                     },
                     {
                         "language": "NL",
-                        "value": "Begon als cursus om zelf filmrolletjes te ontwikkelen en af te drukken; werkt nu vaak rond thema's als mechaniek of licht tegenover donker."
+                        "value": "Begon als cursus om zelf film te ontwikkelen en af te drukken; werkt nu vaak rond thema's als mechaniek."
                     }
                 ]
             }
@@ -530,7 +518,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Seven competitions per season, judged by other clubs or by professional photographers, lead to a photographer of the year."
+                        "value": "Seven competitions per season, judged by other clubs or professionals, lead to a photographer of the year."
                     },
                     {
                         "language": "NL",
@@ -592,11 +580,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A whole year of monthly photo assignments is planned ahead, such as one viewpoint in three weather conditions, then shown by theme."
+                        "value": "A whole year of monthly assignments is planned ahead, such as one viewpoint in three kinds of weather."
                     },
                     {
                         "language": "NL",
-                        "value": "Een heel jaar maandelijkse foto-opdrachten wordt vooraf gepland, zoals één standpunt bij drie weersomstandigheden, en per thema getoond."
+                        "value": "Een heel jaar maandelijkse opdrachten wordt vooraf gepland, zoals één standpunt bij drie weersomstandigheden."
                     }
                 ]
             }
@@ -720,11 +708,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Photographers and a poets' collective paired photos with poems, and visitors of the annual exhibition voted for the best combination."
+                        "value": "Photographers and a poets' collective paired photos with poems; exhibition visitors voted for the best pair."
                     },
                     {
                         "language": "NL",
-                        "value": "Fotografen en een dichterscollectief koppelden foto's aan gedichten; bezoekers van de jaarexpositie kozen de mooiste combinatie."
+                        "value": "Fotografen en een dichterscollectief koppelden foto's aan gedichten; expositiebezoekers kozen het mooiste paar."
                     }
                 ]
             }
@@ -1095,7 +1083,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Nature photographers pick a yearly theme, such as nature in the city, work on it at working evenings and show the best photos."
+                        "value": "Nature photographers pick a yearly theme, such as nature in the city, and work on it at working evenings."
                     },
                     {
                         "language": "NL",
@@ -1194,11 +1182,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A basket of everyday objects passes from member to member all season; each makes a surprising photo of them, without adding anything."
+                        "value": "A basket of everyday objects passes from member to member all season; each makes a surprising photo of them."
                     },
                     {
                         "language": "NL",
-                        "value": "Een mand met alledaagse voorwerpen gaat het hele seizoen van lid tot lid; ieder maakt er een verrassende foto van, zonder iets toe te voegen."
+                        "value": "Een mand met alledaagse voorwerpen gaat het hele seizoen van lid tot lid rond; ieder maakt er een verrassende foto van."
                     }
                 ]
             }
@@ -1307,11 +1295,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Each year's themed photo contest is judged by an outside mentor, and the entries then hang in a rotating permanent exhibition."
+                        "value": "Each yearly theme contest is judged by an outside mentor; the entries then hang in a changing exhibition."
                     },
                     {
                         "language": "NL",
-                        "value": "Elke jaarlijkse themawedstrijd wordt door een externe mentor beoordeeld; de inzendingen hangen daarna in een wisselende vaste expositie."
+                        "value": "Elke jaarlijkse themawedstrijd wordt door een externe mentor beoordeeld; de inzendingen hangen daarna in een expositie."
                     }
                 ]
             }
@@ -1333,11 +1321,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Runs an anonymous photo-of-the-month contest judged by the members themselves, and has gone on location to the Shell Moerdijk industrial site and to the Biesbosch with nature photographer Thomas van Esch."
+                        "value": "Runs an anonymous photo-of-the-month contest judged by the members themselves."
                     },
                     {
                         "language": "NL",
-                        "value": "Houdt een anonieme 'foto van de maand'-wedstrijd die de leden zelf jureren, en ging op locatie naar het Shell-terrein in Moerdijk en met natuurfotograaf Thomas van Esch de Biesbosch in."
+                        "value": "Houdt een anonieme 'foto van de maand'-wedstrijd die de leden zelf jureren."
                     }
                 ]
             }

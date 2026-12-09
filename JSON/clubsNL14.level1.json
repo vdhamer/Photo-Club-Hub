@@ -101,11 +101,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "After each theme night a few photos are chosen; the maker shares the raw file, members edit it, and the results are discussed next time."
+                        "value": "After each theme night a few photos are chosen; the maker shares the raw file, and members edit it their own style."
                     },
                     {
                         "language": "NL",
-                        "value": "Na elke themaavond worden enkele foto's gekozen; de maker deelt het raw-bestand, leden bewerken het en de resultaten worden de volgende keer besproken."
+                        "value": "Na elke themaavond worden enkele foto's gekozen; de maker deelt het raw-bestand en de leden bewerken het zelf."
                     }
                 ]
             }
@@ -127,11 +127,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Named after Valkenisse, a former municipality on Walcheren (that included Koudekerke), itself named after a 17th-century farm."
+                        "value": "Named after Valkenisse, a former Walcheren municipality that included Koudekerke, named after a 17th-century farm."
                     },
                     {
                         "language": "NL",
-                        "value": "Genoemd naar Valkenisse, een voormalige gemeente op Walcheren waartoe Koudekerke behoorde, zelf vernoemd naar een boerderij uit de 17e eeuw."
+                        "value": "Genoemd naar Valkenisse, een voormalige gemeente op Walcheren met Koudekerke, vernoemd naar een 17e-eeuwse boerderij."
                     }
                 ]
             }
@@ -152,23 +152,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Works in three rounds a year: two Saturday mornings photographing in nature, then a Wednesday evening to discuss the photos."
+                        "value": "Works in three rounds a year: two Saturday mornings photographing in nature, then an evening to discuss the photos."
                     },
                     {
                         "language": "NL",
-                        "value": "Werkt in drie rondes per jaar: twee zaterdagochtenden fotograferen in de natuur, gevolgd door een woensdagavond om de foto's te bespreken."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for nature photo groups in Zeeland. An IVN nature photography working group, started in January 2023 according to its undated page on ivn.nl. Confirmed through search summaries of the IVN Walcheren newsletter 'Op de Hoogte': March 2025 (a basic nature photography course that leads into the working group) and June and September 2025 (cover and other photos by the IVN photo working group). The pages could not be opened from the search environment. Practice sessions are held at changing places on Walcheren, and no meeting venue was found. The pin is the Markt in Middelburg, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group page works. It meets on location, with critiques at a venue that is not named, so the pin stays at the Markt in Middelburg."
+                        "value": "Werkt in drie rondes per jaar: twee zaterdagochtenden in de natuur fotograferen, dan een avond de foto's bespreken."
                     }
                 ]
             }
@@ -190,11 +178,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "The year-end photo vote is based on anonymous photos (identified with letters); every member distributes their 15 points over 5 favorites."
+                        "value": "The year-end photo vote uses anonymous photos, each marked with a letter; every member spreads 15 points over 5."
                     },
                     {
                         "language": "NL",
-                        "value": "De jaarfoto-verkiezing werkt met anonieme foto's: een foto krijgt een letter en elk lid verdeelt 15 punten over 5 favorieten."
+                        "value": "De jaarfotoverkiezing werkt met anonieme foto's: elke foto krijgt een letter en elk lid verdeelt 15 punten over 5."
                     }
                 ]
             }

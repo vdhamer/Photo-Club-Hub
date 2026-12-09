@@ -23,11 +23,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Founded by three photographers who finished the course at photo school Keistad in 2017, hence the name and the tagline 'youngest photo club of Amersfoort'."
+                        "value": "Founded by three photographers who finished photo school Keistad in 2017, hence the name."
                     },
                     {
                         "language": "NL",
-                        "value": "Opgericht door drie fotografen die in 2017 de opleiding bij fotoschool Keistad afrondden; vandaar de naam en 'jongste fotoclub van Amersfoort'."
+                        "value": "Opgericht door drie oud-cursisten van fotoschool Keistad (2017); vandaar de naam en 'jongste club van Amersfoort'."
                     }
                 ],
                 "nlSpecific": {
@@ -52,11 +52,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Any member can start a new working group around a genre or theme, and each group presents its work during a club evening at least once a year."
+                        "value": "Any member can start a working group around a genre or theme; each group shows its work at least once a year."
                     },
                     {
                         "language": "NL",
-                        "value": "Elk lid kan een werkgroep rond een genre of thema starten; elke groep toont minstens één keer per jaar het werk op een clubavond."
+                        "value": "Elk lid kan een werkgroep rond een genre of thema starten; elke groep toont minstens één keer per jaar het werk."
                     }
                 ],
                 "nlSpecific": {
@@ -109,23 +109,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "The best photos are turned into placemats, sold at the IVN stall on local markets; the photos also illustrate the branch magazine NatuurNabij and the branch's projects."
+                        "value": "The best photos become placemats, sold at the IVN stall on local markets."
                     },
                     {
                         "language": "NL",
-                        "value": "Van de mooiste foto's worden placemats gemaakt, die bij de IVN-kraam op markten worden verkocht; de foto's illustreren ook het afdelingsblad NatuurNabij en de projecten van de afdeling."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN photo groups in Eemland. An IVN nature photography working group, not a Fotobond club. Confirmed through search summaries of IVN Eemland newsletters: the November 2025 'NatuurNabij' lists a photo safari by the group on Sunday 23 Nov 2025 (sign-up via the group's own fotografie@ address of IVN Eemland); the May 2022 newsletter points to an older gallery site, fwg-eemland.pgserve.nl. The website is the usual URL pattern for IVN branch pages and could not be opened from the search environment. Meeting place unknown; the pin is central Amersfoort, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on the IVN Eemland site works and is now the website; it says the group has existed since 2011. It photographs on location only, so the pin stays at the centre of Amersfoort."
+                        "value": "Van de mooiste foto's worden placemats gemaakt, die op markten bij de IVN-kraam worden verkocht."
                     }
                 ]
             }
@@ -205,11 +193,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A small group of photographers, each with a different specialty, who inspire each other by sharing techniques. Motto: \"searching for perfection\"."
+                        "value": "A small group of photographers with different specialties, who inspire each other. Motto: \"searching for perfection\"."
                     },
                     {
                         "language": "NL",
-                        "value": "Een kleine groep fotografen met elk een eigen specialiteit die elkaar inspireren door technieken te delen. Motto: \"zoeken naar perfectie\"."
+                        "value": "Een kleine groep fotografen met elk een eigen specialiteit, die elkaar inspireren. Motto: \"zoeken naar perfectie\"."
                     }
                 ],
                 "nlSpecific": {
@@ -238,7 +226,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Leden gaan in willekeurige koppels op fotopad; afgedrukte foto's worden in groepjes beoordeeld met de driehoek van Manders."
+                        "value": "Leden gaan in willekeurige koppels op fotopad; afdrukken worden in groepjes beoordeeld met de driehoek van Manders."
                     }
                 ]
             }
@@ -315,11 +303,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Every two months a new theme: 'I admire / I photograph in the style of...', where members shoot like a photographer they admire."
+                        "value": "Every two months a new theme: 'I photograph in the style of...', shooting like a photographer they admire."
                     },
                     {
                         "language": "NL",
-                        "value": "Elke twee maanden een nieuw thema: 'Ik bewonder / ik fotografeer in de stijl van...', waarbij leden fotograferen als een bewonderde fotograaf."
+                        "value": "Elke twee maanden een nieuw thema: 'Ik fotografeer in de stijl van...', als een fotograaf die ze bewonderen."
                     }
                 ],
                 "nlSpecific": {
@@ -366,7 +354,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Geeft een koffertje met voorwerpen door van lid tot lid; ieder fotografeert er één of meer van en geeft het koffertje door."
+                        "value": "Geeft een koffertje met voorwerpen door van lid tot lid; ieder fotografeert er een of meer en geeft het door."
                     }
                 ]
             }
@@ -414,7 +402,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Once a year members form chains: each makes a photo answering the previous one in content, technique, mood and color, then passes it on."
+                        "value": "Once a year members form chains: each makes a photo that answers the previous one in content, technique, mood or color."
                     },
                     {
                         "language": "NL",
@@ -501,11 +489,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Workshops try unusual techniques, such as abstract photography through glass and oil on water, and outings range from city walks to night photography."
+                        "value": "Workshops try unusual techniques, such as abstract photography through glass and oil on water."
                     },
                     {
                         "language": "NL",
-                        "value": "Workshops proberen bijzondere technieken uit, zoals abstracte fotografie met glas en olie op water, en clubtochten gaan van stadswandelingen tot nachtfotografie."
+                        "value": "Workshops proberen bijzondere technieken uit, zoals abstracte fotografie met glas en olie op water."
                     }
                 ],
                 "nlSpecific": {
@@ -548,7 +536,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Started in 2007 as a nature photography working group; the club says its lively evenings explain the name 'Ontspanner' (relaxer)."
+                        "value": "Started in 2007 as a nature photography group; the club says its lively evenings explain the name 'Ontspanner'."
                     },
                     {
                         "language": "NL",
@@ -577,11 +565,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Besides club evenings, there is a monthly portrait group for small groups and a monthly digital evening for learning Photoshop and editing."
+                        "value": "Besides club evenings, there is a monthly portrait group and a monthly digital evening to learn post-processing."
                     },
                     {
                         "language": "NL",
-                        "value": "Naast clubavonden is er een maandelijkse portretgroep voor kleine groepen en een maandelijkse digitale avond om Photoshop en bewerken te leren."
+                        "value": "Naast clubavonden is er een maandelijkse portretgroep en een maandelijkse digitale avond om bewerken te leren."
                     }
                 ],
                 "nlSpecific": {
@@ -606,11 +594,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Every year, members each enter five photos for a Portfolio of the Year, which an invited photographer judges and discusses in an open session."
+                        "value": "Each year every member enters five photos for a Portfolio of the Year, judged and discussed by an invited photographer."
                     },
                     {
                         "language": "NL",
-                        "value": "Jaarlijks zendt elk lid vijf foto's in voor het Portfolio van het jaar; een uitgenodigde fotograaf beoordeelt en bespreekt ze."
+                        "value": "Jaarlijks zendt elk lid vijf foto's in voor het Portfolio van het jaar; een gastfotograaf beoordeelt en bespreekt ze."
                     }
                 ],
                 "nlSpecific": {
@@ -639,7 +627,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "In de jaarlijkse fotowedstrijd kiest de winnaar van vorig jaar de vijfde categorie, naast macro, vogels, dieren en landschap."
+                        "value": "In de jaarlijkse fotowedstrijd kiest de vorige winnaar de vijfde categorie, naast macro, vogels, dieren en landschap."
                     }
                 ]
             }
@@ -705,11 +693,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "The 'little suitcase': each member sees only the previous photo, adds their own to a sealed envelope, and all are shown in order at season's end."
+                        "value": "'Little suitcase': each member sees only the previous photo and adds their own; all are shown at the end of the season."
                     },
                     {
                         "language": "NL",
-                        "value": "Het koffertje: je ziet alleen de foto van je voorganger, voegt een eigen foto toe in een dichtgeplakte envelop; aan het eind van het seizoen zie je alles."
+                        "value": "Het koffertje: ieder ziet alleen de vorige foto en voegt een eigen foto toe; aan het eind van het seizoen zie je alles."
                     }
                 ],
                 "nlSpecific": {
@@ -760,7 +748,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "In the yearly Kettingfoto, a member builds a new photo on what they saw in the photo sent to them, and so the image travels along."
+                        "value": "In the yearly Kettingfoto, a member builds a new photo on what they saw in the photo sent to them."
                     },
                     {
                         "language": "NL",
@@ -793,7 +781,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Een groep van zes fotografievrienden, ook lid van een andere fotoclub, die samenkomen om elkaars recente werk te bespreken."
+                        "value": "Een groep van zes fotografievrienden, ook lid van een andere fotoclub, die elkaars recente werk bespreken."
                     }
                 ],
                 "logbook": [
@@ -863,7 +851,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Een drietal rode, blauwe en gele Playmobil-fotograafjes gaan mee tijdens clubuitstapjes; hun avonturen werden een fotoketting."
+                        "value": "Een drietal rode, blauwe en gele Playmobil-fotograafjes gaat mee op uitstapjes; hun avonturen werden een fotoketting."
                     }
                 ],
                 "nlSpecific": {
@@ -888,11 +876,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Holds a yearly 'Foto 7 daagse': seven days, seven prompts, such as something starting with A, a noon phone shot or objects laid out and shot from above."
+                        "value": "A yearly 'Foto 7 daagse': seven days, seven tasks, such as something starting with A, or a phone camera photo at noon."
                     },
                     {
                         "language": "NL",
-                        "value": "Houdt jaarlijks een 'Foto 7 daagse': zeven dagen, zeven opdrachten, zoals iets met een A, een mobiele foto om twaalf uur of neergelegde voorwerpen van bovenaf."
+                        "value": "Jaarlijks een 'Foto 7 daagse': zeven dagen, zeven opdrachten, zoals iets met een A, of een mobiele foto om twaalf uur."
                     }
                 ],
                 "nlSpecific": {
@@ -916,23 +904,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A project group for members of both nature associations; at its theory evenings members review the outings' photos and elect a photo of the month, shown on the group's website."
+                        "value": "Project group for IVN and KNNV members; at theory evenings they review outing photos and elect a photo of the month."
                     },
                     {
                         "language": "NL",
-                        "value": "Een projectgroep voor leden van beide natuurverenigingen; op de theorieavonden bespreken de leden de foto's van de excursies en kiezen ze een foto van de maand, die op de website van de groep komt."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN and KNNV photo groups on the Utrechtse Heuvelrug. A nature photography working group shared by two nature associations, not a Fotobond club, and not the same as the listed Fotokring Heuvelrug in Maarn. Confirmed through search summaries of the joint newsletter 'Grote Ratelaar': a 2021 cover photo is credited to 'Natuurfotografie Heuvelrug IVN-KNNV', and the issues for Oct-Dec 2023, Apr-Jun 2024 and Apr-Jun 2025 list its photo excursions and photo evenings. An earlier search also showed the domain natuurfotografieheuvelrug-ivn-knnv.nl, which may be the group's own site; it could not be opened, so the KNNV branch site is used instead. Meeting place unknown; the pin is central Zeist (KNNV branch name), placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own domain, natuurfotografieheuvelrug-ivn-knnv.nl, works and is now the website (photo of the month for Nov 2026); it calls itself a project group, started in 2018. Its theory evenings have no venue on the site, so the pin stays at the centre of Zeist."
+                        "value": "Projectgroep voor IVN- en KNNV-leden; op theorieavonden bespreken ze de excursiefoto's en kiezen een foto van de maand."
                     }
                 ]
             }

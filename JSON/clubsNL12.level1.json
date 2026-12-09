@@ -23,11 +23,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "A yearly photo relay: each member answers the previous photo in the chain; in 2023 two groups ran parallel chains from the same start photo."
+                        "value": "A yearly photo relay: each member answers the previous photo; in 2023 two chains ran from the same start photo."
                     },
                     {
                         "language": "NL",
-                        "value": "Een jaarlijkse foto-estafette: elk lid reageert op de vorige foto in de reeks; in 2023 liepen twee ketens vanuit dezelfde startfoto."
+                        "value": "Een jaarlijkse foto-estafette: elk lid reageert op de vorige foto; in 2023 liepen twee ketens vanuit één startfoto."
                     }
                 ],
                 "nlSpecific": {
@@ -145,7 +145,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Een kettingfoto over het hele seizoen: een startfoto gaat van lid naar lid, en iedereen voegt een nieuwe foto aan de ketting toe."
+                        "value": "Een kettingfoto het hele seizoen: een startfoto gaat van lid naar lid, en ieder voegt een nieuwe foto toe."
                     }
                 ],
                 "nlSpecific": {
@@ -174,7 +174,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Elk seizoen stelt ieder lid zichzelf een persoonlijke fotouitdaging, en daarnaast pakt de club samen één gezamenlijke uitdaging op."
+                        "value": "Elk seizoen stelt ieder lid zich een persoonlijke fotouitdaging, en de club pakt samen één gezamenlijke uitdaging op."
                     }
                 ],
                 "logbook": [
@@ -206,11 +206,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "For its 50th year, members ran a 24-hour photo relay through town, with one or more members on the street each hour; 24 images became an outdoor show."
+                        "value": "For its 50th year, members ran a 24-hour photo relay through town; the 24 images became an outdoor exhibition."
                     },
                     {
                         "language": "NL",
-                        "value": "Voor het 50-jarig bestaan fotografeerden leden 24 uur lang estafette in de stad, elk uur iemand op pad; 24 beelden werden een buitenexpositie."
+                        "value": "Voor het 50-jarig bestaan liepen leden 24 uur lang een fotoestafette door de stad; 24 beelden werden een buitenexpo."
                     }
                 ],
                 "nlSpecific": {
@@ -239,7 +239,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Elk jaar kiezen afwisselend een fotograaf en een beeldend kunstenaar het beste zwart-wit-, kleuren- en seriewerk van de club."
+                        "value": "Elk jaar kiezen om beurten een fotograaf en een beeldend kunstenaar het beste zwart-wit-, kleuren- en seriewerk."
                     }
                 ],
                 "nlSpecific": {
@@ -290,7 +290,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Living-room groups: small groups within the club that dig deeper into one genre, such as macro, landscape or black-and-white."
+                        "value": "Living-room groups: small groups within the club that dig into one genre, such as macro, landscape or black-and-white."
                     },
                     {
                         "language": "NL",
@@ -377,11 +377,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Some evenings are 'up for adoption': a member adopts the slot and fills it. Each season also opens with a shared yearly theme like Rhythm (2026)."
+                        "value": "Some evenings are 'up for adoption': a member adopts the slot and fills it. Each season also has a theme, like Rhythm."
                     },
                     {
                         "language": "NL",
-                        "value": "Sommige avonden zijn 'te adopteren': een lid neemt de avond over en vult hem in. Elk seizoen begint ook met een jaarthema, nu Ritme."
+                        "value": "Sommige avonden zijn 'te adopteren': een lid neemt de avond over en vult hem in. Elk seizoen heeft ook een jaarthema."
                     }
                 ],
                 "nlSpecific": {
@@ -435,11 +435,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "The club took its name from the neighborhood center 'de Phoenix' that housed it; it started in a garage after a 1972 call-to-action in a newspaper."
+                        "value": "Named after the neighborhood center 'de Phoenix' that housed it; it started in a garage after a 1972 newspaper call."
                     },
                     {
                         "language": "NL",
-                        "value": "De club dankt zijn naam aan buurthuis 'de Phoenix', waar hij onderdak vond; hij begon in een garage na een krantenoproep in 1972."
+                        "value": "Genoemd naar buurthuis 'de Phoenix', waar de club onderdak vond; begon in een garage na een krantenoproep in 1972."
                     }
                 ],
                 "nlSpecific": {
@@ -468,7 +468,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Maakt een wekelijkse 'foto van de week'-ketting: elk lid reageert associatief met een eigen foto op die van de voorganger."
+                        "value": "Houdt een wekelijkse 'foto van de week'-ketting: elk lid reageert associatief met een eigen foto op de vorige."
                     }
                 ],
                 "nlSpecific": {
@@ -520,23 +520,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Student association started by an American student who found no creative student club at the university; it holds meet-ups of photographers, models and other creatives."
+                        "value": "Started by an American student looking for a creative student club; holds meet-ups of photographers and models."
                     },
                     {
                         "language": "NL",
-                        "value": "Studentenvereniging opgericht door een Amerikaanse student die aan de universiteit geen creatieve studentenvereniging vond; organiseert meet-ups van fotografen, modellen en andere creatieven."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for student photo clubs in Rotterdam. A student club at Erasmus University Rotterdam, founded in 2022 by three students, with a board (treasurer, content committee). It calls itself a creator association rather than a photo club, but photography is its main activity. Confirmed through search summaries of erasmusmagazine.nl (April 2023 article on its founding) and eur.nl (photo exhibition 'Home Away Home' at the Erasmus Paviljoen, January 2026, and 'Our Campus - Our Stories' with Studium Generale, from 28 Sep 2026). No website was found. The pages could not be opened from the search environment. The pin is the Erasmus Paviljoen on the Woudestein campus, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. Still no website found. The pin was geocoded with OpenStreetMap to its exhibition venue, the Erasmus Paviljoen, Burgemeester Oudlaan 350, 3062 PA Rotterdam."
+                        "value": "Opgericht door een Amerikaanse student die geen creatieve studentenclub vond; houdt meet-ups van fotografen en modellen."
                     }
                 ]
             }
@@ -557,7 +545,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Each photo is discussed in 2 steps: someone other than the photographer describes it first, then the photographer explains how it was made."
+                        "value": "Each photo is discussed in two steps: someone else describes it first, then the photographer explains how it was made."
                     },
                     {
                         "language": "NL",

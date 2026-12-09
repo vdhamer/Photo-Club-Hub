@@ -27,7 +27,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Wisselt jaarlijks foto's uit met fotoclub De Pollen in Warffum; de clubs kiezen om beurten het onderwerp, zoals Ede Staal."
+                        "value": "Wisselt jaarlijks foto's uit met fotoclub De Pollen in Warffum; om beurten kiezen ze het onderwerp, zoals Ede Staal."
                     }
                 ]
             }
@@ -49,11 +49,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Photo stories in a chain: five photographers each see only the previous photo, starting from a poem, sound or film trailer."
+                        "value": "Photo stories in a chain: five photographers each see only the previous photo, starting from a poem, sound or film."
                     },
                     {
                         "language": "NL",
-                        "value": "Beeldverhalen in een keten: vijf fotografen zien alleen de vorige foto, met een gedicht, geluid of filmtrailer als start."
+                        "value": "Beeldverhalen in een keten: vijf fotografen zien alleen de vorige foto, met een gedicht, geluid of film als start."
                     }
                 ],
                 "nlSpecific": {
@@ -78,11 +78,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Most years the group exhibits series of 2 or 3 in a village church, often on a theme, such as Minimalism, Color and Rhythm."
+                        "value": "Most years the group exhibits series of 2 or 3 in a village church, often on a theme, such as Minimalism or Rhythm."
                     },
                     {
                         "language": "NL",
-                        "value": "De groep exposeert bijna elk jaar twee- en drieluiken in een dorpskerk, vaak rond een thema, zoals Minimalisme, Kleur en Ritme."
+                        "value": "De groep exposeert bijna elk jaar twee- en drieluiken in een dorpskerk, vaak rond een thema, zoals Minimalisme."
                     }
                 ],
                 "nlSpecific": {
@@ -169,7 +169,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Een kleine groep die elkaars werk bespreekt, weekendjes weg gaat om te fotograferen, zoals naar Lübeck, en exposities houdt."
+                        "value": "Een kleine groep die elkaars werk bespreekt, weekendjes gaat fotograferen, zoals in Lübeck, en exposities houdt."
                     }
                 ],
                 "logbook": [
@@ -197,23 +197,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Nature photo group of the KNNV Groningen branch; every year it compiles a calendar of members' photos, and it also organizes an excursion for the whole branch."
+                        "value": "Nature photo group of KNNV Groningen; each year it compiles a calendar of members' photos."
                     },
                     {
                         "language": "NL",
-                        "value": "Natuurfotowerkgroep van KNNV afdeling Groningen; stelt elk jaar een kalender met foto's van leden samen en organiseert ook een excursie voor de hele afdeling."
-                    }
-                ],
-                "logbook": [
-                    {
-                        "date": "2026-12-07",
-                        "author": "list maintainer",
-                        "text": "Never listed before. Found on 7 Dec 2026 through a web search for IVN and KNNV photo groups in Groningen. A KNNV nature photography working group. Confirmed through search summaries of groningen.knnv.nl: an agenda item for a meeting on Tuesday 10 Nov 2026 at 19:30 (photo discussion and a short talk on aerial photography), yearly calendars for 2024, 2025 and 2026, and the newsletter 'Padloper' 2024-2. Meets in the meeting room of the Natuur en Milieufederatie Groningen, Bankastraat 77, Groningen; a local paper also mentions a nature photo evening in the Gorechthuis in Haren. The pages could not be opened from the search environment. The pin is Bankastraat 77, placed by hand and not geocoded."
-                    },
-                    {
-                        "date": "2026-12-09",
-                        "author": "list maintainer",
-                        "text": "Checked on 9 Dec 2026 from a session that could open web pages. The group's own page on groningen.knnv.nl works and is now the website. The pin was geocoded with OpenStreetMap to Bankastraat 77 (postcode 9715 CJ), the meeting venue named in the branch agenda; the hand-placed pin was about 2 km off."
+                        "value": "Natuurfotowerkgroep van KNNV Groningen; stelt elk jaar een kalender met foto's van de leden samen."
                     }
                 ]
             }
@@ -343,7 +331,7 @@
                     },
                     {
                         "language": "NL",
-                        "value": "Een collectief van tien waarvan de groepsexposities de regio rondreizen: gemeentehuis, cultureel centrum en een boerderijschuur uit 1771."
+                        "value": "Een collectief van tien, waarvan de exposities de regio rondreizen: gemeentehuis, cultuurcentrum, een schuur uit 1771."
                     }
                 ]
             }
@@ -365,11 +353,11 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "Founded in 2016. A fixture is the photo relay: in two parallel series, each member continues a photo by another member; after about a year, that yields two surprising series."
+                        "value": "A tradition is the photo relay: in two parallel series, each member continues another member's photo for a year."
                     },
                     {
                         "language": "NL",
-                        "value": "Opgericht in 2016. Vast onderdeel is de estafettefoto: in twee series maakt elk lid een vervolg op een foto van een ander; na ongeveer een jaar levert dat twee verrassende series op."
+                        "value": "Vast onderdeel is de estafettefoto: in twee series maakt elk lid een vervolg op de foto van een ander, een jaar lang."
                     }
                 ]
             }
@@ -391,7 +379,7 @@
                 "remark": [
                     {
                         "language": "EN",
-                        "value": "The 'Red Suitcase': a secret set of objects is circulated around the members, who open it only at home and return it closed."
+                        "value": "The 'Red Suitcase': a secret set of objects circulates among members, who open it only at home and return it closed."
                     },
                     {
                         "language": "NL",
