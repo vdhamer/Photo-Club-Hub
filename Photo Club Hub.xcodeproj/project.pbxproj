@@ -330,8 +330,6 @@
 		D0F871892D403D1700530D10 /* fgDeGenderLeden.xlsx */ = {isa = PBXFileReference; lastKnownFileType = file; path = fgDeGenderLeden.xlsx; sourceTree = "<group>"; };
 		D0F8718B2D403D1700530D10 /* root.level0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = root.level0.json; sourceTree = "<group>"; };
 		D0F8718C2D403D1700530D10 /* root.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = root.level1.json; sourceTree = "<group>"; };
-		D0F8718E2D403D1700530D10 /* XampleMax.level2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = XampleMax.level2.json; sourceTree = "<group>"; };
-		D0F871902D403D1700530D10 /* XampleMin.level2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = XampleMin.level2.json; sourceTree = "<group>"; };
 		D0FCF2E229B5517000F31442 /* VoteOnRoadmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoteOnRoadmapView.swift; sourceTree = "<group>"; };
 		D0FCF2E529B558FE00F31442 /* Roadmap.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Roadmap.json; sourceTree = "<group>"; };
 		D0FE77E42BB9AEE900272077 /* ElementTypeEnum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElementTypeEnum.swift; sourceTree = "<group>"; };
@@ -949,8 +947,6 @@
 				3744553A2F46611B007DBDE3 /* TemplateMax.level2.json */,
 				3744553B2F46611B007DBDE3 /* TemplateMin.level1.json */,
 				3744553C2F46611B007DBDE3 /* TemplateMin.level2.json */,
-				D0F8718E2D403D1700530D10 /* XampleMax.level2.json */,
-				D0F871902D403D1700530D10 /* XampleMin.level2.json */,
 				3723DAEB2F008F1E006E2BB4 /* whiteboard.txt */,
 			);
 			path = JSON;
