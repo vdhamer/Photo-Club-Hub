@@ -333,28 +333,16 @@ struct FilteredMemberPortfoliosView: View {
     @Previewable @State var selectedPortfolio: MemberPortfolio?
     let memberPredicate = NSPredicate(format: "photographer_.givenName_ = %@", argumentArray: ["Jan"])
     NavigationStack {
-        if #available(iOS 26, *) {
-            List { // lists are "Lazy" automatically
-                FilteredMemberPortfoliosView(memberPredicate: memberPredicate,
-                                             couldShowMembers: true,
-                                             couldShowOrganizationTraits: true,
-                                             searchText: $searchText,
-                                             selectedPortfolio: $selectedPortfolio)
-            }
-            .navigationTitle(Text(verbatim: "FilteredMemberPortfoliosView")) // no localization (only used for preview)
-            .searchable(text: $searchText, placement: .toolbar, prompt: Text(verbatim: "Search names (preview)"))
-            .searchToolbarBehavior(.minimize) // iOS 26+
-        } else {
-            List { // lists are "Lazy" automatically
-                FilteredMemberPortfoliosView(memberPredicate: memberPredicate,
-                                             couldShowMembers: true,
-                                             couldShowOrganizationTraits: true,
-                                             searchText: $searchText,
-                                             selectedPortfolio: $selectedPortfolio)
-            }
-            .navigationTitle(Text(verbatim: "FilteredMemberPortfoliosView")) // no localization (only used for preview)
-            .searchable(text: $searchText, placement: .toolbar, prompt: Text(verbatim: "Search names (preview)"))
+        List { // lists are "Lazy" automatically
+            FilteredMemberPortfoliosView(memberPredicate: memberPredicate,
+                                         couldShowMembers: true,
+                                         couldShowOrganizationTraits: true,
+                                         searchText: $searchText,
+                                         selectedPortfolio: $selectedPortfolio)
         }
+        .navigationTitle(Text(verbatim: "FilteredMemberPortfoliosView")) // no localization (only used for preview)
+        .searchable(text: $searchText, placement: .toolbar, prompt: Text(verbatim: "Search names (preview)"))
+        .searchToolbarMinimizeIfAvailable()
     }
     .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
 }

@@ -136,7 +136,7 @@ Hier is een (denkbeeldig) voorbeeld:
    - `"possiblyInactive"` als de club gestopt lijkt, maar niemand dat nog bevestigd heeft.
 
    Om de club weer te tonen, voeg je later een regel toe met `"status": "active"`. De laatste regel met een `"status"` beslist. Voor een museum gelden dezelfde waarden.
-- `"rejected"` is voor een organisatie die helemaal geen fotoclub is, zoals een kunstkring. Die blijft in het bestand staan zodat niemand hem opnieuw voorstelt, maar wordt nooit getoond.
+- `"rejected"` is voor een organisatie buiten scope, zoals een kunstkring. Die blijft in het bestand staan zodat niemand hem opnieuw voorstelt, en is verborgen tenzij de "Buiten scope" schakelaar (onder Instellingen) dit afdwingt.
 - Een club die zijn activiteiten tijdelijk stillegt (zo'n voorbeeld zijn we tegengekomen), is niet inactief. Geef zo'n club liever een gedateerde `remark`, en laat hem zichtbaar.
 - `badWebsites` bevat oude webadressen die niet meer als website van de club gebruikt mogen worden, bijvoorbeeld een adres dat een spammer heeft overgenomen. Zet de huidige, geldige website van de club, indien die bekend is, in `website`.
 

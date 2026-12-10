@@ -137,7 +137,7 @@ Here is an (imaginary) example:
    - `"possiblyInactive"` when it looks stopped, but nobody has confirmed it yet.
 
    To show it again, add a later entry with `"status": "active"`. The last entry that has a `"status"` decides. Museums use the same values.
-- `"rejected"` is for an organization that isn't a photo club at all, such as an art circle. It stays in the file so that nobody proposes it again, but it is never shown.
+- `"rejected"` is for an organization that is out of scope, such as an art circle. It stays in the file so that nobody proposes it again, and is hidden unless a switch in Settings overrules this.
 - A club that pauses its activities (we found such an example) is not inactive. Give it a dated `remark` instead, and leave it visible.
 - `badWebsites` lists old website addresses that are no longer allowed as the club's website, for example one that a spammer has taken over. Put the club's current valid website, if known, in `website`.
 

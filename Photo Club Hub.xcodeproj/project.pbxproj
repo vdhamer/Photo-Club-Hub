@@ -82,6 +82,7 @@
 		D008D2AA28739167007A7BE2 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = D008D2A928739167007A7BE2 /* .gitignore */; };
 		D024F11628423BE60055021B /* Sounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = D024F11528423BE60055021B /* Sounds.swift */; };
 		D0275F5527E3E21F002FA4FE /* View+OnTapGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0275F5427E3E21F002FA4FE /* View+OnTapGesture.swift */; };
+		B74B382B8D546AF7C8B0C467 /* View+SearchToolbarMinimize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82BBEFA00C475C01CBA942C4 /* View+SearchToolbarMinimize.swift */; };
 		D032944A283F9D1D0044C70C /* Bundle+BuildInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0329449283F9D1D0044C70C /* Bundle+BuildInfo.swift */; };
 		D044646527FCE7C100990613 /* UIDevice+IsIPad.swift in Sources */ = {isa = PBXBuildFile; fileRef = D044646427FCE7C100990613 /* UIDevice+IsIPad.swift */; };
 		D04856362D46A45D00022117 /* PhotoClubHub.SwiftUI.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D04856352D46A45D00022117 /* PhotoClubHub.SwiftUI.xcstrings */; };
@@ -272,6 +273,7 @@
 		D0273E482DEE42C800C4F5E1 /* fcEricamera.level2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fcEricamera.level2.json; sourceTree = "<group>"; };
 		D0273E492DEE42C800C4F5E1 /* fgOirschot.level2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = fgOirschot.level2.json; sourceTree = "<group>"; };
 		D0275F5427E3E21F002FA4FE /* View+OnTapGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+OnTapGesture.swift"; sourceTree = "<group>"; };
+		82BBEFA00C475C01CBA942C4 /* View+SearchToolbarMinimize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+SearchToolbarMinimize.swift"; sourceTree = "<group>"; };
 		D02AB3EF28A702800021BF41 /* LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
 		D02C35F12880C3D6008C671A /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		D0300D2A2E2D6BA500A11A03 /* Nieuwsbrief_Aug_2025_app.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = Nieuwsbrief_Aug_2025_app.pdf; sourceTree = "<group>"; };
@@ -635,6 +637,7 @@
 			isa = PBXGroup;
 			children = (
 				D0275F5427E3E21F002FA4FE /* View+OnTapGesture.swift */,
+				82BBEFA00C475C01CBA942C4 /* View+SearchToolbarMinimize.swift */,
 			);
 			path = "View extensions";
 			sourceTree = "<group>";
@@ -1170,6 +1173,7 @@
 				D06061ED28A05D4600A675A7 /* String+Paths.swift in Sources */,
 				37EA14EB2FB0CCD6000D8EDF /* DualImageWithCaptionAndControls.swift in Sources */,
 				D0275F5527E3E21F002FA4FE /* View+OnTapGesture.swift in Sources */,
+				B74B382B8D546AF7C8B0C467 /* View+SearchToolbarMinimize.swift in Sources */,
 				37D9840B2F9042F600C30EE5 /* SettingsViewOrganizationsSection.swift in Sources */,
 				37CA632F2FA63EFA00C92F30 /* MemberPortfolioRow.swift in Sources */,
 				37A22B6E3009ADBA00074B0C /* ScreenshotReadiness.swift in Sources */,

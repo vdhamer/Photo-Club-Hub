@@ -42,7 +42,7 @@ and into the topic's table, in the topic's logical order.
 | <a id="active"></a>Active *(status)* | A club or museum that is running, or has no log entry saying otherwise. A paused club stays active. | actief | `"active"`, or none | `.active` |
 | <a id="inactive"></a>Inactive *(status)* | A club or museum that we are convinced has stopped, usually confirmed by a source. Not: Possibly inactive, or Inactive (trait). | niet meer actief | `"inactive"` | `.inactive` |
 | <a id="possibly-inactive"></a>Possibly inactive *(status)* | A club or museum with clear signs that it may have stopped, but no confirmation. Not: Inactive. | mogelijk niet meer actief | `"possiblyInactive"` | `.possiblyInactive` |
-| <a id="out-of-scope"></a>Out of scope *(status)* | A club or museum the maintainers checked and left out, such as an art circle. Not: Inactive. | afgekeurd | `"rejected"` | `.rejected` |
+| <a id="out-of-scope"></a>Out of scope *(status)* | A club or museum the maintainers decided to exclude, such as an art circle. Not: Inactive. | buiten scope | `"rejected"` | `.rejected` |
 | <a id="in-scope"></a>In scope *(status)* | Any status but out of scope: accepted by the maintainers, whether running or not. Not: Active. | – (never shown to users) | – | `Organization.inScopePredicate` |
 | <a id="organization-trait"></a>Organization trait | One of four groups a Settings switch shows: standard, inactive, template, out of scope. A club or museum shows if any of its traits is on. | – (never shown to users) | – (derived from status and `"isTemplate"`) | `OrganizationTrait` |
 | <a id="standard"></a>Standard *(trait)* | An active club or museum that is not a template: shown by default. Not: Active. | standaard | – (derived) | `.standard` |

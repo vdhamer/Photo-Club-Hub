@@ -10,16 +10,22 @@ import MapKit // for MKMapItem
 import CoreData // for NSFetchRequest
 import Photo_Club_Hub_Data // for types like Organization
 
+/// The list part of the Maps tab: one `MapsViewCard` per club or museum that passes the Settings switches and the
+/// search field, preceded by a count line and, when nothing is shown, a hint that says why.
+///
+/// `MapsView` places it inside its `LazyVStack`. `body` has no container of its own, so the count line, the hint
+/// and the cards become siblings in that stack, which is what lets the stack create cards lazily while scrolling.
+/// A card that appears may also start a one-time reverse geocode of its town into the app's language (#827).
 @MainActor
 struct FilteredMapsView: View {
 
-    // From `SettingsStruct`: if either is false, the empty list says why.
-    private let couldShowOrganizationTypes: Bool // clubs or museums are on
-    private let couldShowOrganizationTraits: Bool // standard, inactive or template organizations are on (#900)
+    /// From `SettingsStruct`: true if clubs or museums are switched on. If false, the empty list says why.
+    private let couldShowOrganizationTypes: Bool
+    /// From `SettingsStruct`: true if any organization trait is switched on (#900). If false, the empty list says why.
+    private let couldShowOrganizationTraits: Bool
 
-    @Environment(\.managedObjectContext) private var viewContext // may not be correct
-    @Environment(\.layoutDirection) var layoutDirection // .leftToRight or .rightToLeft
-
+    /// The organizations that pass the Settings switches, in display order: pinned first, then by type, name and town.
+    /// Not yet searched (see `filteredOrganizations`). Each card gets this whole list, to show every marker on its map.
     @FetchRequest var fetchedOrganizations: FetchedResults<Organization>
 
     /// Unfiltered query that answers one question: does the data store hold *any* organization at all?
@@ -55,10 +61,20 @@ struct FilteredMapsView: View {
     @FetchRequest(sortDescriptors: [])
     private var localizedAddresses: FetchedResults<LocalizedAddress>
 
+    /// The Maps tab's search field, owned by `MapsView`. Read only: an empty string means no search.
     private let searchText: Binding<String>
 
-    // regenerate Section using dynamic FetchRequest with dynamic predicate and dynamic sortDescriptor
-    init(predicate: NSPredicate, couldShowOrganizationTypes: Bool, couldShowOrganizationTraits: Bool,
+    /// Builds the fetch request from the caller's predicate. SwiftUI runs this again each time `MapsView`'s `body`
+    /// runs, for example after a Settings switch changes, and the fetch request then picks up the new predicate.
+    ///
+    /// - Parameters:
+    ///   - predicate: selects organizations by type and trait, as the Settings switches are set.
+    ///   - couldShowOrganizationTypes, couldShowOrganizationTraits: only choose the hint for an empty list;
+    ///     the predicate already applies these switches.
+    ///   - searchText: the search field's text, applied in Swift after the fetch.
+    init(predicate: NSPredicate,
+         couldShowOrganizationTypes: Bool,
+         couldShowOrganizationTraits: Bool,
          searchText: Binding<String>) {
         let sortDescriptors: [SortDescriptor] = [
             SortDescriptor(\Organization.pinned, order: .reverse), // pinned clubs first
@@ -77,17 +93,22 @@ struct FilteredMapsView: View {
         self.searchText = searchText
     }
 
+    /// The count line, the hint for an empty list (if any), and one card per organization, without a container:
+    /// they become rows of the caller's `LazyVStack`.
     var body: some View {
-        ItemFilterStatsView(filteredCount: filteredOrganizations.count,
+        // Filtered once per `body` and handed to the three uses below. With search text the filter is slow
+        // (it tokenizes organization names), and during a reload every save redraws this view (#901).
+        let filtOrganizations = filteredOrganizations
+        ItemFilterStatsView(filteredCount: filtOrganizations.count,
                             unfilteredCount: fetchedOrganizations.count,
                             unit: .organization)
         // Like a `guard`: deal with the reasons the screen could be empty, then get on with the happy flow below.
         // Every reason but `.listHasRows` implies the ForEach is empty, so the two never both show.
-        EmptyListHint(reason: emptyListReason(),
+        EmptyListHint(reason: emptyListReason(for: filtOrganizations),
                       tint: .mapsColor,
                       wording: { hintText(for: $0) }) // not `hintText`: previews fail to compile it
             .padding(.horizontal) // the organization cards bring their own padding; a callout doesn't.
-        ForEach(organizationRows) { row in // for each club or museum...
+        ForEach(organizationRows(for: filtOrganizations)) { row in // for each club or museum...
             let filteredOrganization = row.organization
 
             /// `flipImageFlag` is flipped by tapping on image. It reverses the image to an alternative image.
@@ -126,7 +147,7 @@ struct FilteredMapsView: View {
                         localizedTown = locality ?? town // unlocalized as fallback for localized → String
                         localizedCountry = nation // optional String
                         // Nothing consumes the result, and nothing needs to: the background save merges
-                        // into `viewContext` (`automaticallyMergesChangesFromParent`, set in
+                        // into the container's `viewContext` (`automaticallyMergesChangesFromParent`, set in
                         // `PersistenceController`) and the `localizedAddresses` watch re-renders the card. The
                         // await only keeps this task alive until the save has landed.
                         await updateTownCountry(
@@ -157,8 +178,10 @@ struct FilteredMapsView: View {
     /// `MapsView` used to make this call from a single `organizations.isEmpty` test on the *unfiltered*
     /// fetch, which could only ever answer `databaseEmpty` — so it stayed silent on both filter cases and
     /// flashed "pull down to reload" during the pull-to-refresh that had just emptied the store (#821).
-    private func emptyListReason() -> EmptyListReason {
-        EmptyListReason.resolve(hasVisibleRows: !filteredOrganizations.isEmpty,
+    ///
+    /// - Parameter organizations: the filtered list that `body` computed, so the search isn't run again here.
+    private func emptyListReason(for organizations: [Organization]) -> EmptyListReason {
+        EmptyListReason.resolve(hasVisibleRows: !organizations.isEmpty,
                                 allCategoriesOff: !(couldShowOrganizationTypes && couldShowOrganizationTraits),
                                 storeIsEmpty: anyOrganizationProbe.isEmpty,
                                 searchIsEmpty: searchText.wrappedValue.isEmpty)
@@ -294,8 +317,10 @@ struct FilteredMapsView: View {
         }
     }
 
-    // isUsable keeps rows that pull-to-refresh has just deleted out of the view tree: their
-    // relationships are already nullified, so rendering them trips the accessors (issue #802).
+    /// `fetchedOrganizations` narrowed to what the cards show: the usable ones that match the search field, if any.
+    ///
+    /// `isUsable` keeps rows that pull-to-refresh has just deleted out of the view tree: their
+    /// relationships are already nullified, so rendering them trips the accessors (issue #802).
     private var filteredOrganizations: [Organization] {
         if searchText.wrappedValue.isEmpty {
             return fetchedOrganizations.filter { organization in
@@ -318,11 +343,13 @@ struct FilteredMapsView: View {
     /// identity there. `Organization.id` reads Core Data attributes, which is only allowed on the main thread:
     /// on iPadOS 26 (proven, but possibly iOS 26 too) this tripped Core Data's thread checker during a scroll.
     /// This checker (scheme settings) only applies when the app is launched from Xcode.
-    /// This property runs in `body`, on the main thread, so the background thread only reads a stored value.
+    /// This function runs in `body`, on the main thread, so the background thread only reads a stored value.
     /// The identity stays name and town rather than `objectID`, so a card keeps its state (lock, delay)
     /// when pull-to-refresh recreates its organization (#802).
-    private var organizationRows: [OrganizationRow] {
-        filteredOrganizations.map { organization in
+    ///
+    /// - Parameter organizations: the filtered list that `body` computed, so the search isn't run again here.
+    private func organizationRows(for organizations: [Organization]) -> [OrganizationRow] {
+        organizations.map { organization in
             OrganizationRow(id: organization.id, organization: organization)
         }
     }
