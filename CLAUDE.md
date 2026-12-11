@@ -80,10 +80,10 @@ The four tabs list different kinds of records, so a data change can show up on o
   toggles is on, however many of its members pass.
 - **People** lists photographers, filtered by the Settings toggles for standard, template and out-of-scope
   organizations, never the inactive ones (#915). A membership in a template or out-of-scope organization shows while
-  at least one of its own toggles is on. Any other membership, active or stopped, shows while "Show standard
-  organizations" is on. A photographer gets a card if at least one membership shows; one without any memberships follows
-  the standard toggle (`Photographer.isShownOnPeopleTab`). The footnote's expertise counts count the same
-  photographers (#912).
+  at least one of its own toggles is on. Any other membership, whether active, stopped or possibly stopped, shows while
+  "Show standard organizations" is on. A photographer gets a card if at least one membership shows; one without any
+  memberships follows the standard toggle (`Photographer.isShownOnPeopleTab`). The footnote's expertise counts count
+  the same photographers, but ignore the Search text (#912).
 - **Settings** holds the toggles above, among others, and a link to the app's own page in the iOS Settings app
   (`SettingsViewAdvancedSection`). That page shows the app's and the Data package's version and commit, the language
   that iOS lets users pick per app, and debug switches from `Settings.bundle/Root.plist`, such as "Data refresh
