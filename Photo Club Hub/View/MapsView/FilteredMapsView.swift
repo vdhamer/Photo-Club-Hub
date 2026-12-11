@@ -86,7 +86,9 @@ struct FilteredMapsView: View {
         _fetchedOrganizations = FetchRequest<Organization>(
             sortDescriptors: sortDescriptors, // replaces previous fetchRequest
             predicate: predicate,
-            animation: .easeIn
+            // No animation during a load: with an unlocked map, which draws all markers, animated updates kept the
+            // main thread busy for minutes (#906). Read during `MapsView`'s `body`, so that reruns when a load ends.
+            animation: ClubLoadCoordinator.shared.isLoadingOrPending ? nil : .easeIn
         )
         self.couldShowOrganizationTypes = couldShowOrganizationTypes
         self.couldShowOrganizationTraits = couldShowOrganizationTraits
