@@ -13,13 +13,9 @@
 /// Shared by the Clubs, Maps and People tabs, which previously each carried their own copy of this
 /// enum and of the chain below — four copies in all, two of them byte-identical (#821).
 ///
-/// The People tab currently doesn't produce `.noCategoriesEnabled`: `photographerPredicate`
-/// is hardcoded `TRUEPREDICATE`, so it has no category toggles to switch off.
-/// It *can* reach `.categoriesTooStrict`, in the state where
-/// photographers are stored but none are usable; its wording table answers that with the same "pull down
-/// to load" text as `.databaseEmpty`, which is the correct advice to the user there.
+/// On the People tab, the categories are the standard, template and out-of-scope organization toggles (#915).
 enum EmptyListReason {
-    case listHasRows            // no problem, so nothing to explain
+    case listHasRows            // not empty, so nothing to explain
     case noCategoriesEnabled    // every relevant category on the Preferences page is switched off
     case buildingDatabase       // startup: data on its way, and the only kind of pass with no spinner of its own
     case refreshing             // pull-to-refresh: its spinner already accounts for the empty screen

@@ -83,7 +83,8 @@ The four tabs list different kinds of records, so a data change can show up on o
   at least one of its own toggles is on. Any other membership, whether active, stopped or possibly stopped, shows while
   "Show standard organizations" is on. A photographer gets a card if at least one membership shows; one without any
   memberships follows the standard toggle (`Photographer.isShownOnPeopleTab`). The footnote's expertise counts count
-  the same photographers, but ignore the Search text (#912).
+  the same photographers, but ignore the Search text (#912). It lists only the tags those photographers have, and its
+  tag and assignment totals cover just those (`Photographer.peopleTabFootnoteExpertises`).
 - **Settings** holds the toggles above, among others, and a link to the app's own page in the iOS Settings app
   (`SettingsViewAdvancedSection`). That page shows the app's and the Data package's version and commit, the language
   that iOS lets users pick per app, and debug switches from `Settings.bundle/Root.plist`, such as "Data refresh
