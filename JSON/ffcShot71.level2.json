@@ -35,7 +35,8 @@
         {
           "name": {"givenName": "Rita", "infixName": "", "familyName": "Dekkers"},
           "optional": {
-
+              "featuredImage": "https://www.shot71.nl/wp-content/uploads/photo-gallery/Rita-_RDF5395.jpg",
+              "level3URL": "https://www.shot71.nl/rita-dekkers/"
           }
         }
 

@@ -40,6 +40,7 @@
             "optional": {
                 "level3URL": "https://fotogroepoirschot.nl/bart-van-nunen/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/07/Foto-BFW2022-Foto-07-Bart-juli-2022-met-tekst-1000x640px.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/07/ProfielfotoBart-768x1024.jpg",
                 "membershipStartDate": "1978-01-01",
                 "nlSpecific": {
                     "fotobondNumber": 1607002
@@ -57,6 +58,7 @@
             "optional": {
                 "level3URL": "https://fotogroepoirschot.nl/corry-van-gerven/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2024/12/16-Corry.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/03/Profielfoto-e1700480182359.jpg",
                 "membershipStartDate": "2006-09-01",
                 "nlSpecific": {
                     "fotobondNumber": 1607053
@@ -74,6 +76,7 @@
             "optional": {
                 "level3URL": "https://fotogroepoirschot.nl/gert-de-groot/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-14-Gert.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/gert_de_groot-275x300-1.jpg",
                 "membershipStartDate": "2017-04-01",
                 "nlSpecific": {
                     "fotobondNumber": 1607047
@@ -92,6 +95,7 @@
             "optional": {
                 "level3URL": "https://fotogroepoirschot.nl/hannie-van-de-schoot-2/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-15-Hannie.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/03/Foto-Hannie-voor-website-FGO.jpg",
                 "membershipStartDate": "2013-05-01",
                 "nlSpecific": {
                     "fotobondNumber": 1607043
@@ -110,6 +114,7 @@
             "optional": {
                 "level3URL": "https://fotogroepoirschot.nl/hans-van-steensel/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-16-Hans.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/portret-hans-285x300-1.jpg",
                 "membershipStartDate": "2015-05-01",
                 "nlSpecific": {
                     "fotobondNumber": 1607045
@@ -132,6 +137,7 @@
                 "membershipStartDate": "1978-01-01",
                 "level3URL": "https://fotogroepoirschot.nl/henk-verbeek/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Webpag-Henk-01.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/henk-profielfoto_150x150px.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607009
                 },
@@ -153,6 +159,7 @@
                 "membershipStartDate": "2025-09-01",
                 "level3URL": "https://fotogroepoirschot.nl/jan-kooreman/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/12/A1-DSCF0821WEB.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/12/DSCF3278_1.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607058
                 },
@@ -170,6 +177,7 @@
                 "membershipStartDate": "2006-03-01",
                 "level3URL": "https://fotogroepoirschot.nl/leon-van-roosmalen/",                
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2024/02/2024-03b-Foto-Leon.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/03/LRO9363-Edit.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607030
                 },
@@ -188,6 +196,7 @@
                 "membershipStartDate": "1989-08-01",
                 "level3URL": "https://fotogroepoirschot.nl/liesbeth-der-kinderen/",                
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-07-Liesbeth.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/07/Liesbeth-1943261-768x513.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607054
                 },
@@ -206,6 +215,7 @@
                 "membershipStartDate": "2018-01-01",
                 "level3URL": "https://fotogroepoirschot.nl/margo-van-heugten-van-nunen/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/07/Foto-BFW2022-Foto-06-Margo-juli-2022-met-tekst-1000x640px.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2023/05/IMG-20230506-WA0013-01.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607048
                 },
@@ -224,6 +234,7 @@
                 "membershipStartDate": "2023-05-01",
                 "level3URL": "https://fotogroepoirschot.nl/marianne-kwakernaat/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-12-Marianne.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2023/11/DSC_3579.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607057
                 },
@@ -242,6 +253,7 @@
                 "membershipStartDate": "2012-12-01",
                 "level3URL": "https://fotogroepoirschot.nl/marjo-van-der-burgt-van-dommelen/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-12a-Marjo.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/07/2015marjofotoportretkl-03042317.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607041
                 },
@@ -260,6 +272,7 @@
                 "membershipStartDate": "2001-12-01",
                 "level3URL": "https://fotogroepoirschot.nl/martin-van-wulfen/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/10/B-03-Martin-2022-09-20.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/01/DSC_4543_1.jpg",
                 "website": "https://www.pixelview-fotografie.com",
                 "nlSpecific": {
                     "fotobondNumber": 1607023
@@ -279,6 +292,7 @@
                 "membershipStartDate": "1987-04-01",
                 "level3URL": "https://fotogroepoirschot.nl/raymund-van-de-wal/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2024/12/18-Raymund.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/Raymund-Profielfoto-2016_800px-285x300-1.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607007
                 },
@@ -297,6 +311,7 @@
                 "membershipStartDate": "2013-09-01",
                 "level3URL": "https://fotogroepoirschot.nl/reina-van-de-wiel/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/11/B-03-2022-10-18-Reina.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2020/03/Reina_rs_150x150px-1.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607044
                 },
@@ -315,6 +330,7 @@
                 "membershipStartDate": "2006-09-01",
                 "level3URL": "https://fotogroepoirschot.nl/riekie-hems/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-09-Riekie.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/rieke-2015-0_800px-300x230-1.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607034
                 },
@@ -335,6 +351,7 @@
                 "membershipStartDate": "2018-04-01",
                 "level3URL": "https://fotogroepoirschot.nl/ruud-severijns/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-Forum-13-Ruud.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/Ruud_00-300x296-1.jpg",
                 "nlSpecific": {
                      "fotobondNumber": 1607049
                 },
@@ -352,6 +369,7 @@
                  "membershipStartDate": "2022-09-01",
                  "level3URL": "https://fotogroepoirschot.nl/thea-van-riet/",
                  "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Fotos-Homepagina-2025-07-extra-02-Thea-ONL2025-1-Brons-24.jpg",
+                 "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2022/11/Profielfoto-Thea-2.jpg",
                  "nlSpecific": {
                      "fotobondNumber": 1607056
                  },
@@ -373,6 +391,7 @@
                 "membershipStartDate": "1979-01-01",
                 "level3URL": "https://fotogroepoirschot.nl/wil-der-kinderen/",
                 "featuredImage": "https://fotogroepoirschot.nl/wp-content/uploads/2025/07/Webpag-Wil-2025-07-19-Wil-01.jpg",
+                "photographerImage": "https://fotogroepoirschot.nl/wp-content/uploads/2019/02/WilderKinderen-300x200-1.jpg",
                 "nlSpecific": {
                     "fotobondNumber": 1607006
                 },

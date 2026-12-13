@@ -261,6 +261,14 @@
     },
 
     {
+      "name": {"givenName": "René", "infixName": "van", "familyName": "Glabbeek"},
+      "optional": {
+        "featuredImage": "https://www.fotoclubbellusimago.nl/uploads/5/5/1/2/55129719/rene-0220261124.jpg",
+        "level3URL": "https://www.fotoclubbellusimago.nl/rene-vg.html"
+      }
+    },
+
+    {
       "name": {
         "givenName" : "René"      ,
         "infixName" : ""          ,
@@ -281,6 +289,22 @@
         "level3URL": "https://www.fotoclubbellusimago.nl/rico.html",
         "membershipStartDate": "2012-12-01",
         "expertises": ["Experimental", "Macro"]
+      }
+    },
+
+    {
+      "name": {"givenName": "Thom", "infixName": "de", "familyName": "Vos"},
+      "optional": {
+        "featuredImage": "https://www.fotoclubbellusimago.nl/uploads/5/5/1/2/55129719/starstax-dscf1502-dscf1651-gap-filling-4-0-1-1-kopi-ren.jpg",
+        "level3URL": "https://www.fotoclubbellusimago.nl/thom.html"
+      }
+    },
+
+    {
+      "name": {"givenName": "Tjakko", "infixName": "", "familyName": "Offenga"},
+      "optional": {
+        "featuredImage": "https://www.fotoclubbellusimago.nl/uploads/5/5/1/2/55129719/collage-tjakko-10.jpg",
+        "level3URL": "https://www.fotoclubbellusimago.nl/tjakko.html"
       }
     },
 

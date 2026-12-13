@@ -23,6 +23,7 @@
             },
             "optional": {
                 "birthday": "9999-12-30",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/01/Adrie-Dekkers-1030x687.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2019/04/IMG_0558-1030x687.jpg",
                 "expertises": ["Macro", "Portrait"]
             }
@@ -36,6 +37,7 @@
             },
             "optional": {
                 "birthday": "9999-08-23",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/08/IMG_6914.jpeg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/10/Zwitserland-773x1030.jpeg",
                 "roles": {"isAdmin": true},
                 "expertises": ["Documentary", "Portrait"]
@@ -50,6 +52,7 @@
             },
             "optional": {
                 "birthday": "9999-01-31",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/01/Afbeelding1-Ben.png",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/11/Ben-8-1030x687.jpeg",
                 "expertises": ["Architecture", "Nature"]
             }
@@ -63,6 +66,7 @@
             },
             "optional": {
                 "birthday": "9999-09-26",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/09/Birgitte-Broeren-3-1030x687.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/10/Birgitte-foto-4-687x1030.jpeg",
                 "expertises": ["Landscape", "Nature"]
             }
@@ -90,6 +94,7 @@
             },
             "optional": {
                 "birthday": "9999-10-19",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/01/DSC_0095-Ger-1030x685.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/10/Ger-7-1030x687.jpg",
                 "expertises": ["Landscape", "Panorama"]
             }
@@ -103,6 +108,7 @@
             },
             "optional": {
                 "birthday": "9999-06-01",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2018/02/Profielfoto-2015.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/10/Netty-Bijnen-Portet-687x1030.jpg",
                 "expertises": ["Bird", "Portrait"]
             }
@@ -116,6 +122,7 @@
             },
             "optional": {
                 "birthday": "9999-09-07",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/07/Rick-Meinders.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/07/Foto-4-Romantisch-bankje-Rick-Meinders-1030x687.jpg",
                 "expertises": ["Architecture", "Macro"]
             }
@@ -129,6 +136,7 @@
             },
             "optional": {
                 "birthday": "9999-04-28",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2025/04/Rien-den-Otter-.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2025/04/Evy--1030x687.jpg",
                 "roles": {"isSecretary": true},
                 "expertises": ["Portrait", "Sport"]
@@ -143,6 +151,7 @@
             },
             "optional": {
                 "birthday": "9999-09-17",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2017/12/2370-2.png",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/10/Riet-5-1030x687.jpg",
                 "roles": {"isChairman": true},
                 "expertises": ["Landscape", "Macro"]
@@ -157,6 +166,7 @@
             },
             "optional": {
                 "birthday": "9999-05-25",
+                "photographerImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2020/01/Rob-Barnhoorn.jpg",
                 "featuredImage": "https://www.fotoclubdendungen.nl/wp-content/uploads/2023/11/Rob-7-1030x688.jpeg",
                 "expertises": ["Architecture", "Macro"]
             }
