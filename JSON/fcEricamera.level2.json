@@ -98,8 +98,8 @@
                 "familyName": "Osinski"
             },
             "optional": {
-                "featuredImage": "",
-                "level3URL": "https://www.vdhamer.com/fgWaalre/Empty_Website/",
+                "featuredImage": "https://static.wixstatic.com/media/8a1255_d6322a54a481487ca1f9fd8a07f62fde~mv2.jpg",
+                "level3URL": "https://www.ericamera.nl/edjoe-osinski",
                 "nlSpecific": {"fotobondNumber": 1674036},
                 "expertises": []
             }
@@ -227,7 +227,7 @@
             },
             "optional": {
                 "featuredImage": "https://static.wixstatic.com/media/8a1255_19ef918ec89842c88fd06753e0d926b2~mv2.png/v1/fill/w_1145,h_800,al_c,q_95,enc_auto/8a1255_19ef918ec89842c88fd06753e0d926b2~mv2.png",
-                "level3URL": "https://www.ericamera.nl/marie-louise-gast",
+                "level3URL": "https://www.ericamera.nl/jan-visser",
                 "nlSpecific": {"fotobondNumber": 1674041},
                 "roles": {"isSecretary": true},
                 "expertises": ["Landscape", "Nature"]

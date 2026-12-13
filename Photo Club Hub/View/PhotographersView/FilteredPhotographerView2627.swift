@@ -45,7 +45,7 @@ struct FilteredPhotographerView2627: View {
 
     private let isDeletePhotographersPermitted = true // enable/disable .onDelete() functionality for this screen
     let searchText: Binding<String>
-    @ObservedObject private var settingsModel = SettingsViewModel.shared // the template switch also applies here (#900)
+    @ObservedObject private var settingsModel = SettingsViewModel.shared // 3 organization switches apply here (#915)
     let wkWebView: WKWebView
     /// Set by tapping a caption or chevron; the screen-level view owns the navigationDestination(item:).
     /// Navigation destinations may not be declared inside lazy containers (List rows, LazyVStack).

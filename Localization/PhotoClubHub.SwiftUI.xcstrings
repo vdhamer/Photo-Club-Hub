@@ -1615,19 +1615,36 @@
         }
       }
     },
-    "To see photographers here, please change the Search (filter) text." : {
+    "To see photographers here, please change the Search (filter) text or enable more organizations in the Settings tab." : {
       "comment" : "Hint to the user if zero Photographers remain visible with Search filter in use.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To see photographers here, please change the Search (filter) text."
+            "value" : "To see photographers here, please change the Search (filter) text or enable more organizations in the Settings tab."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deze lijst is leeg doordat de Zoekfilter niemand doorlaat. Pas de Zoekfilter aan."
+            "value" : "Deze lijst is leeg doordat de Zoekfilter niemand door laat. Pas de Zoekfilter aan of zet in de Instellingen tab meer organisaties aan."
+          }
+        }
+      }
+    },
+    "To see photographers here, please enable more organizations in the Settings tab." : {
+      "comment" : "Hint on the People tab if photographers are stored, but the organization toggles hide all of them.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To see photographers here, please enable more organizations in the Settings tab."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze lijst is leeg doordat de gekozen organisaties in de Instellingen tab niemand doorlaten. Zet daar meer organisaties aan."
           }
         }
       }
@@ -1764,6 +1781,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waarschuwing: standaard-, inactieve, template en buiten scope organisaties staan alle vier uit in de Instellingen tab. Om landkaarten te zien, moet er minstens één aanstaan."
+          }
+        }
+      }
+    },
+    "Warning: standard, template and out-of-scope organizations are all switched off in the Settings tab. Please switch on one or more of them." : {
+      "comment" : "Hint on the People tab if the Show standard, template and out-of-scope toggles are all off.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warning: standard, template and out-of-scope organizations are all switched off in the Settings tab. Please switch on one or more of them."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarschuwing: standaard-, template en buiten-scope organisaties staan alle drie uit in de Instellingen tab. Zet er minstens één van aan."
           }
         }
       }

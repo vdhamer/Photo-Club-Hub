@@ -41,7 +41,7 @@ struct PhotographersListView2627: View {
     // matches the card identity used by `ForEach(filteredPhotographers, id: \.id)` in
     // FilteredPhotographerView2627 (NSObject's Identifiable = ObjectIdentifier).
     @FetchRequest(sortDescriptors: [], animation: .default)
-    var photographers: FetchedResults<Photographer>
+    var photographers: FetchedResults<Photographer> // also counted in the footnote (#912)
     // Watched so that applyScrollPresetIfReady() is re-triggered when level-2 JSON populates
     // MemberPortfolio records (and their featuredImage URLs) after the Photographer record
     // itself has already arrived. photographers.count alone is not enough (#776).

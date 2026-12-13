@@ -34,8 +34,9 @@
             },
             "optional": {
                 "website": "https://www.advandernat.nl",
-                "featuredImage": "",
-                "level3URL": "",
+                "featuredImage": "https://image.jimcdn.com/app/cms/image/transf/dimension=2048x2048:format=jpg/path/sf591b2641e2821e0/image/i90ab29479ede2387/version/1793545114/image.jpg",
+                "photographerImage": "https://image.jimcdn.com/app/cms/image/transf/dimension=1920x10000:format=jpg/path/sf591b2641e2821e0/image/ie12c416534474156/version/1487791490/image.jpg",
+                "level3URL": "https://www.advandernat.nl/portretten/",
                 "membershipStartDate": "2025-09-08",
                 "expertises": ["Portrait", "Nature"]
             }
@@ -93,8 +94,8 @@
             },
             "optional": {
                 "website": "https://www.gillesderooij.nl",
-                "featuredImage": "",
-                "level3URL": "",
+                "featuredImage": "https://d2w1s6o7rqhcfl.cloudfront.net/6677-o-522714886.jpg",
+                "level3URL": "https://www.gillesderooij.nl/kunstwerken/522712543_Fotografie.html",
                 "membershipStartDate": "2025-08-09",
                 "expertises": ["Architecture", "Minimal"]
             }
