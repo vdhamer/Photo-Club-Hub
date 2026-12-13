@@ -13,16 +13,16 @@ import Photo_Club_Hub_Data  // for PersistenceController, Organization, Organiza
 // Organizations that stopped, or may have stopped, are hidden unless "showInactiveOrganizations" is on (#891, #892).
 // Out-of-scope (rejected) organizations are hidden unless "showOutOfScopeOrganizations" is on (#914).
 // The Maps tab (organizationPredicate) and the Clubs tab (memberPredicate) must agree, so each test of the settings
-// checks both.
+// checks both. The People tab's tests are in PeopleTabSwitchTest.swift.
 @Suite("Settings hide inactive, template and out-of-scope organizations")
 @MainActor
 struct OrganizationStatusPredicateTests {
 
-    private let context = PersistenceController(inMemory: true).container.viewContext
+    let context = PersistenceController(inMemory: true).container.viewContext
 
     /// Creates one club per `OrganizationStatus`, with that status as its name,
     /// and gives each club one current member, with that status as the member's family name.
-    private func createClubPerStatus() throws {
+    func createClubPerStatus() throws {
         for status in OrganizationStatus.allCases { // .active, .inactive, .possiblyInactive, .rejected
             let organization = Organization.findCreateUpdate( // one organization per status
                 context: context,
@@ -62,7 +62,7 @@ struct OrganizationStatusPredicateTests {
     /// Adds three template clubs (#900), each with one current member whose family name is the club's name:
     /// "template" (active), "inactiveTemplate" (stopped, so it has two traits) and "rejectedTemplate" (out of scope,
     /// so it has two traits, like the Outlaws in the real data).
-    private func createTemplateClubs() throws {
+    func createTemplateClubs() throws {
         for (orgName, status) in [("template", OrganizationStatus.active),
                                   ("inactiveTemplate", .inactive),
                                   ("rejectedTemplate", .rejected)] {
@@ -89,7 +89,7 @@ struct OrganizationStatusPredicateTests {
     /// `clubsAndMuseumsBothOn` turns museums on as well as clubs, so that `organizationPredicate` uses a shortcut
     /// for "all types". Off, it builds a "clubs only" clause instead. The test data holds only clubs,
     /// so both return the same result, and the trait clause gets tested on both paths.
-    private func baselineSettings(showInactive: Bool, clubsAndMuseumsBothOn: Bool) -> SettingsStruct {
+    func baselineSettings(showInactive: Bool, clubsAndMuseumsBothOn: Bool) -> SettingsStruct {
         var settings = SettingsStruct.defaultValue // following lines overrule the defaultValues we care about here
 
         settings.showClubs = true           // the test data holds only clubs
@@ -246,78 +246,6 @@ struct OrganizationStatusPredicateTests {
         #expect(settings.couldShowOrganizations == false)
         #expect(settings.couldShowOrganizationTypes == true)
         #expect(settings.couldShowMembers == true)
-    }
-
-    // The People tab follows only the template and out-of-scope switches (#900, #914): inactive clubs always stay.
-    @Test("People tab: a photographer known only from an out-of-scope club follows that switch, inactive clubs stay",
-          arguments: [
-        (showingOutOfScope: false, expected: ["active", "inactive", "possiblyInactive"]),
-        (showingOutOfScope: true, expected: ["active", "inactive", "possiblyInactive", "rejected"])
-    ])
-    func peopleTabFollowsOutOfScopeSwitch(showingOutOfScope: Bool, expected: [String]) throws {
-        try createClubPerStatus()
-        let photographers = try context.fetch(NSFetchRequest<Photographer>(entityName: "Photographer"))
-        let shown = photographers.filter {
-            $0.isShownOnPeopleTab(showingTemplates: false, showingOutOfScope: showingOutOfScope)
-        }
-        #expect(Set(shown.map { $0.familyName }) == Set(expected))
-    }
-
-    // A template club's members follow the template switch, whatever the club's status. "rejectedTemplate" stands in
-    // for the Outlaws, a template that is also out of scope: shown while either switch is on, as on the other tabs.
-    @Test("People tab: members of template and out-of-scope clubs follow both switches", arguments: [
-        (showingTemplates: false, showingOutOfScope: false,
-         expected: ["active", "inactive", "possiblyInactive"]),
-        (showingTemplates: true, showingOutOfScope: false,
-         expected: ["active", "inactive", "possiblyInactive", "template", "inactiveTemplate", "rejectedTemplate"]),
-        (showingTemplates: false, showingOutOfScope: true,
-         expected: ["active", "inactive", "possiblyInactive", "rejected", "rejectedTemplate"]),
-        (showingTemplates: true, showingOutOfScope: true,
-         expected: ["active", "inactive", "possiblyInactive", "rejected",
-                    "template", "inactiveTemplate", "rejectedTemplate"])
-    ])
-    func peopleTabFollowsTemplateAndOutOfScopeSwitches(showingTemplates: Bool, showingOutOfScope: Bool,
-                                                       expected: [String]) throws {
-        try createClubPerStatus()
-        try createTemplateClubs()
-
-        let photographers = try context.fetch(NSFetchRequest<Photographer>(entityName: "Photographer"))
-        let shown = photographers.filter {
-            $0.isShownOnPeopleTab(showingTemplates: showingTemplates, showingOutOfScope: showingOutOfScope)
-        }
-        #expect(Set(shown.map { $0.familyName }) == Set(expected))
-    }
-
-    @Test("People tab: only the membership of the out-of-scope club follows the switch")
-    func peopleTabLeavesOutOutOfScopeMembership() throws {
-        try createClubPerStatus()
-        let photographer = Photographer.findCreateUpdate(
-            context: context,
-            personName: PersonName(givenName: "Jan", infixName: "", familyName: "both")
-        )
-        let organizations = try context.fetch(NSFetchRequest<Organization>(entityName: "Organization"))
-        for organization in organizations where [.active, .rejected].contains(organization.status) {
-            _ = MemberPortfolio.findCreateUpdate(bgContext: context,
-                                                 organization: organization,
-                                                 photographer: photographer)
-        }
-        try context.save()
-
-        #expect(photographer.isShownOnPeopleTab(showingTemplates: false, showingOutOfScope: false))
-        let withoutOutOfScope = photographer.peopleTabMemberships(showingTemplates: false, showingOutOfScope: false)
-        #expect(withoutOutOfScope.map { $0.organization.status } == [.active])
-        let withOutOfScope = photographer.peopleTabMemberships(showingTemplates: false, showingOutOfScope: true)
-        #expect(Set(withOutOfScope.map { $0.organization.status }) == [.active, .rejected])
-    }
-
-    @Test("People tab: a photographer without any membership is shown")
-    func peopleTabShowsPhotographerWithoutMembership() throws {
-        let photographer = Photographer.findCreateUpdate(
-            context: context,
-            personName: PersonName(givenName: "Jan", infixName: "", familyName: "none")
-        )
-        try context.save()
-        #expect(photographer.isShownOnPeopleTab(showingTemplates: false, showingOutOfScope: false))
     }
 
 }
