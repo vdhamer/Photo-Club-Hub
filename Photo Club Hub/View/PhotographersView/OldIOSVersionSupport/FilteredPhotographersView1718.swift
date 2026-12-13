@@ -45,7 +45,8 @@ struct FilteredPhotographerView1718: View {
 
     private let isDeletePhotographersPermitted = true // enable/disable .onDelete() functionality for this screen
     let searchText: Binding<String>
-    @ObservedObject private var settingsModel = SettingsViewModel.shared // the template switch also applies here (#900)
+    // organization switches apply here, except "Show inactive" (#915)
+    @ObservedObject private var settingsModel = SettingsViewModel.shared
     let wkWebView: WKWebView
     /// Set by tapping a caption or chevron; the screen-level view owns the navigationDestination(item:).
     /// Navigation destinations may not be declared inside lazy containers (List rows, LazyVStack).
@@ -118,13 +119,11 @@ struct FilteredPhotographerView1718: View {
     /// `EmptyListReason.resolve`, shared with Clubs and Maps; only the inputs below are specific to
     /// this screen.
     ///
-    /// `allCategoriesOff` is always `false` here: `photographerPredicate` is hardcoded `TRUEPREDICATE`
-    /// in `SettingsViewModel`, with all filtering done in this view, so People has no category toggles
-    /// to switch off. People had no hint at all before this, so unlike Maps it had nothing to flash and
-    /// no wrong wording — it simply left "0 photographers" above the gray captions (#821).
+    /// `allCategoriesOff` means the standard, template and out-of-scope switches are all off (#915). The switches
+    /// are applied in this view, by `isShownOnPeopleTab`, not by the fetch's predicate.
     private func emptyListReason() -> EmptyListReason {
         EmptyListReason.resolve(hasVisibleRows: !filteredPhotographers.isEmpty,
-                                allCategoriesOff: false,
+                                allCategoriesOff: settingsModel.settings.couldShowPeople == false,
                                 storeIsEmpty: anyPhotographerProbe.isEmpty,
                                 searchIsEmpty: searchText.wrappedValue.isEmpty)
     }
@@ -137,15 +136,20 @@ struct FilteredPhotographerView1718: View {
         case .listHasRows, .refreshing, .buildingDatabase:
             return nil
 
-        case .noCategoriesEnabled: // unreachable: People has no category toggles to switch off
-            return nil
+        case .noCategoriesEnabled:
+            return Text("""
+                        Warning: \
+                        standard, template and out-of-scope organizations \
+                        are all switched off in the Settings tab. \
+                        Please switch on one or more of them.
+                        """,
+                        tableName: "PhotoClubHub.SwiftUI",
+                        comment: """
+                                 Hint on the People tab if the Show standard, template and out-of-scope toggles \
+                                 are all off.
+                                 """)
 
-            // `.categoriesTooStrict` applies when there are stored photographers but none of them is shown:
-            //  * their rows are mid-deletion, or
-            //  * they only belong to rejected organization filter category.
-            // The user has no filter settings for fixing either, so a refresh is the only option.
-            // It can at least resolve the mid-deletion issue by trying to reload again.
-        case .databaseEmpty, .categoriesTooStrict:
+        case .databaseEmpty:
             return Text("""
                         To see photographers here, pull the list down to load the data.
                         """,
@@ -155,22 +159,35 @@ struct FilteredPhotographerView1718: View {
                                  e.g. after the Load data manually setting emptied it.
                                  """)
 
-        case .searchFilterTooStrict: // no "or enable more categories": People has no category toggles to enable
+        case .searchFilterTooStrict:
             return Text("""
-                        To see photographers here, please change the Search (filter) text.
+                        To see photographers here, please change the Search (filter) text \
+                        or enable more organizations in the Settings tab.
                         """,
                         tableName: "PhotoClubHub.SwiftUI",
                         comment: "Hint to the user if zero Photographers remain visible with Search filter in use.")
+
+        // Stored photographers, but the organization switches leave none of them (#915).
+        case .categoriesTooStrict:
+            return Text("""
+                        To see photographers here, please enable more organizations in the Settings tab.
+                        """,
+                        tableName: "PhotoClubHub.SwiftUI",
+                        comment: """
+                                 Hint on the People tab if photographers are stored, \
+                                 but the organization toggles hide all of them.
+                                 """)
         }
     }
 
     // Leaves out rows that pull-to-refresh has just deleted (their relationships are already nullified, so
-    // rendering them trips the accessors, issue #802) and photographers who only belong to template or out-of-scope
-    // organizations while those are switched off (#900, #914).
+    // rendering them trips the accessors, issue #802) and photographers whose every membership is left out by the
+    // standard, template and out-of-scope switches (#915).
     private var shownPhotographers: [Photographer] {
         let settings = settingsModel.settings
         return fetchedPhotographers.filter {
-            $0.isShownOnPeopleTab(showingTemplates: settings.showTemplateOrganizations,
+            $0.isShownOnPeopleTab(showingStandard: settings.showStandardOrganizations,
+                                  showingTemplates: settings.showTemplateOrganizations,
                                   showingOutOfScope: settings.showOutOfScopeOrganizations)
         }
     }

@@ -115,6 +115,12 @@ struct SettingsStruct { // order in which they are shown on Preferences page
         organizationTraits.isEmpty == false
     }
 
+    /// Whether the People tab can show anyone: the standard, template or out-of-scope switch is on. The inactive
+    /// switch doesn't apply to that tab (#915). If none is on, the People tab explains its empty list.
+    var couldShowPeople: Bool {
+        showStandardOrganizations || showTemplateOrganizations || showOutOfScopeOrganizations
+    }
+
     /// Whether the maps can show markers: an organization type and an organization trait are both on. If not,
     /// `organizationPredicate` returns `FALSEPREDICATE`, the Maps tab explains its empty list, and the Organizations
     /// section of the Settings tab shows a warning.

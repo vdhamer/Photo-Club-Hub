@@ -90,33 +90,35 @@ struct PhotographersListView2627: View {
                 Text("Photographers_Caption_4",
                      tableName: "PhotoClubHub.SwiftUI",
                      comment: "Shown in gray at the bottom of the Photographers page (3/4).")
-                ForEach(Expertise.getAll(context: viewContext)
-                    .filter { !$0.id.contains("expertise") }  // Block "Too many expertises" entry
-                    .sorted(by: sortExpertisesLocalized),
-                        id: \.self) { expertise in
+                let expertiseCountsDict = peopleTabExpertiseCounts // once per body, not once per row
+                // Only tags that a shown photographer has, so the rows and the totals below follow the switches (#912)
+                let shownExpertises = Photographer
+                    .peopleTabFootnoteExpertises(Expertise.getAll(context: viewContext), counts: expertiseCountsDict)
+                    .sorted(by: sortExpertisesLocalized)
+                ForEach(shownExpertises, id: \.self) { expertise in
                     HStack {
                         Text(verbatim: """
                                        \(getIconString(isSupported: expertise.isSupported)) \
                                        \(expertise.selectedLocalizedExpertise().name)
                                        """)
-                        Text(PhotographerExpertise.count(context: viewContext,
-                                                         expertiseID: expertise.id).description+"x")
+                        Text((expertiseCountsDict[expertise.id] ?? 0).description+"x")
                         Text("\(expertise.isSupported ? "" : temporary)")
                     }
                 }
-                let totalCount = Expertise.count(context: viewContext)
+                let totalCount: Int = shownExpertises.count
+                let temporaryCount: Int = shownExpertises.filter { !$0.isSupported }.count
+                let assignmentCount: Int = shownExpertises.reduce(0) { $0 + expertiseCountsDict[$1.id, default: 0] }
                 Text("There are \(totalCount) expertise tags.",
                      tableName: "PhotoClubHub.SwiftUI",
                      comment: "Expertise statistics in footnote #4 of Photographers screen")
                 Text("""
-                     \(totalCount
-                     - Expertise.getAll(context: viewContext).filter { keyword in keyword.isSupported }.count) \
-                     of these \(Expertise.count(context: viewContext)) \
+                     \(temporaryCount) \
+                     of these \(totalCount) \
                      expertise tags are temporary.
                      """,
                      tableName: "PhotoClubHub.SwiftUI",
                      comment: "Expertise statistics in footnote #4 of Photographers screen")
-                Text("Expertise tags were assigned \(PhotographerExpertise.count(context: viewContext)) times.",
+                Text("Expertise tags were assigned \(assignmentCount) times.",
                      tableName: "PhotoClubHub.SwiftUI",
                      comment: "Expertise statistics in footnote #4 of Photographers screen")
             }
@@ -168,6 +170,15 @@ struct PhotographersListView2627: View {
             }
         }
         .disableAutocorrection(true)
+    }
+
+    /// Per `Expertise.id`, how many photographers the People tab shows with that expertise (#912).
+    private var peopleTabExpertiseCounts: [String: Int] {
+        let settings = model.settings
+        return Photographer.peopleTabExpertiseCounts(photographers,
+                                                     showingStandard: settings.showStandardOrganizations,
+                                                     showingTemplates: settings.showTemplateOrganizations,
+                                                     showingOutOfScope: settings.showOutOfScopeOrganizations)
     }
 
     private func sortExpertisesLocalized(lhs: Expertise, rhs: Expertise) -> Bool {

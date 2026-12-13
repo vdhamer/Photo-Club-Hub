@@ -958,7 +958,7 @@ Here is an example of the format of a `Level 2` list for a photo club. This exam
     - `birthday` can be the full date of birth but currently only the month and date are shown in the user interface. So you can provide a dummy year (like `9999`) if that is preferred.
     - `website` is a personal photography-related website. If the website URL is available, the app provides a link to it.
     - `photographerImage` is a depiction of the photographer. The app displays either this photo of the photographer or a featured image made by the photographer, depending on the current Settings.
-    - `featuredImage` is a URL to a single image that can be shown beside the member's name. It is visible in the `Clubs` tab and the `People` tab.
+    - `featuredImage` is a URL to a single image that can be shown beside the member's name. It is visible in the `Clubs` tab and the `People` tab. Preferably choose an image associated with this club, especially if the photographer has been a member of several clubs.
     - `level3URL` is URL to a file containing the selected portfolio images made by this particular member in the context of a given photo club.
     - `membershipStartDate` is the date when the member joined the club.
     - `membershipEndDate` is the date when the member left the club. If the member is a current member, it is best to omit this date.

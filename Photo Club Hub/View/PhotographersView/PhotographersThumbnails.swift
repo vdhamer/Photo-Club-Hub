@@ -9,37 +9,66 @@ import SwiftUI // for View
 import CoreData // for NSFetchRequest
 import Photo_Club_Hub_Data // for types like Photographer
 
-// What the People tab shows per photographer. Memberships of template and out-of-scope (rejected) organizations
-// follow the "Show template" and "Show out-of-scope" switches, as on the other tabs (#900, #914), with the same
-// any-trait rule: the Outlaws' members, a template that is also out of scope, show while either switch is on.
-// Inactive organizations stay: by design, the People tab ignores the switch for stopped organizations (#900).
+// What the People tab shows per photographer: it follows the "Show standard", "Show template" and "Show out-of-scope"
+// switches, but never "Show inactive" (#915). Templates follow their switch with the any-trait rule of the other tabs:
+// the Outlaws' members, a template that is also out of scope, show while either switch is on (#900, #914).
+// Any other organization, active or stopped, follows the standard switch: a row is a photographer's biography, which
+// already lists former memberships, so a stopped club belongs there too. The Clubs tab does hide it: by design (#915).
 extension Photographer {
 
-    /// The memberships that get a thumbnail: all except those in a template organization unless `showingTemplates`,
-    /// and those in an out-of-scope organization unless `showingOutOfScope`. A membership with both traits needs
-    /// only one of the two.
+    /// The memberships that get a thumbnail. A template organization needs `showingTemplates`, an out-of-scope one
+    /// `showingOutOfScope`, and one with both traits only one of the two. Any other one, active or stopped, needs
+    /// `showingStandard`.
     /// `isUsable` skips a membership that pull-to-refresh has just deleted, whose `organization` would trap (#802).
-    func peopleTabMemberships(showingTemplates: Bool, showingOutOfScope: Bool) -> [MemberPortfolio] {
+    func peopleTabMemberships(showingStandard: Bool, showingTemplates: Bool, showingOutOfScope: Bool)
+                             -> [MemberPortfolio] {
         memberships.filter { membership in
             guard membership.isUsable else { return false } // exclude through filtering if not isUsable
 
             let isTemplate = membership.organization.isTemplate
             let isOutOfScope = membership.organization.status == .rejected
-            guard isTemplate || isOutOfScope else { return true } // the People tab has no switch for the rest
+            guard isTemplate || isOutOfScope else { return showingStandard } // whether active or stopped
 
             return (isTemplate && showingTemplates) || (isOutOfScope && showingOutOfScope)
         }
     }
 
-    /// Whether the photographer gets a card: not if every membership is left out by `peopleTabMemberships`.
-    /// A photographer without any membership does get one.
-    func isShownOnPeopleTab(showingTemplates: Bool, showingOutOfScope: Bool) -> Bool {
+    /// Whether the photographer gets a card: if `peopleTabMemberships` leaves at least one membership.
+    /// A photographer without any membership follows `showingStandard`, as a real person who is neither a template
+    /// nor out of scope.
+    func isShownOnPeopleTab(showingStandard: Bool, showingTemplates: Bool, showingOutOfScope: Bool) -> Bool {
         guard isUsable else { return false } // avoid reading relationships for a photographer during deletion (#802)
+        guard memberships.contains(where: { $0.isUsable }) else { return showingStandard } // no memberships
 
-        // A card if there is a thumbnail to show, or if there were no memberships at all
-        return peopleTabMemberships(showingTemplates: showingTemplates,
+        return peopleTabMemberships(showingStandard: showingStandard,
+                                    showingTemplates: showingTemplates,
                                     showingOutOfScope: showingOutOfScope).isEmpty == false
-            || memberships.contains { $0.isUsable } == false
+    }
+
+    /// Per `Expertise.id`, how many of `photographers` have that expertise and get a card from `isShownOnPeopleTab`,
+    /// so the People tab's footnote counts the people the tab shows (#912). The Search text plays no part.
+    static func peopleTabExpertiseCounts(_ photographers: some Sequence<Photographer>,
+                                         showingStandard: Bool, showingTemplates: Bool, showingOutOfScope: Bool)
+                                        -> [String: Int] {
+        let shownPhotographers = photographers.filter {
+            $0.isShownOnPeopleTab(showingStandard: showingStandard,
+                                  showingTemplates: showingTemplates,
+                                  showingOutOfScope: showingOutOfScope)
+        }
+        var counts: [String: Int] = [:]
+        for photographerExpertise in shownPhotographers.flatMap(\.photographerExpertises) {
+            // `id_` via `expertise_`: `expertise` and `id` trap on records pull-to-refresh has just deleted (#802)
+            guard let expertiseID = photographerExpertise.expertise_?.id_ else { continue }
+            counts[expertiseID, default: 0] += 1
+        }
+        return counts
+    }
+
+    /// The expertises the People tab's footnote lists, given `counts` from `peopleTabExpertiseCounts`: those held by at
+    /// least one photographer with a card, so the footnote's tag and assignment totals follow the switches too (#912).
+    /// The "Too many expertises" overflow marker is left out: it flags a data problem rather than naming an expertise.
+    static func peopleTabFootnoteExpertises(_ expertises: [Expertise], counts: [String: Int]) -> [Expertise] {
+        expertises.filter { !$0.id.contains("expertise") && counts[$0.id, default: 0] > 0 }
     }
 
 }
@@ -68,7 +97,8 @@ struct PhotographersThumbnails: View {
                 // organization, which a membership deleted by pull-to-refresh no longer has, so an
                 // unfiltered sorted() traps before the ForEach body ever runs (issue #802).
                 let settings = settingsModel.settings
-                ForEach(photographer.peopleTabMemberships(showingTemplates: settings.showTemplateOrganizations,
+                ForEach(photographer.peopleTabMemberships(showingStandard: settings.showStandardOrganizations,
+                                                          showingTemplates: settings.showTemplateOrganizations,
                                                           showingOutOfScope: settings.showOutOfScopeOrganizations)
                             .sorted(),
                         id: \.id) { membership in

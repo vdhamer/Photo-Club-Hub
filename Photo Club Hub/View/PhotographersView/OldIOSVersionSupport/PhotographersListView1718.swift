@@ -33,6 +33,8 @@ struct PhotographersListView1718: View {
     @State private var wkWebView = WKWebView()
 
     @ObservedObject var model = SettingsViewModel.shared
+    @FetchRequest(sortDescriptors: [], animation: .default)
+    private var photographers: FetchedResults<Photographer> // for the footnote's expertise counts (#912)
     private var navigationTitle = String(localized: "People",
                                          table: "PhotoClubHub.SwiftUI",
                                          comment: "Title of page with list of photographers")
@@ -74,10 +76,12 @@ struct PhotographersListView1718: View {
                 Text("Photographers_Caption_4",
                      tableName: "PhotoClubHub.SwiftUI",
                      comment: "Shown in gray at the bottom of the Photographers page (3/4).")
-                ForEach(Expertise.getAll(context: viewContext)
-                    .filter { !$0.id.contains("expertise") }  // Block "Too many expertises" entry
-                    .sorted(by: sortExpertisesLocalized),
-                        id: \.self) { expertise in
+                let expertiseCounts = peopleTabExpertiseCounts // once per body, not once per row
+                // Only tags that a shown photographer has, so the rows and the totals below follow the switches (#912)
+                let shownExpertises: [Expertise] = Photographer
+                    .peopleTabFootnoteExpertises(Expertise.getAll(context: viewContext), counts: expertiseCounts)
+                    .sorted(by: sortExpertisesLocalized)
+                ForEach(shownExpertises, id: \.self) { expertise in
                     // Values are computed before the HStack: inline, the row was a single expression
                     // that the type-checker could no longer solve in reasonable time once Expertise
                     // and PhotographerExpertise moved to another module. Each Text() keeps the same
@@ -86,8 +90,7 @@ struct PhotographersListView1718: View {
                                               \(getIconString(isSupported: expertise.isSupported)) \
                                               \(expertise.selectedLocalizedExpertise().name)
                                               """
-                    let assignedCount: Int = PhotographerExpertise.count(context: viewContext,
-                                                                         expertiseID: expertise.id)
+                    let assignedCount: Int = expertiseCounts[expertise.id] ?? 0
                     let assignedLabel: String = assignedCount.description + "x"
                     let temporaryMark: String = expertise.isSupported ? "" : temporary
                     HStack {
@@ -100,11 +103,9 @@ struct PhotographersListView1718: View {
                 // the filter closure sat inside string interpolation, which the type-checker could no
                 // longer solve once Expertise moved to another module. The interpolated literals are
                 // unchanged, so the .strings keys and localization behavior are the same.
-                let totalCount: Int = Expertise.count(context: viewContext)
-                let supportedCount: Int = Expertise.getAll(context: viewContext)
-                    .filter { keyword in keyword.isSupported }.count
-                let temporaryCount: Int = totalCount - supportedCount
-                let assignmentCount: Int = PhotographerExpertise.count(context: viewContext)
+                let totalCount: Int = shownExpertises.count
+                let temporaryCount: Int = shownExpertises.filter { !$0.isSupported }.count
+                let assignmentCount: Int = shownExpertises.reduce(0) { $0 + expertiseCounts[$1.id, default: 0] }
                 Text("There are \(totalCount) expertise tags.",
                      tableName: "PhotoClubHub.SwiftUI",
                      comment: "Expertise statistics in footnote #4 of Photographers screen")
@@ -164,6 +165,15 @@ struct PhotographersListView1718: View {
             }
         }
         .disableAutocorrection(true)
+    }
+
+    /// Per `Expertise.id`, how many photographers the People tab shows with that expertise (#912).
+    private var peopleTabExpertiseCounts: [String: Int] {
+        let settings = model.settings
+        return Photographer.peopleTabExpertiseCounts(photographers,
+                                                     showingStandard: settings.showStandardOrganizations,
+                                                     showingTemplates: settings.showTemplateOrganizations,
+                                                     showingOutOfScope: settings.showOutOfScopeOrganizations)
     }
 
     private func sortExpertisesLocalized(lhs: Expertise, rhs: Expertise) -> Bool {

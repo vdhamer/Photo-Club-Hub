@@ -74,10 +74,11 @@ struct SettingsViewOrganizationsSection: View {
                        isOn: $settings.showMuseums.animation())
             }
 
-            // The four toggles below determine which organizations are shown on the Maps tab. The section is named
-            // after the concept, "Organizations", not after a tab, so their labels don't name the tabs they apply to.
-            // The toggles are hidden if clubs and museums are both off. Their values then still
-            // apply to the Clubs tab, which ignores those two toggles, but can't be changed until one is back on.
+            // The four toggles below determine which organizations are shown on the Maps and Clubs tabs. The People
+            // tab follows three of them, all but the inactive toggle (#915). The section is named after the concept,
+            // "Organizations", not after a tab, so their labels don't name the tabs they apply to.
+            // The toggles are hidden if clubs and museums are both off. Their values then still apply to the Clubs
+            // and People tabs, which ignore those two toggles, but can't be changed until one is back on.
             // They stay visible while all four are off, so that they can be switched back on (#900, #914).
 
             // Topmost organization status toggle. Is similar to "Show current members" member toggles.
@@ -85,7 +86,8 @@ struct SettingsViewOrganizationsSection: View {
             // organization toggles (inactive, template, out-of-scope). So each toggle is about hiding/unhiding
             // a set of organizations. The standard set overlaps with none of the others by design, but the others can
             // overlap: "Template Club That Stopped" is both inactive and template, and shows while either toggle is on.
-            // Likewise the Outlaws, both template and out of scope.
+            // Likewise the Outlaws, both template and out of scope. On the People tab, stopped organizations count as
+            // standard ones, so this toggle also hides their members there (#915).
             if settings.couldShowOrganizationTypes {
                 HStack(spacing: SettingsView.iconSpacing) { // Show standard organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // as a standard one on the maps
@@ -99,7 +101,9 @@ struct SettingsViewOrganizationsSection: View {
                 }
             }
 
-            // Organizations that stopped, or may have stopped (#891, #892).
+            // Organizations that stopped, or may have stopped (#891, #892). The only one of the four toggles that
+            // doesn't apply to the People tab: a photographer's row already lists former memberships, so a club that
+            // stopped belongs there too (#915).
             if settings.couldShowOrganizationTypes {
                 HStack(spacing: SettingsView.iconSpacing) { // Show inactive organizations
                     markerIcon(organizationType: settings.showClubs ? .club : .museum, // the ghost it brings back
