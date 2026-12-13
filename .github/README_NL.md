@@ -964,7 +964,7 @@ Hier is een voorbeeld van het formaat van een `Level 2`-lijst voor een fotoclub.
     - `birthday` mag de volledige geboortedatum zijn, maar momenteel worden alleen de maand en de dag in de gebruikersinterface getoond. Je kunt dus een fictief jaar (zoals `9999`) opgeven als dat de voorkeur heeft.
     - `website` is een persoonlijke, fotografiegerelateerde website. Als de website-URL beschikbaar is, biedt de app er een link naartoe.
     - `photographerImage` is een afbeelding van de fotograaf zelf. De app toont ofwel deze foto van de fotograaf, ofwel een uitgelicht beeld gemaakt door de fotograaf, afhankelijk van de huidige Instellingen.
-    - `featuredImage` is een URL naar één afbeelding die naast de naam van het lid kan worden getoond. Deze is zichtbaar in de `Clubs`-tab en de `Personen`-tab.
+    - `featuredImage` is een URL naar één afbeelding die naast de naam van het lid kan worden getoond. Deze is zichtbaar in de `Clubs`-tab en de `Personen`-tab. Kies bij voorkeur een beeld dat bij deze club hoort, zeker als de fotograaf lid is (geweest) van meerdere clubs.
     - `level3URL` is een URL naar een bestand met de geselecteerde portfoliobeelden die dit lid heeft gemaakt in de context van een bepaalde fotoclub.
     - `membershipStartDate` is de datum waarop het lid bij de club kwam.
     - `membershipEndDate` is de datum waarop het lid de club verliet. Voor een huidig lid kan deze datum het best worden weggelaten.
