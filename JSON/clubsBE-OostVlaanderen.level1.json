@@ -19,7 +19,6 @@
             },
             "optional": {
                 "website": "https://fragma13.be",
-                "level2URL": "https://www.example.com/fragma13.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -45,7 +44,6 @@
             },
             "optional": {
                 "website": "https://www.fotogroep-meetjesland.be",
-                "level2URL": "https://www.example.com/fgMeetjesland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -71,7 +69,6 @@
             },
             "optional": {
                 "website": "https://evergemdigi.cultuursmakers.be",
-                "level2URL": "https://www.example.com/evergemDigi.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -98,7 +95,6 @@
             "optional": {
                 "website": "https://koninklijkefotoclubevergem.cultuursmakers.be",
                 "badWebsites": [ "http://www.fotoclub-evergem.be" ],
-                "level2URL": "https://www.example.com/fcEvergem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -131,7 +127,6 @@
             },
             "optional": {
                 "website": "https://marnixdetollenaere.wixsite.com/f-art",
-                "level2URL": "https://www.example.com/fArt.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -157,7 +152,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdekerngent.com",
-                "level2URL": "https://www.example.com/fcDeKern.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -183,7 +177,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubnieuwgent.be",
-                "level2URL": "https://www.example.com/fcNieuwGent.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -216,7 +209,6 @@
             },
             "optional": {
                 "website": "https://www.luxnova.be",
-                "level2URL": "https://www.example.com/fkLuxNova.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -243,7 +235,6 @@
             "optional": {
                 "website": "https://zinkae.org",
                 "badWebsites": [ "https://www.zinkae.photography" ],
-                "level2URL": "https://www.example.com/zinkae.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -281,7 +272,6 @@
             },
             "optional": {
                 "website": "https://www.focusgeraardsbergen.be",
-                "level2URL": "https://www.example.com/focusGeraardsbergen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -307,7 +297,6 @@
             },
             "optional": {
                 "website": "https://www.imago-hamme.be",
-                "level2URL": "https://www.example.com/fkImago.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -333,7 +322,6 @@
             },
             "optional": {
                 "website": "http://www.irislede.be",
-                "level2URL": "https://www.example.com/fcIrisLede.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -359,7 +347,6 @@
             },
             "optional": {
                 "website": "https://www.irismelle.be",
-                "level2URL": "https://www.example.com/fcIrisMelle.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -386,7 +373,6 @@
             "optional": {
                 "website": "https://www.facebook.com/p/Moedoka-100063069199963/",
                 "badWebsites": [ "http://www.moedoka.be" ],
-                "level2URL": "https://www.example.com/fkMoedoka.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -424,7 +410,6 @@
             },
             "optional": {
                 "website": "https://fotoflashnieuwkerkenwaas.be",
-                "level2URL": "https://www.example.com/fcFlashNieuwkerken.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -450,7 +435,6 @@
             },
             "optional": {
                 "website": "https://www.photofriends.biz",
-                "level2URL": "https://www.example.com/photoFriendsWaas.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-28",
@@ -474,7 +458,6 @@
             },
             "optional": {
                 "website": "https://fotografencollectief-appelterre.be",
-                "level2URL": "https://www.example.com/fcAppelterre.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -500,7 +483,6 @@
             },
             "optional": {
                 "website": "https://www.focusninove.be",
-                "level2URL": "https://www.example.com/fkFocusNinove.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -526,7 +508,6 @@
             },
             "optional": {
                 "website": "https://www.digifotodiamond.be/",
-                "level2URL": "https://www.example.com/Diamond.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -552,7 +533,6 @@
             },
             "optional": {
                 "website": "https://fotoclublatem.be",
-                "level2URL": "https://www.example.com/fcLatem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -578,7 +558,6 @@
             },
             "optional": {
                 "website": "http://www.fotoclub-tereken.be",
-                "level2URL": "https://www.example.com/fcTereken.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -604,7 +583,6 @@
             },
             "optional": {
                 "website": "https://www.fotovisie.be",
-                "level2URL": "https://www.example.com/fotoVisie.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -637,7 +615,6 @@
             },
             "optional": {
                 "website": "https://www.closeup-sintniklaas.be/",
-                "level2URL": "https://www.example.com/CloseUp.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -663,7 +640,6 @@
             },
             "optional": {
                 "website": "https://www.fotogroepwaasland.be",
-                "level2URL": "https://www.example.com/fgWaasland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -689,7 +665,6 @@
             },
             "optional": {
                 "website": "http://www.fotografencollectief-momentum.be",
-                "level2URL": "https://www.example.com/vtbWetteren.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -722,7 +697,6 @@
             },
             "optional": {
                 "website": "https://fodifi.be",
-                "level2URL": "https://www.example.com/fodifi.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -748,7 +722,6 @@
             },
             "optional": {
                 "website": "https://www.fodiaz.com",
-                "level2URL": "https://www.example.com/fcFodiaz.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -774,7 +747,6 @@
             },
             "optional": {
                 "website": "https://www.kvegent.be/index.php/afdelingen/foto-en-diaclub-progendis",
-                "level2URL": "https://www.example.com/fcProgendis.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -807,7 +779,6 @@
             },
             "optional": {
                 "website": "https://optika-zwijndrecht.be",
-                "level2URL": "https://www.example.com/fcOptikaZwijndrecht.level2.json",
                 "remark": [
                     {
                         "language": "EN",

@@ -19,7 +19,6 @@
             },
             "optional": {
                 "website": "https://www.fc-helios.nl",
-                "level2URL": "https://www.example.com/fcHelios.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -45,7 +44,6 @@
             },
             "optional": {
                 "website": "https://ofkc.nl",
-                "level2URL": "https://www.example.com/OFKC.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -71,7 +69,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclublingewaard.nl",
-                "level2URL": "https://www.example.com/fcLingewaard.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -120,7 +117,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotogroeparnhem.nl" ],
-                "level2URL": "https://www.example.com/fgArnhem.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -144,7 +140,6 @@
             },
             "optional": {
                 "website": "https://www.fotokringarnhem.nl",
-                "level2URL": "https://www.example.com/fkArnhem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -223,7 +218,6 @@
             },
             "optional": {
                 "website": "https://www.depositieven.nl",
-                "level2URL": "https://www.example.com/fcPositievenBeuningen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -249,7 +243,6 @@
             },
             "optional": {
                 "website": "https://shooters-fotoclub.nl",
-                "level2URL": "https://www.example.com/fcShooters.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -300,7 +293,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotoclubijsselstroom.nl" ],
-                "level2URL": "https://www.example.com/fcIJsselstroom.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -333,7 +325,6 @@
             },
             "optional": {
                 "website": "https://www.natuurmoment.eu",
-                "level2URL": "https://www.example.com/natuurmoment.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -359,7 +350,6 @@
             },
             "optional": {
                 "website": "https://fotoclub-veluwezoom.nl",
-                "level2URL": "https://www.example.com/fcVeluwezoom.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -385,7 +375,6 @@
             },
             "optional": {
                 "website": "https://www.fodo.nl",
-                "level2URL": "https://www.example.com/fcDoesburg.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -411,7 +400,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdeoudeijssel.nl",
-                "level2URL": "https://www.example.com/fcOudeIJssel.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -440,7 +428,6 @@
             },
             "optional": {
                 "website": "https://www.contrast-fotoclub.nl",
-                "level2URL": "https://www.example.com/fcContrast.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -469,7 +456,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubduiven.nl",
-                "level2URL": "https://www.example.com/fkDuiven.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -495,7 +481,6 @@
             },
             "optional": {
                 "website": "https://fc-objectief.nl",
-                "level2URL": "https://www.example.com/fcObjectiefEde.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -523,7 +508,6 @@
                 "longitude": 5.6849
             },
             "optional": {
-                "level2URL": "https://www.example.com/fgAndersEde.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -547,7 +531,6 @@
             },
             "optional": {
                 "website": "https://www.ivn.nl/afdeling/ede/werkgroep-fotografie/",
-                "level2URL": "https://www.example.com/fwgIVNEde.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -573,7 +556,6 @@
             },
             "optional": {
                 "website": "https://www.focel.nl",
-                "level2URL": "https://www.example.com/fcFocel.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -601,7 +583,6 @@
                 "longitude": 5.85614
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcMeinerswijk.level2.json"
             }
         },
 
@@ -617,7 +598,6 @@
             },
             "optional": {
                 "website": "https://fotoclubdetrefkuul.nl/wp/",
-                "level2URL": "https://www.example.com/fcTrefkuul.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -646,7 +626,6 @@
             },
             "optional": {
                 "website": "https://bgrivierenland.nl",
-                "level2URL": "https://www.example.com/bgRivierenland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -673,7 +652,6 @@
             "optional": {
                 "website": "https://www.fotogroepgendringen.nl",
                 "badWebsites": [ "https://fotogroepgendringen.magix.net" ],
-                "level2URL": "https://www.example.com/fgGendringen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -705,7 +683,6 @@
                 "longitude": 5.7546
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcHeteren.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -728,8 +705,7 @@
                 "longitude": 5.92750
             },
             "optional": {
-                "website": "https://zilvercam.nl",
-                "level2URL": "https://www.example.com/fcZilvercam.level2.json"
+                "website": "https://zilvercam.nl"
             }
         },
 
@@ -745,7 +721,6 @@
             },
             "optional": {
                 "website": "https://fclichtenvoorde.nl",
-                "level2URL": "https://www.example.com/fcLichtenvoorde.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -771,7 +746,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclub-reflectie-lienden.nl",
-                "level2URL": "https://www.example.com/fcReflectieLienden.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -797,7 +771,6 @@
             },
             "optional": {
                 "website": "https://oogenoptiek.nl",
-                "level2URL": "https://www.example.com/fcOogOptiek.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -828,7 +801,6 @@
                 "badWebsites": [
                     "https://fotoclubdebetuwe.nl"
                 ],
-                "level2URL": "https://www.example.com/fcBetuwe.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -852,7 +824,6 @@
             },
             "optional": {
                 "website": "https://zelfontspanners.nl",
-                "level2URL": "https://www.example.com/fcZelfontspanners.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -903,7 +874,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubnijmegen.nl",
-                "level2URL": "https://www.example.com/fcNijmegen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -932,7 +902,6 @@
             },
             "optional": {
                 "website": "https://www.novio-lumina.nl",
-                "level2URL": "https://www.example.com/fcNovioLumina.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -957,7 +926,6 @@
                 "longitude": 5.84353
             },
             "optional": {
-                "level2URL": "https://www.example.com/fgNijmegenNoord.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -983,7 +951,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotokringmeerlicht.nl" ],
-                "level2URL": "https://www.example.com/fkMeerLicht.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -1007,7 +974,6 @@
             },
             "optional": {
                 "website": "https://vnf-nijmegen.nl",
-                "level2URL": "https://www.example.com/vnfNijmegen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1033,7 +999,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotoclubochten.nl" ],
-                "level2URL": "https://www.example.com/fcOchten.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1066,7 +1031,6 @@
             },
             "optional": {
                 "website": "https://cameracluboosterbeek.nl",
-                "level2URL": "https://www.example.com/ccOosterbeek.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1095,7 +1059,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotoclubluckyshototterlo.nl" ],
-                "level2URL": "https://www.example.com/fcLuckyShot.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1128,7 +1091,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdepositieven.nl",
-                "level2URL": "https://www.example.com/fcPositieven.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1154,7 +1116,6 @@
             },
             "optional": {
                 "website": "https://passewaaij.nl/activiteiten/fotoclub-passewaaij/",
-                "level2URL": "https://www.example.com/fcPassewaaij.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1180,7 +1141,6 @@
             },
             "optional": {
                 "website": "https://www.fkog.net",
-                "level2URL": "https://www.example.com/fkOostGelre.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1209,7 +1169,6 @@
                     "https://fotoclubvelp.nl",
                     "https://fotoclubvelp.com"
                 ],
-                "level2URL": "https://www.example.com/fcVelp.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -1233,7 +1192,6 @@
             },
             "optional": {
                 "website": "https://www.geldersenatuurfotografie.nl/",
-                "level2URL": "https://www.example.com/GNF.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1259,7 +1217,6 @@
             },
             "optional": {
                 "website": "https://www.cameraclubwageningen.nl",
-                "level2URL": "https://www.example.com/ccWageningen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1288,7 +1245,6 @@
             },
             "optional": {
                 "website": "https://fotoclubwijchen.nl",
-                "level2URL": "https://www.example.com/fcWijchen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1314,7 +1270,6 @@
             },
             "optional": {
                 "website": "https://www.creashot.nl",
-                "level2URL": "https://www.example.com/fcCreashot.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1343,7 +1298,6 @@
             },
             "optional": {
                 "website": "http://www.fotoclubwinterswijk.nl",
-                "level2URL": "https://www.example.com/fcWinterswijk.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1369,7 +1323,6 @@
             },
             "optional": {
                 "website": "https://www.natuurfotorivierenland.nl",
-                "level2URL": "https://www.example.com/nfRivierenland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1395,7 +1348,6 @@
             },
             "optional": {
                 "website": "https://fotokringdeliemers.nl",
-                "level2URL": "https://www.example.com/fkLiemers.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1423,7 +1375,6 @@
                 "longitude": 6.34901
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcBlik.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -1447,7 +1398,6 @@
             },
             "optional": {
                 "website": "https://www.zoom-in.nl",
-                "level2URL": "https://www.example.com/fcZoomIn.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -1473,7 +1423,6 @@
             },
             "optional": {
                 "website": "https://dezutphense.nl",
-                "level2URL": "https://www.example.com/fcZutphense.level2.json",
                 "remark": [
                     {
                         "language": "EN",

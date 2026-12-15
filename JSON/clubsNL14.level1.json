@@ -19,7 +19,6 @@
             },
             "optional": {
                 "website": "https://www.fotogroepgoes.nl/",
-                "level2URL": "https://www.example.com/fgGoes.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -45,7 +44,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubaxel.nl/",
-                "level2URL": "https://www.example.com/fcAxel.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -71,7 +69,6 @@
             },
             "optional": {
                 "website": "https://www.difo-goes.nl/",
-                "level2URL": "https://www.example.com/fcDifoGoes.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -97,7 +94,6 @@
             },
             "optional": {
                 "website": "https://fotoclub-noord-beveland.nl/",
-                "level2URL": "https://www.example.com/fcNoordBeveland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -123,7 +119,6 @@
             },
             "optional": {
                 "website": "https://fotoclubvalkenisse.jouwweb.nl/",
-                "level2URL": "https://www.example.com/fcValkenisse.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -174,7 +169,6 @@
             },
             "optional": {
                 "website": "https://www.fcdd.club/",
-                "level2URL": "https://www.example.com/fcDraadontspanner.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -200,7 +194,6 @@
             },
             "optional": {
                 "website": "https://www.fotho.nl/",
-                "level2URL": "https://www.example.com/FoTho.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -226,7 +219,6 @@
             },
             "optional": {
                 "website": "https://www.fotogroepschouwen-duiveland.nl/",
-                "level2URL": "https://www.example.com/fgSchouwenDuiveland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -252,7 +244,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://sassefotokring.nl/" ],
-                "level2URL": "https://www.example.com/fkSasse.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -285,7 +276,6 @@
             },
             "optional": {
                 "website": "https://fotoclubbreskens.nl/",
-                "level2URL": "https://www.example.com/fcBreskens.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -311,7 +301,6 @@
             },
             "optional": {
                 "website": "https://www.fotobrandpunt.nl/",
-                "level2URL": "https://www.example.com/fcBrandpunt.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -337,7 +326,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdow.nl/",
-                "level2URL": "https://www.example.com/fcDow.level2.json",
                 "remark": [
                     {
                         "language": "EN",

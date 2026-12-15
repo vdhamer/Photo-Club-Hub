@@ -19,7 +19,6 @@
             },
             "optional": {
                 "website": "https://www.facebook.com/FotogroepEninver73/",
-                "level2URL": "https://www.example.com/fgEninver73.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -43,7 +42,6 @@
             },
             "optional": {
                 "website": "https://www.fotogroepschelfhorst.nl/",
-                "level2URL": "https://www.example.com/fgSchelfhorst.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -97,7 +95,6 @@
             },
             "optional": {
                 "website": "http://www.fotogroepboekelo.nl/",
-                "level2URL": "https://www.example.com/fgBoekelo.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -126,7 +123,6 @@
             },
             "optional": {
                 "website": "http://www.fotoclub-borne.nl/",
-                "level2URL": "https://www.example.com/fcBorne.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -180,7 +176,6 @@
             },
             "optional": {
                 "website": "https://fotoclub-bruggert.weebly.com",
-                "level2URL": "https://www.example.com/fcBruggert.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -206,7 +201,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdezoeker.nl/",
-                "level2URL": "https://www.example.com/fcDeZoeker.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -235,7 +229,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclub-twente.nl/",
-                "level2URL": "https://www.example.com/fcTwente.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -264,7 +257,6 @@
             },
             "optional": {
                 "website": "https://fotogroephaaksbergen.nl/",
-                "level2URL": "https://www.example.com/fgHaaksbergen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -293,7 +285,6 @@
             },
             "optional": {
                 "website": "https://fotoclubberkelland.nl",
-                "level2URL": "https://www.example.com/fcBerkelland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -321,7 +312,6 @@
                 "longitude": 6.79240
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcHolec.level2.json",
                 "nlSpecific": {
                     "fotobondNumber": 516
                 }
@@ -340,7 +330,6 @@
             },
             "optional": {
                 "website": "https://hafv.nl/",
-                "level2URL": "https://www.example.com/HAFV.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -369,7 +358,6 @@
             },
             "optional": {
                 "website": "https://www.natuurfocus.org",
-                "level2URL": "https://www.example.com/nfFocus.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -395,7 +383,6 @@
             },
             "optional": {
                 "website": "https://dinkelshoot.nl",
-                "level2URL": "https://www.example.com/fcDinkelshoot.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -421,7 +408,6 @@
             },
             "optional": {
                 "website": "https://www.fcoldenzaal.nl/",
-                "level2URL": "https://www.example.com/fcOldenzaal.level2.json",
                 "remark": [
                     {
                         "language": "EN",

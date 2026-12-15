@@ -69,7 +69,6 @@
             },
             "optional": {
                 "website": "https://www.nfo-hhw.nl",
-                "level2URL": "https://www.example.com/nfObjectief.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -95,7 +94,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdenhelder.nl/",
-                "level2URL": "https://www.example.com/fcDenHelder.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -143,7 +141,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubheerhugowaard.nl/",
-                "level2URL": "https://www.example.com/fcHeerhugowaard.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -172,7 +169,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubheiloo.nl/",
-                "level2URL": "https://www.example.com/fcHeiloo.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -200,7 +196,6 @@
                 "longitude": 4.71251
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcSportbeeld.level2.json",
                 "nlSpecific": {
                     "fotobondNumber": 825
                 }
@@ -219,7 +214,6 @@
             },
             "optional": {
                 "website": "https://fotovriendenwestfriesland.nl/",
-                "level2URL": "https://www.example.com/fvWestFriesland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -248,7 +242,6 @@
             },
             "optional": {
                 "website": "https://www.fotowerkgroephoorn.nl/",
-                "level2URL": "https://www.example.com/fwgHoorn.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -299,7 +292,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclub-fotomorgana.nl/",
-                "level2URL": "https://www.example.com/fcFotomorgana.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -352,7 +344,6 @@
                 "longitude": 4.9933
             },
             "optional": {
-                "level2URL": "https://www.example.com/ZesFotografen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -378,7 +369,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubschagen.nl/",
-                "level2URL": "https://www.example.com/afvSchagen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -430,7 +420,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubhetderdeoog.nl/",
-                "level2URL": "https://www.example.com/fcDerdeOog.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -458,7 +447,6 @@
                 "longitude": 5.02287
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcSluiterWW.level2.json",
                 "remark": [
                     {
                         "language": "EN",

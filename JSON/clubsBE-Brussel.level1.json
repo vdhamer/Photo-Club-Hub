@@ -18,7 +18,6 @@
                 "longitude": 4.42732
             },
             "optional": {
-                "level2URL": "https://www.example.com/clickOderghem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -51,7 +50,6 @@
             },
             "optional": {
                 "badWebsites": [ "https://www.fotoclubbrussel.be", "https://www.fotoclubbrussel.com" ],
-                "level2URL": "https://www.example.com/fcBrussel.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -75,7 +73,6 @@
             },
             "optional": {
                 "website": "https://www.bop.brussels/metaforo-foto-atelier-fotoclub",
-                "level2URL": "https://www.example.com/fcMetaforo.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -107,7 +104,6 @@
                 "longitude": 4.37833
             },
             "optional": {
-                "level2URL": "https://www.example.com/pcEurope.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -140,7 +136,6 @@
             },
             "optional": {
                 "website": "https://www.perfectganshoren.com",
-                "level2URL": "https://www.example.com/perfectGanshoren.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -166,7 +161,6 @@
             },
             "optional": {
                 "website": "http://www.brusselsmiroir.be",
-                "level2URL": "https://www.example.com/brusselsMiroir.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -199,7 +193,6 @@
             },
             "optional": {
                 "website": "https://www.photoclubgerminal.brussels",
-                "level2URL": "https://www.example.com/rpcGerminal.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -224,7 +217,6 @@
                 "longitude": 4.33931
             },
             "optional": {
-                "level2URL": "https://www.example.com/cmBrusselFotoclub.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -257,7 +249,6 @@
                 "longitude": 4.35969
             },
             "optional": {
-                "level2URL": "https://www.example.com/arteViii.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -290,7 +281,6 @@
             },
             "optional": {
                 "website": "https://www.facebook.com/twfotoclub/",
-                "level2URL": "https://www.example.com/twFotoclub.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -323,7 +313,6 @@
             },
             "optional": {
                 "website": "https://www.cpastealix.com",
-                "level2URL": "https://www.example.com/cpaSainteAlix.level2.json",
                 "remark": [
                     {
                         "language": "EN",

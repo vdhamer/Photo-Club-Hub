@@ -21,7 +21,6 @@
                 "badWebsites": [
                     "http://www.fotoclubapeldoorn.nl"
                 ],
-                "level2URL": "https://www.example.com/fcDigiDia.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -44,7 +43,6 @@
                 "longitude": 5.96405
             },
             "optional": {
-                "level2URL": "https://www.example.com/fcLucide.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -68,7 +66,6 @@
             },
             "optional": {
                 "website": "https://fotocollectiefdesalon.nl/",
-                "level2URL": "https://www.example.com/Salon.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -97,7 +94,6 @@
             },
             "optional": {
                 "website": "https://develuwe.net",
-                "level2URL": "https://www.example.com/afvDeVeluwe.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -123,7 +119,6 @@
             },
             "optional": {
                 "website": "https://deventerfotokring.nl/",
-                "level2URL": "https://www.example.com/DFK.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -200,7 +195,6 @@
             },
             "optional": {
                 "website": "https://fotoclub-epe.nl/",
-                "level2URL": "https://www.example.com/fcEpe.level2.json",
                 "nlSpecific": {
                     "fotobondNumber": 419
                 }
@@ -219,7 +213,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubpositief.nl",
-                "level2URL": "https://www.example.com/fcPositief.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -245,7 +238,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdesprengen.nl/",
-                "level2URL": "https://www.example.com/fcSprengen.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -274,7 +266,6 @@
             },
             "optional": {
                 "website": "https://fotoclubheino.nl/",
-                "level2URL": "https://www.example.com/fcHeino.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -300,7 +291,6 @@
             },
             "optional": {
                 "website": "https://vnf-nwoverijssel.nl",
-                "level2URL": "https://www.example.com/vnfNWOverijssel.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -326,7 +316,6 @@
             },
             "optional": {
                 "website": "https://fotoclubnunspeet.nl/",
-                "level2URL": "https://www.example.com/fcNunspeet.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -352,7 +341,6 @@
             },
             "optional": {
                 "website": "https://fotoclubsalland.nl/",
-                "level2URL": "https://www.example.com/fcSalland.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -380,7 +368,6 @@
                 "badWebsites": [
                     "https://fotocollectieftwello.nl"
                 ],
-                "level2URL": "https://www.example.com/fcTwello.level2.json",
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -427,7 +414,6 @@
             },
             "optional": {
                 "website": "https://vnf-apeldoorn.nl",
-                "level2URL": "https://www.example.com/vnfApeldoorn.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -476,7 +462,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubzwolle.nl/",
-                "level2URL": "https://www.example.com/fcZwolle.level2.json",
                 "remark": [
                     {
                         "language": "EN",

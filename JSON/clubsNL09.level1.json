@@ -181,7 +181,6 @@
             },
             "optional": {
                 "website": "https://fotoclubcastricum.nl/",
-                "level2URL": "https://www.example.com/fcCastricum.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -210,7 +209,6 @@
             },
             "optional": {
                 "website": "https://fotokringpolderlicht.nl/",
-                "level2URL": "https://www.example.com/fkPolderlicht.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -264,7 +262,6 @@
             },
             "optional": {
                 "website": "https://fotogroephaarlem.nl/",
-                "level2URL": "https://www.example.com/fgHaarlem.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -315,7 +312,6 @@
             },
             "optional": {
                 "website": "http://fotokringheemskerk.nl/",
-                "level2URL": "https://www.example.com/fkHeemskerk.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -344,7 +340,6 @@
             },
             "optional": {
                 "website": "https://afv-objectief.nl",
-                "level2URL": "https://www.example.com/afvObjectief.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -373,7 +368,6 @@
             },
             "optional": {
                 "website": "https://www.fc-positief.nl/",
-                "level2URL": "https://www.example.com/fcPositiefNV.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -402,7 +396,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubuitgeest.nl/",
-                "level2URL": "https://www.example.com/fcUitgeest.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -431,7 +424,6 @@
             },
             "optional": {
                 "website": "https://www.fotokringuithoorn.nl/",
-                "level2URL": "https://www.example.com/fkUithoorn.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -460,7 +452,6 @@
             },
             "optional": {
                 "website": "https://www.fotoclubdesluiter.nl/",
-                "level2URL": "https://www.example.com/fcSluiter.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -486,7 +477,6 @@
             },
             "optional": {
                 "website": "https://fotogroepspectrum.nl/",
-                "level2URL": "https://www.example.com/fgSpectrum.level2.json",
                 "remark": [
                     {
                         "language": "EN",
@@ -512,7 +502,6 @@
             },
             "optional": {
                 "website": "https://fotokringzandvoort.com/",
-                "level2URL": "https://www.example.com/fkZandvoort.level2.json",
                 "remark": [
                     {
                         "language": "EN",
