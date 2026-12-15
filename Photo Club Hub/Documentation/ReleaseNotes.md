@@ -1,8 +1,21 @@
-### 3.0.6 (GitHub commit ???????, build 4671) ??-12-2026
+### 3.0.6 (GitHub commit ???????, build 4672) ??-??-2026
 
-KNOWN ISSUES IN 3.0.5, PLANNED FOR 3.0.6
+This build is meant for the App Store. It includes everything listed under build 4671 below, which went to TestFlight only.
 
-- **The app can stop responding while data is loading.** If you unlock a map, or search on the Maps tab, while the data is still loading, the app can stop responding for a minute or longer. It recovers by itself once the data has loaded. ([#906](https://github.com/vdhamer/Photo-Club-Hub/issues/906), [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901))
+<details>
+<summary><b>STRUCTURAL</b>: to be built with Data 3.12.0</summary>
+
+* Keeps build 4671's reset key, `dataResetPending306b4671`: the data reloads once when updating from 3.0.5, and not again when updating from build 4671.
+
+- Tested with Xcode 27.3 (27C47) and iOS 27.3 (24C64)
+
+- Removed example.com based Level2URL addresses from all JSON files.
+
+</details>
+
+---------------------------------------------------------------------------
+
+### 3.0.6 (GitHub commit 54caad5c, build 4671) 13-12-2026 - prerelease version only
 
 USER-FACING CHANGES
 
@@ -17,6 +30,10 @@ USER-FACING CHANGES
 - **Expertise counts match the People tab.** The list of expertises at the bottom of the People tab now counts only the photographers the tab shows, so the counts follow the same toggles. It lists only the expertises those photographers have, and the totals below the list count only those. ([#912](https://github.com/vdhamer/Photo-Club-Hub/issues/912))
 
 - **A one-time reload after updating.** The first time you open the app after updating, it takes a little longer: it reloads all its data once. Four Dutch clubs now spell out "AFV" in their name as "Algemene Foto Vereniging": De Pollen (Warffum), Objectief (Hoofddorp), Blerick and het Motief (Landgraaf). Without the reload, each of them would appear twice.
+
+USER-FACING BUG FIXES
+
+- **The app keeps responding while data is loading.** If you unlocked a map, or searched on the Maps tab, while the data was still loading, the app could stop responding for a minute or longer. ([#906](https://github.com/vdhamer/Photo-Club-Hub/issues/906), [#901](https://github.com/vdhamer/Photo-Club-Hub/issues/901))
 
 <details>
 <summary><b>STRUCTURAL</b>: built with Data 3.11.3</summary>
