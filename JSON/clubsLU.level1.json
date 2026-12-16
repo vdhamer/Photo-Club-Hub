@@ -1,0 +1,983 @@
+{
+    "level1Header": {
+        "level1URL": "https://raw.githubusercontent.com/vdhamer/Photo-Club-Hub/refs/heads/main/JSON/clubsLU.level1.json",
+        "level1URLIncludes": [ ],
+        "maintainerEmail": "vdhamer@msn.com"
+    },
+
+    "clubs": [
+
+        {
+            "idPlus": {
+                "town": "Clervaux",
+                "fullName": "Camera on t'Our",
+                "nickName": "cameraOnTOur"
+            },
+            "coordinates": {
+                "latitude": 50.05479,
+                "longitude": 6.02755
+            },
+            "optional": {
+                "website": "https://www.facebook.com/FotoclubCameraontOur",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its 100 Hands project made a portrait of Clervaux without faces, from photos of residents' and visitors' hands."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Het project 100 Hands maakte een portret van Clervaux zonder gezichten, uit foto's van handen van bewoners en bezoekers."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Colmar-Berg",
+                "fullName": "Goodyear Photo-Ciné Club Colmar-Berg",
+                "nickName": "pcGoodyear"
+            },
+            "coordinates": {
+                "latitude": 49.81177,
+                "longitude": 6.09637
+            },
+            "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Photo and cine club, probably started for staff of the Goodyear tire plant in Colmar-Berg."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Foto- en filmclub, vermoedelijk begonnen voor personeel van de Goodyear-bandenfabriek in Colmar-Berg."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Diekirch",
+                "fullName": "Dikricher Photo-Club",
+                "nickName": "pcDiekirch"
+            },
+            "coordinates": {
+                "latitude": 49.86909,
+                "longitude": 6.16005
+            },
+            "optional": {
+                "website": "https://www.dpc.lu/dpc2/",
+                "maintainerEmail": "cblum@pt.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Differdange",
+                "fullName": "Photo-Club Déifferdeng",
+                "nickName": "pcDeifferdeng"
+            },
+            "coordinates": {
+                "latitude": 49.52784,
+                "longitude": 5.89115
+            },
+            "optional": {
+                "website": "https://pcd.lu/",
+                "maintainerEmail": "orga@pcd.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Dudelange",
+                "fullName": "Fotoclub Diddeleng",
+                "nickName": "fcDiddeleng"
+            },
+            "coordinates": {
+                "latitude": 49.47229,
+                "longitude": 6.08102
+            },
+            "optional": {
+                "website": "https://www.fcd.lu/",
+                "maintainerEmail": "fotoclubdudelange@gmail.com",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1904, it is the oldest photo club in Luxembourg."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De oudste fotoclub van Luxemburg (opgericht in 1904)."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Esch-sur-Alzette",
+                "fullName": "Photo-Club Esch",
+                "nickName": "pcEsch"
+            },
+            "coordinates": {
+                "latitude": 49.49261,
+                "longitude": 5.97616
+            },
+            "optional": {
+                "website": "https://www.pce.lu/",
+                "maintainerEmail": "info@pce.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Mostly Luxembourgish is spoken, then French, English and German; everyone is welcome."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Er wordt vooral Luxemburgs gesproken, daarnaast Frans, Engels en Duits; iedereen is welkom."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Ettelbruck",
+                "fullName": "Photo-Club d'Ettelbruck",
+                "nickName": "pcEttelbruck"
+            },
+            "coordinates": {
+                "latitude": 49.84717,
+                "longitude": 6.09892
+            },
+            "optional": {
+                "website": "https://pc-e.lu/",
+                "maintainerEmail": "info@pc-e.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1937."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1937."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Grevenmacher",
+                "fullName": "Photo-Club Flash Grevenmacher",
+                "nickName": "pcFlash"
+            },
+            "coordinates": {
+                "latitude": 49.68046,
+                "longitude": 6.44600
+            },
+            "optional": {
+                "website": "https://www.fotoclubflash.lu/",
+                "maintainerEmail": "flashgrevenmacher@gmail.com",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1976; in 2026 it hosted the national photo salon of the federation FLPA."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1976; in 2026 was de club gastheer van het nationale fotosalon van de federatie FLPA."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Käerjeng",
+                "fullName": "Fotosfrënn Käerjeng",
+                "nickName": "ffKaerjeng"
+            },
+            "coordinates": {
+                "latitude": 49.57612,
+                "longitude": 5.91043
+            },
+            "optional": {
+                "website": "https://fotosfrenn-kaerjeng.eu/",
+                "maintainerEmail": "fotosfrennkaerjeng@icloud.com",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Runs its own photo competition, the Käerjenger Fotosconcours."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Organiseert een eigen fotowedstrijd, de Käerjenger Fotosconcours."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Kehlen",
+                "fullName": "Fotoforum Luxembourg",
+                "nickName": "fotoforumLuxembourg"
+            },
+            "coordinates": {
+                "latitude": 49.66740,
+                "longitude": 6.03432
+            },
+            "optional": {
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The Luxembourg chamber of commerce lists this asbl (RCS F292) as dissolved. Recorded so that it is recognized if it turns up again.",
+                        "status": "inactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Kockelscheuer",
+                "fullName": "Lëtzebuerger Naturfoto-Frënn",
+                "nickName": "lnfKockelscheuer"
+            },
+            "coordinates": {
+                "latitude": 49.56252,
+                "longitude": 6.10795
+            },
+            "optional": {
+                "website": "https://lnf.lu/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A club for nature photography; its meetings are held in Luxembourgish."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een club voor natuurfotografie; de bijeenkomsten zijn in het Luxemburgs."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Koerich",
+                "fullName": "Photo-Club Käerch",
+                "nickName": "pcKaerch"
+            },
+            "coordinates": {
+                "latitude": 49.66954,
+                "longitude": 5.95045
+            },
+            "optional": {
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "Registered as an asbl in 2013. The newest sign of activity found on 16 Dec 2026 is a town event it co-organized in March 2019, and it is no longer on the town's list of associations. Assumed stopped.",
+                        "status": "possiblyInactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Larochette",
+                "fullName": "Fielser Foto-Frënn",
+                "nickName": "ffFiels"
+            },
+            "coordinates": {
+                "latitude": 49.78366,
+                "longitude": 6.21966
+            },
+            "optional": {
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "A photo club asbl that the Luxembourg company register (RCS F11596) lists as dissolved on 26 April 2022. Recorded so that it is recognized if it turns up again.",
+                        "status": "inactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Camera Luxembourg",
+                "nickName": "cameraLuxembourg"
+            },
+            "coordinates": {
+                "latitude": 49.62073,
+                "longitude": 6.12263
+            },
+            "optional": {
+                "website": "https://www.cameralux.lu/",
+                "maintainerEmail": "contact@cameralux.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Club Photo CIEL",
+                "nickName": "cpCiel"
+            },
+            "coordinates": {
+                "latitude": 49.60516,
+                "longitude": 6.13082
+            },
+            "optional": {
+                "website": "https://www.ciel.lu/",
+                "maintainerEmail": "info@ciel.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Photo club of the European institutions in Luxembourg; it runs photo courses in English and French."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Fotoclub van de Europese instellingen in Luxemburg; geeft fotocursussen in het Engels en het Frans."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Film, Bastel a Fotofrenn Letzebuerg",
+                "nickName": "fbfLetzebuerg"
+            },
+            "coordinates": {
+                "latitude": 49.61134,
+                "longitude": 6.12964
+            },
+            "optional": {
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "An asbl for film, crafts and photography that the Luxembourg company register (RCS F1425) lists as dissolved on 28 November 2019. Recorded so that it is recognized if it turns up again.",
+                        "status": "inactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Jeune Camera Bonnevoie",
+                "nickName": "jcBonnevoie"
+            },
+            "coordinates": {
+                "latitude": 49.59501,
+                "longitude": 6.14376
+            },
+            "optional": {
+                "website": "https://jeunecamera.lu/",
+                "maintainerEmail": "photohijo@pt.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1967 in Bonnevoie, a district of Luxembourg City."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1967 in Bonnevoie, een wijk van Luxemburg Stad."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Luxembourg Streetphoto Collective",
+                "nickName": "lscLuxembourg"
+            },
+            "coordinates": {
+                "latitude": 49.60140,
+                "longitude": 6.13647
+            },
+            "optional": {
+                "website": "https://streetphoto.lu/",
+                "maintainerEmail": "info@streetphoto.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A collective for street and documentary photography that runs the Light Leaks Festival and public projection nights."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een collectief voor straat- en documentairefotografie dat het Light Leaks Festival en openbare diavonden organiseert."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "LuxPhotoPro",
+                "nickName": "luxPhotoPro"
+            },
+            "coordinates": {
+                "latitude": 49.61005,
+                "longitude": 6.11777
+            },
+            "optional": {
+                "website": "https://luxphotopro.lu/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A photo studio that also runs meetups, photo walks and workshops."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een fotostudio die ook meetups, fotowandelingen en workshops organiseert."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "A commercial photo studio whose meetups, photo walks and workshops are open to anyone. Not a club. Recorded so that it is recognized if it turns up again.",
+                        "status": "rejected"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Photo-Club CFL Luxembourg",
+                "nickName": "pcCfl"
+            },
+            "coordinates": {
+                "latitude": 49.60111,
+                "longitude": 6.13468
+            },
+            "optional": {
+                "maintainerEmail": "lucser@pt.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably a club for staff of the Luxembourg railways, CFL."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk een club voor personeel van de Luxemburgse spoorwegen, CFL."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Photoclub BNP Paribas",
+                "nickName": "pcBnpParibas"
+            },
+            "coordinates": {
+                "latitude": 49.63327,
+                "longitude": 6.17505
+            },
+            "optional": {
+                "maintainerEmail": "chrysostome.poull@bgl.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably a club for staff of the local branch of the bank BNP Paribas."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk een club voor personeel van de bank BNP Paribas."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Luxembourg",
+                "fullName": "Photography Community Luxembourg - Take a Photo Walk",
+                "nickName": "photoWalkLuxembourg"
+            },
+            "coordinates": {
+                "latitude": 49.61124,
+                "longitude": 6.12954
+            },
+            "optional": {
+                "website": "https://www.meetup.com/takeaphotowalkluxembourg/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "An open Meetup group without membership, part of the international Take a Photo Walk."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een open Meetup-groep zonder lidmaatschap, onderdeel van het internationale Take a Photo Walk."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "An open Meetup group run by the international Take a Photo Walk: anyone can sign up for its free walks, so it has no membership. Recorded so that it is recognized if it turns up again.",
+                        "status": "rejected"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Mamer",
+                "fullName": "Photoclub Mamer",
+                "nickName": "pcMamer"
+            },
+            "coordinates": {
+                "latitude": 49.62633,
+                "longitude": 6.02414
+            },
+            "optional": {
+                "maintainerEmail": "pcmamer@gmail.com",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Manternach",
+                "fullName": "Mandiac Photoclub",
+                "nickName": "pcMandiac"
+            },
+            "coordinates": {
+                "latitude": 49.70716,
+                "longitude": 6.42434
+            },
+            "optional": {
+                "website": "https://www.facebook.com/photoclubMANDIAC",
+                "maintainerEmail": "photomandiac@gmail.com",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1964; it has its own photo studio, open to all active members."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1964; heeft een eigen fotostudio, open voor alle actieve leden."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Mersch",
+                "fullName": "Photo-Ciné-Club Camera 77 Mersch",
+                "nickName": "pcCamera77"
+            },
+            "coordinates": {
+                "latitude": 49.74707,
+                "longitude": 6.10408
+            },
+            "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1977 as a photo and cine club, hence the 77 in its name."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1977 als foto- en filmclub, vandaar de 77 in de naam."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Niederanven",
+                "fullName": "Fotoclub Nidderaanwen",
+                "nickName": "fcNidderaanwen"
+            },
+            "coordinates": {
+                "latitude": 49.64611,
+                "longitude": 6.23936
+            },
+            "optional": {
+                "website": "https://fcn.lu/",
+                "maintainerEmail": "inghelram.maeyens@internet.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 2016. Its 2026 exhibition was a walking route in the Grünewald forest."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 2016. De expositie van 2026 was een wandelgalerij in het Grünewald-bos."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Pétange",
+                "fullName": "Photo-Club Pétange",
+                "nickName": "pcPetange"
+            },
+            "coordinates": {
+                "latitude": 49.55573,
+                "longitude": 5.87659
+            },
+            "optional": {
+                "website": "https://photoclubpetange.lu/",
+                "maintainerEmail": "perrardj@pt.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Remich",
+                "fullName": "Photo-Frënn Réimech",
+                "nickName": "pfReimech"
+            },
+            "coordinates": {
+                "latitude": 49.54572,
+                "longitude": 6.37175
+            },
+            "optional": {
+                "website": "https://photofrenn-remich.lu/",
+                "maintainerEmail": "info@photofrenn-remich.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its website's project 'Réimech gëschter an haut' shows Remich past and present in photos and text."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Het project 'Réimech gëschter an haut' op de website toont Remich vroeger en nu in foto's en tekst."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Roeser",
+                "fullName": "Camera Obskura",
+                "nickName": "cameraObskura"
+            },
+            "coordinates": {
+                "latitude": 49.54282,
+                "longitude": 6.14701
+            },
+            "optional": {
+                "website": "https://www.cameraobskura.lu/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "An amateur film production group, not a photo club."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een groep voor amateurfilmproductie, geen fotoclub."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "An asbl in Crauthem for amateur film production, not a photo club; it stopped producing films in 2017. Recorded so that it is recognized if it turns up again.",
+                        "status": "rejected"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Rumelange",
+                "fullName": "Photo-Club Rëmeleng",
+                "nickName": "pcRemeleng"
+            },
+            "coordinates": {
+                "latitude": 49.45923,
+                "longitude": 6.03258
+            },
+            "optional": {
+                "website": "https://photoclubremeleng.lu/",
+                "maintainerEmail": "photoclubremeleng@gmail.com",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1918, one of the oldest photo clubs in Luxembourg, with its own darkroom."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1918, een van de oudste fotoclubs van Luxemburg, met een eigen doka."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Sandweiler",
+                "fullName": "Photo Club Sandweiler",
+                "nickName": "pcSandweiler"
+            },
+            "coordinates": {
+                "latitude": 49.61595,
+                "longitude": 6.21922
+            },
+            "optional": {
+                "maintainerEmail": "rhayo1957@gmail.com",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Sanem",
+                "fullName": "Photo-Club Gemeng Suessem",
+                "nickName": "pcSuessem"
+            },
+            "coordinates": {
+                "latitude": 49.51415,
+                "longitude": 5.94027
+            },
+            "optional": {
+                "website": "https://pcgs.lu/",
+                "maintainerEmail": "contact@pcgs.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Schifflange",
+                "fullName": "Photo-Club Schëffleng",
+                "nickName": "pcScheffleng"
+            },
+            "coordinates": {
+                "latitude": 49.50602,
+                "longitude": 6.01850
+            },
+            "optional": {
+                "website": "https://www.pcs.lu/",
+                "maintainerEmail": "marc.backes@pcs.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1934 by eight amateurs; its studio has a darkroom for black-and-white and color film."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "In 1934 opgericht door acht amateurs; de studio heeft een donkere kamer voor zwart-wit- en kleurenfilm."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Schuttrange",
+                "fullName": "Fotoclub Schëtter",
+                "nickName": "fcSchetter"
+            },
+            "coordinates": {
+                "latitude": 49.62267,
+                "longitude": 6.27143
+            },
+            "optional": {
+                "maintainerEmail": "guyflammang@internet.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Steinfort",
+                "fullName": "Ciné-photo club Objectif 2001",
+                "nickName": "cpcObjectif2001"
+            },
+            "coordinates": {
+                "latitude": 49.66154,
+                "longitude": 5.91485
+            },
+            "optional": {
+                "website": "https://objectif2001.lu/",
+                "maintainerEmail": "objectif2001@pt.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A combined video and photo club; the 2001 in its name is probably its founding year."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een gecombineerde video- en fotoclub; de 2001 in de naam is vermoedelijk het oprichtingsjaar."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Vianden",
+                "fullName": "Veiner Photo Club",
+                "nickName": "pcVeiner"
+            },
+            "coordinates": {
+                "latitude": 49.93307,
+                "longitude": 6.20590
+            },
+            "optional": {
+                "maintainerEmail": "viapc@pt.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Holds a yearly December exhibition of photos of Vianden and its surroundings."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Houdt elk jaar in december een expositie met foto's van Vianden en omgeving."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Walferdange",
+                "fullName": "Walfer Foto-Frënn",
+                "nickName": "ffWalfer"
+            },
+            "coordinates": {
+                "latitude": 49.65231,
+                "longitude": 6.13384
+            },
+            "optional": {
+                "website": "https://wff.lu/",
+                "maintainerEmail": "helpat@pt.lu",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Members may make use of the club studio and borrow its lighting gear."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Leden mogen de clubstudio gebruiken voor eigen werk en de belichtingsapparatuur van de club lenen."
+                    }
+                ],
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Wiltz",
+                "fullName": "Photo-Club Wooltz",
+                "nickName": "pcWooltz"
+            },
+            "coordinates": {
+                "latitude": 49.96835,
+                "longitude": 5.93273
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=100088038721714",
+                "maintainerEmail": "nmalget@pt.lu",
+                "luSpecific": {
+                    "flpaMember": true
+                }
+            }
+        }
+
+    ]
+}

@@ -53,6 +53,15 @@
 		37CA632F2FA63EFA00C92F30 /* MemberPortfolioRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37CA632E2FA63EFA00C92F30 /* MemberPortfolioRow.swift */; };
 		37D3CCEE30A9E55D00AA743F /* clubsBE-Antwerpen.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D3CCEC30A9E55D00AA743F /* clubsBE-Antwerpen.level1.json */; };
 		37D3CCEF30A9E55D00AA743F /* clubsBE.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D3CCED30A9E55D00AA743F /* clubsBE.level1.json */; };
+		37D5C72130D33C7C00AD9E53 /* TemplateOutlaws.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71E30D33C7C00AD9E53 /* TemplateOutlaws.level1.json */; };
+		37D5C72230D33C7C00AD9E53 /* templates.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C72030D33C7C00AD9E53 /* templates.level1.json */; };
+		37D5C72330D33C7C00AD9E53 /* clubsBE-WestVlaanderen.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71C30D33C7C00AD9E53 /* clubsBE-WestVlaanderen.level1.json */; };
+		37D5C72430D33C7C00AD9E53 /* clubsBE-VlaamsBrabant.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71B30D33C7C00AD9E53 /* clubsBE-VlaamsBrabant.level1.json */; };
+		37D5C72530D33C7C00AD9E53 /* clubsLU.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71D30D33C7C00AD9E53 /* clubsLU.level1.json */; };
+		37D5C72630D33C7C00AD9E53 /* clubsBE-OostVlaanderen.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71A30D33C7C00AD9E53 /* clubsBE-OostVlaanderen.level1.json */; };
+		37D5C72730D33C7C00AD9E53 /* clubsBE-Brussel.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71830D33C7C00AD9E53 /* clubsBE-Brussel.level1.json */; };
+		37D5C72830D33C7C00AD9E53 /* TemplateOutlaws.level2.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71F30D33C7C00AD9E53 /* TemplateOutlaws.level2.json */; };
+		37D5C72930D33C7C00AD9E53 /* clubsBE-Limburg.level1.json in Resources */ = {isa = PBXBuildFile; fileRef = 37D5C71930D33C7C00AD9E53 /* clubsBE-Limburg.level1.json */; };
 		37D7A8C42F9D7E1800FD4E89 /* ReadmeCaptionedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D7A8C32F9D7E1800FD4E89 /* ReadmeCaptionedImage.swift */; };
 		37D984092F90406200C30EE5 /* SettingsViewMembersSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D984082F90406200C30EE5 /* SettingsViewMembersSection.swift */; };
 		37D9840B2F9042F600C30EE5 /* SettingsViewOrganizationsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D9840A2F9042F600C30EE5 /* SettingsViewOrganizationsSection.swift */; };
@@ -221,6 +230,15 @@
 		37D1EA502EDDDDD3008A5FE1 /* Level1_aanmaken_NL.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Level1_aanmaken_NL.md; sourceTree = "<group>"; };
 		37D3CCEC30A9E55D00AA743F /* clubsBE-Antwerpen.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "clubsBE-Antwerpen.level1.json"; sourceTree = "<group>"; };
 		37D3CCED30A9E55D00AA743F /* clubsBE.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = clubsBE.level1.json; sourceTree = "<group>"; };
+		37D5C71830D33C7C00AD9E53 /* clubsBE-Brussel.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "clubsBE-Brussel.level1.json"; sourceTree = "<group>"; };
+		37D5C71930D33C7C00AD9E53 /* clubsBE-Limburg.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "clubsBE-Limburg.level1.json"; sourceTree = "<group>"; };
+		37D5C71A30D33C7C00AD9E53 /* clubsBE-OostVlaanderen.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "clubsBE-OostVlaanderen.level1.json"; sourceTree = "<group>"; };
+		37D5C71B30D33C7C00AD9E53 /* clubsBE-VlaamsBrabant.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "clubsBE-VlaamsBrabant.level1.json"; sourceTree = "<group>"; };
+		37D5C71C30D33C7C00AD9E53 /* clubsBE-WestVlaanderen.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "clubsBE-WestVlaanderen.level1.json"; sourceTree = "<group>"; };
+		37D5C71D30D33C7C00AD9E53 /* clubsLU.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = clubsLU.level1.json; sourceTree = "<group>"; };
+		37D5C71E30D33C7C00AD9E53 /* TemplateOutlaws.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = TemplateOutlaws.level1.json; sourceTree = "<group>"; };
+		37D5C71F30D33C7C00AD9E53 /* TemplateOutlaws.level2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = TemplateOutlaws.level2.json; sourceTree = "<group>"; };
+		37D5C72030D33C7C00AD9E53 /* templates.level1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = templates.level1.json; sourceTree = "<group>"; };
 		37D7A8C32F9D7E1800FD4E89 /* ReadmeCaptionedImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadmeCaptionedImage.swift; sourceTree = "<group>"; };
 		37D984082F90406200C30EE5 /* SettingsViewMembersSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewMembersSection.swift; sourceTree = "<group>"; };
 		37D9840A2F9042F600C30EE5 /* SettingsViewOrganizationsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewOrganizationsSection.swift; sourceTree = "<group>"; };
@@ -899,6 +917,15 @@
 		D0F871912D403D1700530D10 /* JSON */ = {
 			isa = PBXGroup;
 			children = (
+				37D5C71830D33C7C00AD9E53 /* clubsBE-Brussel.level1.json */,
+				37D5C71930D33C7C00AD9E53 /* clubsBE-Limburg.level1.json */,
+				37D5C71A30D33C7C00AD9E53 /* clubsBE-OostVlaanderen.level1.json */,
+				37D5C71B30D33C7C00AD9E53 /* clubsBE-VlaamsBrabant.level1.json */,
+				37D5C71C30D33C7C00AD9E53 /* clubsBE-WestVlaanderen.level1.json */,
+				37D5C71D30D33C7C00AD9E53 /* clubsLU.level1.json */,
+				37D5C71E30D33C7C00AD9E53 /* TemplateOutlaws.level1.json */,
+				37D5C71F30D33C7C00AD9E53 /* TemplateOutlaws.level2.json */,
+				37D5C72030D33C7C00AD9E53 /* templates.level1.json */,
 				37D3CCEC30A9E55D00AA743F /* clubsBE-Antwerpen.level1.json */,
 				37D3CCED30A9E55D00AA743F /* clubsBE.level1.json */,
 				37DA3E082F06AFC600AB7993 /* clubsNL.level1.json */,
@@ -1077,6 +1104,15 @@
 			files = (
 				D008D2AA28739167007A7BE2 /* .gitignore in Resources */,
 				D0B5743E2C41D79300334E4C /* Assets.xcassets in Resources */,
+				37D5C72130D33C7C00AD9E53 /* TemplateOutlaws.level1.json in Resources */,
+				37D5C72230D33C7C00AD9E53 /* templates.level1.json in Resources */,
+				37D5C72330D33C7C00AD9E53 /* clubsBE-WestVlaanderen.level1.json in Resources */,
+				37D5C72430D33C7C00AD9E53 /* clubsBE-VlaamsBrabant.level1.json in Resources */,
+				37D5C72530D33C7C00AD9E53 /* clubsLU.level1.json in Resources */,
+				37D5C72630D33C7C00AD9E53 /* clubsBE-OostVlaanderen.level1.json in Resources */,
+				37D5C72730D33C7C00AD9E53 /* clubsBE-Brussel.level1.json in Resources */,
+				37D5C72830D33C7C00AD9E53 /* TemplateOutlaws.level2.json in Resources */,
+				37D5C72930D33C7C00AD9E53 /* clubsBE-Limburg.level1.json in Resources */,
 				37D3CCEE30A9E55D00AA743F /* clubsBE-Antwerpen.level1.json in Resources */,
 				37D3CCEF30A9E55D00AA743F /* clubsBE.level1.json in Resources */,
 				372028CE2E84A4CC00ED1B91 /* Photo-Club-Hub-InfoPlist.xcstrings in Resources */,
