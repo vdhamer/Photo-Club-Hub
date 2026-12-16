@@ -374,6 +374,21 @@
 
         {
             "idPlus": {
+                "town": "Katwijk",
+                "fullName": "Fotogroep Katwijk",
+                "nickName": "fgKatwijk"
+            },
+            "coordinates": {
+                "latitude": 52.20051,
+                "longitude": 4.41464
+            },
+            "optional": {
+                "website": "https://www.facebook.com/FotogroepKatwijk"
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Leiden",
                 "fullName": "Leidse Amateur Fotografen Vereniging",
                 "nickName": "LAFV"

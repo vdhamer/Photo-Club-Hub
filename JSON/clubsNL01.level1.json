@@ -9,6 +9,21 @@
 
         {
             "idPlus": {
+                "town": "Bellingwolde",
+                "fullName": "Fotoclub Oost-Groningen",
+                "nickName": "fcOostGroningen"
+            },
+            "coordinates": {
+                "latitude": 53.11801,
+                "longitude": 7.16599
+            },
+            "optional": {
+                "website": "https://fotocluboostgroningen.nl"
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Delfzijl",
                 "fullName": "FotoGroep Delfzijl",
                 "nickName": "fgDelfzijl"
@@ -393,6 +408,31 @@
                 "nlSpecific": {
                     "fotobondNumber": 110
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Warfhuizen",
+                "fullName": "Fotoclub De Marner Kiek",
+                "nickName": "fcDeMarnerKiek"
+            },
+            "coordinates": {
+                "latitude": 53.34084,
+                "longitude": 6.42434
+            },
+            "optional": {
+                "website": "https://demarnerkiek.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "At the start of each year, every member is given one word to make ten photos of."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Aan het begin van het jaar krijgt elk lid een woord om tien foto's bij te maken."
+                    }
+                ]
             }
         },
 

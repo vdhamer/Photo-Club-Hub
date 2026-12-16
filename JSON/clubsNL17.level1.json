@@ -62,9 +62,44 @@
             },
             "optional": {
                 "website": "https://www.afvblerick.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "The photo of the year comes with two prizes: one for 'the most technical photo' and one for the most creative."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De foto van het jaar kent twee prijzen: één voor de meest creatieve foto, de ander voor 'de meest technische' foto."
+                    }
+                ],
                 "nlSpecific": {
                     "fotobondNumber": 1727
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Brunssum",
+                "fullName": "Fotoclub Vossenvuur",
+                "nickName": "fcVossenvuur"
+            },
+            "coordinates": {
+                "latitude": 50.93659,
+                "longitude": 5.95221
+            },
+            "optional": {
+                "website": "https://www.vossenvuur.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Named after 'revontule' - Finnish for `fox fire` meaning northern lights."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Genoemd naar het Finse woord voor noorderlicht, revontulet: vossenvuur."
+                    }
+                ]
             }
         },
 
@@ -93,6 +128,39 @@
                 "nlSpecific": {
                     "fotobondNumber": 1766
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Brunssum",
+                "fullName": "Fotovrienden Vision",
+                "nickName": "fvVision"
+            },
+            "coordinates": {
+                "latitude": 50.93992,
+                "longitude": 5.97541
+            },
+            "optional": {
+                "website": "https://fotovriendenvision.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Has had a permanent, regularly changed exhibition in the Zuyderland medical center in Brunssum."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Heeft een permanente, regelmatig wisselende expositie gehad in Medisch Centrum Zuyderland in Brunssum."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The club's site shows no activity after its 2024 exhibition. Assumed stopped.",
+                        "status": "possiblyInactive"
+                    }
+                ]
             }
         },
 
@@ -136,6 +204,16 @@
             },
             "optional": {
                 "website": "https://fotomotiefzuid.nl/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 2021 by five photographers."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 2021 door vijf fotografen."
+                    }
+                ],
                 "nlSpecific": {
                     "fotobondNumber": 1785
                 }
@@ -738,6 +816,16 @@
             },
             "optional": {
                 "website": "https://www.facebook.com/fotoclubgrensland/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably named after border region: Sittard is near the German border."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk genoemd naar de grensstreek: Sittard ligt direct aan de Duitse grens."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",

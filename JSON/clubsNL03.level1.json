@@ -391,6 +391,31 @@
 
         {
             "idPlus": {
+                "town": "Klazienaveen",
+                "fullName": "Fotogroep Klazienaveen",
+                "nickName": "fgKlazienaveen"
+            },
+            "coordinates": {
+                "latitude": 52.72539,
+                "longitude": 6.98521
+            },
+            "optional": {
+                "website": "https://fotogroep-klazienaveen.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1994. Its yearly program is drawn up from suggestions by all members."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1994. Het jaarprogramma wordt samengesteld uit voorstellen van alle leden."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Meppel",
                 "fullName": "Fotogroep Meppel",
                 "nickName": "fgMeppel"
@@ -529,6 +554,16 @@
             },
             "optional": {
                 "badWebsites": [ "https://vafs.nl" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 2004."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 2004."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -562,6 +597,21 @@
                         "value": "Maandelijks een opdracht of uitje, van light painting tot kapotgeschoten ballonnen; per lid terug te zien tot 2019."
                     }
                 ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Tuk",
+                "fullName": "Fotoclub Tuk",
+                "nickName": "fcTuk"
+            },
+            "coordinates": {
+                "latitude": 52.79670,
+                "longitude": 6.09519
+            },
+            "optional": {
+                "website": "https://www.facebook.com/groups/141524742679634"
             }
         },
 

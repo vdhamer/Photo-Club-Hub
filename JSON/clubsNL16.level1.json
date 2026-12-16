@@ -962,6 +962,31 @@
 
         {
             "idPlus": {
+                "town": "Esch",
+                "fullName": "Fotogroep Esch",
+                "nickName": "fgEsch"
+            },
+            "coordinates": {
+                "latitude": 51.61194,
+                "longitude": 5.29163
+            },
+            "optional": {
+                "website": "https://fotogroepesch.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Started in 2026 by participants in a basic photography course who wanted to continue learning together."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "In 2026 opgericht door deelnemers aan een basiscursus fotografie die samen verder wilden leren."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Geldrop",
                 "fullName": "Fotoclub de Dreef",
                 "nickName": "fcDeDreef"

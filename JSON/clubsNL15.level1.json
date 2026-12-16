@@ -546,6 +546,38 @@
 
         {
             "idPlus": {
+                "town": "Heusden",
+                "fullName": "Foto Collectief Heusden",
+                "nickName": "fotoCollectiefHeusden"
+            },
+            "coordinates": {
+                "latitude": 51.69736,
+                "longitude": 5.22281
+            },
+            "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "An umbrella of the photo clubs in the municipality of Heusden, not a club itself."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een overkoepeling van de fotoclubs in de gemeente Heusden, zelf geen club."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "An umbrella of the photo clubs in the municipality of Heusden, not a club itself. Recorded so that it is recognized if it turns up again.",
+                        "status": "rejected"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Hoogerheide",
                 "fullName": "Fotogroep Zuidwesthoek",
                 "nickName": "fgZuidwesthoek"
@@ -804,6 +836,17 @@
                 "longitude": 4.52789
             },
             "optional": {
+                "website": "https://fgwestbrabant.nl/fgwb/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its annual exhibition has two juries: a professional jury and the visitors, who score the photos."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De jaarlijkse expositie kent twee jury's: een vakjury en het publiek, dat de foto's punten geeft."
+                    }
+                ],
                 "nlSpecific": {
                     "fotobondNumber": 1510
                 }
@@ -997,6 +1040,21 @@
                 "nlSpecific": {
                     "fotobondNumber": 1523
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Tilburg",
+                "fullName": "Fotoclub Klikkus",
+                "nickName": "fcKlikkus"
+            },
+            "coordinates": {
+                "latitude": 51.56661,
+                "longitude": 5.08325
+            },
+            "optional": {
+                "website": "https://fotoclubklikkus.nl"
             }
         },
 

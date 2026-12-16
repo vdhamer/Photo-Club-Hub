@@ -9,6 +9,31 @@
 
         {
             "idPlus": {
+                "town": "Abbekerk",
+                "fullName": "Fotogroep Licht Roime",
+                "nickName": "fgLichtRoime"
+            },
+            "coordinates": {
+                "latitude": 52.73052,
+                "longitude": 5.02090
+            },
+            "optional": {
+                "website": "https://lichtroime.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Members take turns choosing the theme and leading the photo review, with coaching in how to give feedback."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Leden kiezen om beurten het thema en leiden dan de fotobespreking, met begeleiding in het geven van feedback."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Alkmaar",
                 "fullName": "Fotoclub Alkmaar",
                 "nickName": "fcAlkmaar"
@@ -84,6 +109,31 @@
 
         {
             "idPlus": {
+                "town": "Breezand",
+                "fullName": "De Fotoclub Breezand",
+                "nickName": "fcBreezand"
+            },
+            "coordinates": {
+                "latitude": 52.88840,
+                "longitude": 4.80299
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=61580930682536",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Started after a club called Perspectief stopped; not related to Fotoclub Perspektief in Houten."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Ontstaan na het stoppen van fotoclub Perspectief; geen familie van Fotoclub Perspektief in Houten."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Den Helder",
                 "fullName": "Fotoclub Den Helder",
                 "nickName": "fcDenHelder"
@@ -118,6 +168,16 @@
                 "longitude": 5.28961
             },
             "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A free photography program of eight meetings, run by the social-work organizations Welwonen and Humanitas."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een gratis fotografieprogramma van acht bijeenkomsten, georganiseerd door Welwonen en Humanitas."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-12-09",
@@ -252,6 +312,21 @@
                         "value": "Raw challenge: de foto van één lid wordt door de andere leden naar eigen smaak bewerkt."
                     }
                 ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Julianadorp",
+                "fullName": "Fotoclub Julianadorp",
+                "nickName": "fcJulianadorp"
+            },
+            "coordinates": {
+                "latitude": 52.89070,
+                "longitude": 4.74461
+            },
+            "optional": {
+                "website": "https://www.facebook.com/fotoclubJulianadorpkunstzin"
             }
         },
 

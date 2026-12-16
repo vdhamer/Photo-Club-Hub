@@ -31,6 +31,21 @@
 
         {
             "idPlus": {
+                "town": "Bennebroek",
+                "fullName": "Fotogroep Bennebroek",
+                "nickName": "fgBennebroek"
+            },
+            "coordinates": {
+                "latitude": 52.32242,
+                "longitude": 4.59374
+            },
+            "optional": {
+                "website": "https://www.facebook.com/FotogroepBennebroek"
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Beverwijk",
                 "fullName": "Fotoclub De Fotostropers",
                 "nickName": "fcFotostropers"
@@ -289,6 +304,16 @@
                 "longitude": 4.63661
             },
             "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "An open Meetup group without membership."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een open Meetup-groep zonder lidmaatschap."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-12-09",

@@ -9,6 +9,21 @@
 
         {
             "idPlus": {
+                "town": "Buitenpost",
+                "fullName": "Fotoclub Buitenpost",
+                "nickName": "fcBuitenpost"
+            },
+            "coordinates": {
+                "latitude": 53.25403,
+                "longitude": 6.14423
+            },
+            "optional": {
+                "website": "https://www.facebook.com/Fotoclubbuitenpost"
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Dokkum",
                 "fullName": "Fotoclub Skaed & Ljocht",
                 "nickName": "fcSkaedLjocht"
@@ -290,6 +305,31 @@
                 "nlSpecific": {
                     "fotobondNumber": 218
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Sneek",
+                "fullName": "Fotoclub De Spil",
+                "nickName": "fcDeSpil"
+            },
+            "coordinates": {
+                "latitude": 53.02113,
+                "longitude": 5.64849
+            },
+            "optional": {
+                "website": "https://fotoclubdespil.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Part of the De Spil neighborhood association since the late 1970s, which once had its own darkroom."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Al sinds eind jaren zeventig onderdeel van wijkvereniging De Spil, die vroeger een eigen doka had."
+                    }
+                ]
             }
         },
 

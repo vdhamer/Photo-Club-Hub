@@ -19,6 +19,16 @@
             },
             "optional": {
                 "website": "https://www.facebook.com/FotogroepEninver73/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably named after the Almelo district of Eninver, and founded in 1973."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk genoemd naar de Almelose wijk Eninver en opgericht in 1973."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -136,6 +146,39 @@
                 "nlSpecific": {
                     "fotobondNumber": 510
                 }
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Delden",
+                "fullName": "Fotoclub de Hof",
+                "nickName": "fcDeHof"
+            },
+            "coordinates": {
+                "latitude": 52.26204,
+                "longitude": 6.70911
+            },
+            "optional": {
+                "website": "https://www.facebook.com/fotoclubdehof",
+                "badWebsites": [ "https://fotoclubdehof.nl" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably named after Hof van Twente, the municipality that Delden belongs to."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk genoemd naar Hof van Twente, de gemeente waartoe Delden behoort."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The domain fotoclubdehof.nl does not resolve, so the Facebook page is the website. The old domain is listed in case someone else takes it over."
+                    }
+                ]
             }
         },
 
@@ -416,6 +459,40 @@
                     {
                         "language": "NL",
                         "value": "Leden maken een kettingfoto: op een startfoto komt steeds een vervolg, dat wordt doorgegeven aan de volgende deelnemer."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Wierden",
+                "fullName": "Fotoclub Wierden",
+                "nickName": "fcWierden"
+            },
+            "coordinates": {
+                "latitude": 52.35799,
+                "longitude": 6.59218
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=100032074521871",
+                "badWebsites": [ "https://fotoclubwierden.nl" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1972 as a club of friends; also known as FCW."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1972 als vriendenclub; ook bekend als FCW."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The domain fotoclubwierden.nl does not resolve, and the club's Facebook page has no posts after September 2019. Assumed stopped.",
+                        "status": "possiblyInactive"
                     }
                 ]
             }

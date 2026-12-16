@@ -174,6 +174,31 @@
 
         {
             "idPlus": {
+                "town": "Doorn",
+                "fullName": "Fotogroep Bartiméus",
+                "nickName": "fgBartimeus"
+            },
+            "coordinates": {
+                "latitude": 52.03332,
+                "longitude": 5.34560
+            },
+            "optional": {
+                "website": "https://fotogroepbartimeus.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably named after Bartiméus, the organization for blind and partially sighted people, which has a site in Doorn."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk genoemd naar Bartiméus, de organisatie voor blinden en slechtzienden, die een locatie in Doorn heeft."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Driebergen-Rijsenburg",
                 "fullName": "Fotogroep Reflectief",
                 "nickName": "fgReflectief"
@@ -317,6 +342,17 @@
                 "longitude": 5.45770
             },
             "optional": {
+                "website": "https://fotokringhoevelaken.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Some projects ask members to work in the style of a well-known photographer, such as Anton Corbijn."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Sommige projecten vragen de leden te werken in de stijl van een bekende fotograaf, zoals Anton Corbijn."
+                    }
+                ],
                 "nlSpecific": {
                     "fotobondNumber": 768
                 }
@@ -343,6 +379,31 @@
                     {
                         "language": "NL",
                         "value": "Geeft een koffertje met voorwerpen door van lid tot lid; ieder fotografeert er een of meer en geeft het door."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Houten",
+                "fullName": "Fotoclub Perspektief",
+                "nickName": "fcPerspektief"
+            },
+            "coordinates": {
+                "latitude": 52.03349,
+                "longitude": 5.15396
+            },
+            "optional": {
+                "website": "https://fotoclubperspektief.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Members can join themed working groups, such as one that goes out to photograph architecture every month."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Leden kunnen meedoen in themawerkgroepen, zoals een groep die maandelijks architectuur gaat fotograferen."
                     }
                 ]
             }

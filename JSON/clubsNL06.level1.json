@@ -35,6 +35,31 @@
         {
             "idPlus": {
                 "town": "Aalten",
+                "fullName": "Haarts Fotocollectief",
+                "nickName": "hfcAalten"
+            },
+            "coordinates": {
+                "latitude": 51.91605,
+                "longitude": 6.61942
+            },
+            "optional": {
+                "website": "https://www.facebook.com/HFCfotoclub",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably named after Haart, a hamlet near Aalten; founded in 2013."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk genoemd naar de buurtschap Haart bij Aalten; opgericht in 2013."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Aalten",
                 "fullName": "Oostgelders Fotografen en Kunstenaars Collectief",
                 "nickName": "OFKC"
             },
@@ -94,6 +119,16 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotocollectiefarnhem.nl" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Six photographers who made ONZE WIJK, a photo book about Arnhem neighborhoods."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Zes fotografen die samen ONZE WIJK maakten, een fotoboek over Arnhemse wijken."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -117,6 +152,16 @@
             },
             "optional": {
                 "badWebsites": [ "https://fotogroeparnhem.nl" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Possibly a teacher-led course rather than a club."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Mogelijk een cursus onder leiding van een docent, eerder dan een club."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -508,6 +553,16 @@
                 "longitude": 5.6849
             },
             "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Held no internal competitions: members showed their work to hear whether it achieved what the maker intended."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Geen interne wedstrijden: leden toonden hun werk om te horen of het bereikte wat de maker beoogde."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -705,7 +760,17 @@
                 "longitude": 5.92750
             },
             "optional": {
-                "website": "https://zilvercam.nl"
+                "website": "https://zilvercam.nl",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Members post their photos for the monthly theme, such as Rembrandt lighting or still life, on the club website."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Leden plaatsen hun foto's bij het maandthema, zoals rembrandtbelichting of stilleven, op de clubwebsite."
+                    }
+                ]
             }
         },
 
@@ -1169,6 +1234,16 @@
                     "https://fotoclubvelp.nl",
                     "https://fotoclubvelp.com"
                 ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Ran a photo chain: each member responded to the received photo with another photo and a sentence on the link."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Hield een fotoketting: elk lid reageerde op de ontvangen foto met een eigen foto en één zin over het verband."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -1253,6 +1328,31 @@
                     {
                         "language": "NL",
                         "value": "Leden gaan vaak in koppels op fotopad, van stad tot dierentuin."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Winssen",
+                "fullName": "Fotoclub Winssen",
+                "nickName": "fcWinssen"
+            },
+            "coordinates": {
+                "latitude": 51.88334,
+                "longitude": 5.70581
+            },
+            "optional": {
+                "website": "https://fotoclubsite.nl/fotoclub-winssen",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Each evening pairs a main topic with a creativity assignment, such as photos in the spirit of Chema Madoz."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Elke avond koppelt een hoofdonderwerp aan een creativiteitsopdracht, zoals foto's in de geest van Chema Madoz."
                     }
                 ]
             }
@@ -1375,6 +1475,16 @@
                 "longitude": 6.34901
             },
             "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "An artists' collective that met at its members' homes."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een kunstenaarscollectief dat bij de leden thuis bijeenkwam."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",

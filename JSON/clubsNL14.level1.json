@@ -209,6 +209,31 @@
 
         {
             "idPlus": {
+                "town": "Philippine",
+                "fullName": "Fotogroep Philippine",
+                "nickName": "fgPhilippine"
+            },
+            "coordinates": {
+                "latitude": 51.28120,
+                "longitude": 3.75800
+            },
+            "optional": {
+                "website": "https://www.facebook.com/Fotogroep.Philippine",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Serves photographers across Zeeuws-Vlaanderen, from Hulst to IJzendijke."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Richt zich op fotografen in heel Zeeuws-Vlaanderen, van Hulst tot IJzendijke."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Renesse",
                 "fullName": "FotoGroep Schouwen-Duiveland",
                 "nickName": "fgSchouwenDuiveland"
@@ -334,6 +359,31 @@
                     {
                         "language": "NL",
                         "value": "De jaarlijkse expositie eindigt met een publieksstemming; de publieksuitslag wordt elk jaar gepubliceerd."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Waterlandkerkje",
+                "fullName": "FC West Zeeuws-Vlaanderen",
+                "nickName": "fcWestZeeuwsVlaanderen"
+            },
+            "coordinates": {
+                "latitude": 51.31719,
+                "longitude": 3.55523
+            },
+            "optional": {
+                "website": "https://fotoclubsite.nl/fc-west-zeeuws-vlaanderen",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "For review evenings, members bring two photos on a set theme plus a free series of five."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Op elke bespreekavond brengt elk lid twee foto's bij een vast thema en een vrije serie van vijf."
                     }
                 ]
             }
