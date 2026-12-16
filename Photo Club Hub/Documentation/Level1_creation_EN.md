@@ -277,6 +277,8 @@ or [this schematic one](https://github.com/vdhamer/Photo-Club-Hub/blob/main/JSON
          - `maintainerEmail` of the Level 2 file. Because the same data is also in the club's Level 2 file, filling it in here is not important.
          - `nlSpecific` contains information that only has meaning for Dutch clubs
             - `fotobondNumber` is the Fotobond number (e.g. 1641) of a club that is affiliated with the Fotobond. For Dutch clubs that are no longer affiliated with the Fotobond, the `fotobondNumber` line should be left out. This allows the app to know whether a club is currently a member of the Fotobond.
+         - `luSpecific` contains information that only has meaning for clubs in Luxembourg
+            - `flpaMember` is `true` for a club that is affiliated with the FLPA (Fédération Luxembourgeoise de la Photographie Artistique). The FLPA has no club numbers, so this is a yes/no field. For a club that is not affiliated, leave the line out. The apps do not used the field yet, but it is used to generate the Review webpage for Luxembourg.
          - `badWebsites` and `logbook` record addresses that are not allowed for the `website` field. Example: a club that may have stopped. See [the logbook](#when-a-club-may-have-stopped-the-logbook).
          - `isTemplate` marks the imaginary example clubs and museums in the Template files. The apps hide these unless a special setting explicitly asks for them. The key only works in files whose name starts with Template. Elsewhere, such as in a copy of a Template file, it is ignored.
    - `museums` contains a list of museums with a notable photography collection.
