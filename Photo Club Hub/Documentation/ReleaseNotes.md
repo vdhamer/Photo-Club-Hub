@@ -2,6 +2,34 @@
 
 This build is meant for the App Store. It includes everything listed under build 4671 below, which went to TestFlight only.
 
+USER-FACING CHANGES
+
+- **31 clubs in Luxembourg.** Luxembourg appears for the first time, with the 27 photo clubs of its national federation, the FLPA, and four more. 23 of them have a website, and most have a short description in English and Dutch. ([Data#135](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/135))
+
+- **27 more clubs in the Netherlands and Belgium.** A search of Facebook found 17 more Dutch clubs, none of them a member of the Fotobond, and 10 more in Flanders. Five more stay hidden unless you ask for them in the Organizations section of the Settings tab: 4 clubs that may have stopped ("Show inactive organizations") and one group that was left out because it is not a photo club ("Show out-of-scope organizations"). ([Data#134](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/134))
+
+- **6 more clubs that use the Fotoclubsite.nl website builder.** Five are in the Netherlands and one is in Flanders. None of them is a member of the Fotobond. ([Data#138](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/138))
+
+<details>
+<summary><b>DATA</b>: 64 clubs added: 31 in Luxembourg, 22 in the Netherlands, 11 in Belgium</summary>
+
+| Region | Clubs in build 4671 | Clubs in build 4672 | of which Fotobond |
+|---|--:|--:|--:|
+| Netherlands | 446 | 468 | 209 |
+| Belgium | 210 | 221 | N/A |
+| Luxembourg | 0 | 31 | N/A |
+
+* `clubsLU.level1.json` (new), `root_.level1.json`
+A new Level 1 file for the clubs of Luxembourg, one file without regions, included from `root_.level1.json` between the Belgian and the Dutch clubs, and bundled through the Data package's `Package.swift`. 27 come from the club list of the Fédération Luxembourgeoise de la Photographie Artistique (flpa.lu). Four more were found through event listings, the company register and communes' lists of associations: Camera on t'Our (Clervaux), Photo-Frënn Réimech (Remich), Mandiac Photoclub (Manternach) and the Luxembourg Streetphoto Collective. 27 have a `maintainerEmail`, the address the FLPA or the club's own site gives for the club. The file also holds seven records with a status, which the app doesn't show: one club that probably stopped, three dissolved associations and three groups that aren't clubs. Adding clubs needs no data reset.
+
+* `clubsNL01` to `clubsNL17` and the Flemish `clubsBE-` files
+30 clubs and 2 status records from a search of Facebook pages and groups: 19 clubs in the Netherlands and 11 in Flanders, all with a website, 23 with a description in English and Dutch. Three of the 30 may have stopped: Fotoclub Wierden, Fotovrienden Vision (Brunssum) and Fotovrienden Gent. The status records are Fotokring Lyndacker (Heist-op-den-Berg), which may have stopped, and Foto Collectief Heusden, an umbrella of the Heusden clubs rather than a club. The counts in the table are clubs shown with the default settings.
+
+* `clubsNL01`, `clubsNL06`, `clubsNL14`, `clubsNL15`, `clubsNL17` and `clubsBE-WestVlaanderen`
+6 clubs from the club list of the website builder Fotoclubsite.nl (fotoclubsite.nl/Platform/Clubs): Fotoclub De Marner Kiek (Warfhuizen), Fotoclub Winssen, FC West Zeeuws-Vlaanderen (Waterlandkerkje), Fotoclub Klikkus (Tilburg), Fotoclub Vossenvuur (Brunssum) and Fotoclub Fotoflare (Zwevezele). All have a website, and five have a description in English and Dutch. FC West Zeeuws-Vlaanderen doesn't say where it meets, so its pin is at the village church where it exhibits every year. The other 40 entries on that list were already in the data, or are test sites, empty placeholders, businesses or not photo clubs.
+
+</details>
+
 <details>
 <summary><b>STRUCTURAL</b>: to be built with Data 3.12.0</summary>
 
