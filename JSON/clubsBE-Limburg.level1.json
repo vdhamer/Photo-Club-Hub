@@ -141,6 +141,7 @@
                 "longitude": 5.72468
             },
             "optional": {
+                "website": "https://www.facebook.com/profile.php?id=61586259826838",
                 "badWebsites": [ "https://www.fotoclub88dilsen.be" ],
                 "logbook": [
                     {
@@ -307,6 +308,16 @@
             },
             "optional": {
                 "website": "https://www.facebook.com/p/Fotoclub-Heers-vzw-100031786316335/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Photographs village events in Heers, such as Sinterklaas, the spring run and the baby-boom party, and posts the albums."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Fotografeert dorpsevenementen in Heers, zoals Sinterklaas, de Lenterun en het babyboomfeest, en deelt de albums online."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -385,6 +396,16 @@
                 "longitude": 5.26864
             },
             "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "The name is presumably short for film, dia (slide) and kring."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "De naam staat vermoedelijk voor film, dia en kring."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -519,6 +540,31 @@
                         "date": "2026-11-27",
                         "author": "list maintainer",
                         "text": "Never listed before. Found on 27 Nov 2026 on the club list of the Verbond van Limburgse Fotokringen (vlfvzw.be). No website was found. The pin is the town center."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Maaseik",
+                "fullName": "Fotoclub 't Vugelke",
+                "nickName": "fcTVugelke"
+            },
+            "coordinates": {
+                "latitude": 51.10012,
+                "longitude": 5.78852
+            },
+            "optional": {
+                "website": "https://fotoclub-t-vugelke.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its program includes an evening where members edit each other's photos."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Op het programma staat een avond waarop leden elkaars foto's bewerken."
                     }
                 ]
             }
@@ -747,7 +793,17 @@
                 "longitude": 5.33709
             },
             "optional": {
-                "website": "https://www.klikske.be"
+                "website": "https://www.klikske.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1976, it faded with the arrival of digital photography; students of a digital course revived it in 2007."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1976, stilgevallen met de digitale fotografie en in 2007 heropgestart door cursisten digitale fotografie."
+                    }
+                ]
             }
         },
 

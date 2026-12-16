@@ -200,6 +200,39 @@
         {
             "idPlus": {
                 "town": "Gent",
+                "fullName": "Fotovrienden Gent",
+                "nickName": "fvGent"
+            },
+            "coordinates": {
+                "latitude": 51.05383,
+                "longitude": 3.72501
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=100070253660862",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "A group of friends who go out to photograph together on location."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Een vriendenclub die samen op locatie gaat fotograferen."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The club's Facebook page shows no posts after July 2012. Assumed stopped.",
+                        "status": "possiblyInactive"
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Gent",
                 "fullName": "Koninklijke Fotokring Lux Nova",
                 "nickName": "fkLuxNova"
             },
@@ -287,6 +320,31 @@
 
         {
             "idPlus": {
+                "town": "Geraardsbergen",
+                "fullName": "Fotokring De Krakeling",
+                "nickName": "fkDeKrakeling"
+            },
+            "coordinates": {
+                "latitude": 50.80694,
+                "longitude": 3.85898
+            },
+            "optional": {
+                "website": "https://fotokring-de-krakeling.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Named after the krakelingenworp, Geraardsbergen's yearly throwing of ring-shaped buns; founded in 1967."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Genoemd naar de krakelingenworp, het jaarlijkse werpen van krakelingen in Geraardsbergen; opgericht in 1967."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Hamme",
                 "fullName": "Koninklijke Fotokring Imago Hamme",
                 "nickName": "fkImago"
@@ -330,6 +388,31 @@
                     {
                         "language": "NL",
                         "value": "Won in 2009 de FIAP Wereldbeker voor fotoclubs en werd in 2021 nog zesde van 218 clubs uit 47 landen."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Lokeren",
+                "fullName": "Fotoclub TNT",
+                "nickName": "fcTNT"
+            },
+            "coordinates": {
+                "latitude": 51.10445,
+                "longitude": 3.98987
+            },
+            "optional": {
+                "website": "https://www.facebook.com/fotoclubtntlokeren",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Brings together former students of PCVO Lokeren, an education center for adults."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Brengt oud-leerlingen van het PCVO in Lokeren samen, een centrum voor volwassenenonderwijs."
                     }
                 ]
             }
@@ -435,6 +518,16 @@
             },
             "optional": {
                 "website": "https://www.photofriends.biz",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Organizes budget-friendly photo trips for hobby photographers; partners and friends are welcome."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Organiseert budgetvriendelijke fotoreizen voor hobbyfotografen; partners en vrienden zijn welkom."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-28",
@@ -648,6 +741,31 @@
                     {
                         "language": "NL",
                         "value": "Vindt dat een foto ontstaat bij de opname, niet achteraf op de computer; eindigt elk jaar in een gecureerde expositie."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Waasmunster",
+                "fullName": "Fotokring Waasmunster",
+                "nickName": "fkWaasmunster"
+            },
+            "coordinates": {
+                "latitude": 51.10971,
+                "longitude": 4.08422
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=100064438789491",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Every member has a say in how the club works, and it keeps up with new trends in photography and editing."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Elk lid beslist mee over de opzet, en de club volgt nieuwe trends in fotografie en nabewerking."
                     }
                 ]
             }

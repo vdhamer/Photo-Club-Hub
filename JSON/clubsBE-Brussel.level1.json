@@ -50,6 +50,16 @@
             },
             "optional": {
                 "badWebsites": [ "https://www.fotoclubbrussel.be", "https://www.fotoclubbrussel.com" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded in 1946, according to its old website."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht in 1946, volgens de oude website."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",

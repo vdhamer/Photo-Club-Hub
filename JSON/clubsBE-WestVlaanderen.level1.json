@@ -59,6 +59,31 @@
 
         {
             "idPlus": {
+                "town": "Bredene",
+                "fullName": "Fotografieclub ISO 8450",
+                "nickName": "iso8450"
+            },
+            "coordinates": {
+                "latitude": 51.22225,
+                "longitude": 2.95337
+            },
+            "optional": {
+                "website": "https://iso8450.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Its photo assignments are open to non-members too; the entries are shown and discussed at a photo cafe."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Ook niet-leden kunnen meedoen aan de foto-opdrachten; de inzendingen worden besproken op een fotocafé."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Brugge",
                 "fullName": "Brugs Fotoatelier",
                 "nickName": "brugsFotoatelier"
@@ -123,6 +148,31 @@
                     {
                         "language": "NL",
                         "value": "Genoemd naar de studio waar de club na de oprichting in 1968 om de veertien dagen samenkwam."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Deerlijk",
+                "fullName": "Fotoclub Deerlijk",
+                "nickName": "fcDeerlijk"
+            },
+            "coordinates": {
+                "latitude": 50.85360,
+                "longitude": 3.35465
+            },
+            "optional": {
+                "website": "https://fotoclubdeerlijk.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Exhibition visitors vote for their favorite photos; one voter, drawn at random, picks a photo to take home."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Bezoekers van de tentoonstelling stemmen op hun favoriete foto's; een uitgelote stemmer mag een foto kiezen."
                     }
                 ]
             }
@@ -222,7 +272,17 @@
                 "longitude": 2.82226
             },
             "optional": {
-                "website": "https://www.spectrumheuvelland.be"
+                "website": "https://www.spectrumheuvelland.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Conceived on a 1977 cycling trip to Rome, whose support car carried a photographer. Founded in 1978."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Bedacht tijdens een fietstocht naar Rome in 1977, met een fotograaf in de volgwagen. Opgericht in 1978."
+                    }
+                ]
             }
         },
 
@@ -238,6 +298,16 @@
             },
             "optional": {
                 "website": "https://fotoclubieper.cultuursmakers.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Part of Cultuursmakers, a Flemish sociocultural association founded in 1922."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Onderdeel van Cultuursmakers, een Vlaamse sociaal-culturele vereniging uit 1922."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -457,6 +527,39 @@
                         "date": "2026-11-27",
                         "author": "list maintainer",
                         "text": "Never listed before. Found on 27 Nov 2026 on the 2026 member list of the West-Vlaams Verbond van Fotokringen Digitaal (wvfd.eu). Its site, fotogroeninghe.be, showed only a blank WordPress installation page on that day, so the website given here is the club's Instagram page; the domain still looks like the club's. The city of Kortrijk lists the club. The pin is its meeting place, the Groeningheheem."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Kortrijk",
+                "fullName": "Koninklijke Kortrijkse Fotoclub",
+                "nickName": "fcKortrijk"
+            },
+            "coordinates": {
+                "latitude": 50.82691,
+                "longitude": 3.27843
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=61554887859505",
+                "badWebsites": [ "https://koninklijke-kortrijkse-fotoclub.be" ],
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "In Belgium, 'Koninklijke' (royal) can be granted to an association after 50 uninterrupted years."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "In België kan een vereniging na 50 jaar onafgebroken bestaan de titel 'Koninklijke' verleend krijgen."
+                    }
+                ],
+                "logbook": [
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The domain koninklijke-kortrijkse-fotoclub.be does not resolve, so the Facebook page is the website. The old domain is listed in case someone else takes it over."
                     }
                 ]
             }
@@ -999,6 +1102,17 @@
                 "longitude": 2.97573
             },
             "optional": {
+                "website": "https://www.facebook.com/FotogroeptKasteel",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Held its 25th photo salon in April 2026."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Hield in april 2026 zijn 25e fotosalon."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -1086,6 +1200,31 @@
                         "date": "2026-11-27",
                         "author": "list maintainer",
                         "text": "Never listed before. Found on 27 Nov 2026 on the 2026 member list of the West-Vlaams Verbond van Fotokringen Digitaal (wvfd.eu), as 'Cultura, Zwevezele'. The website covers all the projects of Cultura Zwevezele, which says it brought its activities together under that name in 2020. The pin is the village center."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Zwevezele",
+                "fullName": "Fotoclub Fotoflare",
+                "nickName": "fcFotoflare"
+            },
+            "coordinates": {
+                "latitude": 51.03577,
+                "longitude": 3.21090
+            },
+            "optional": {
+                "website": "https://www.fotoclub-fotoflare.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Deliberately avoids photo competitions, because it believes they have limited value."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Neemt bewust niet deel aan fotowedstrijden, omdat die weinig meerwaarde bieden."
                     }
                 ]
             }

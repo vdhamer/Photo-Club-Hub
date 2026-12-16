@@ -62,6 +62,31 @@
 
         {
             "idPlus": {
+                "town": "Beersel",
+                "fullName": "Natuurfotografen Calopteryx",
+                "nickName": "nfCalopteryx"
+            },
+            "coordinates": {
+                "latitude": 50.72718,
+                "longitude": 4.31870
+            },
+            "optional": {
+                "website": "https://calopteryx.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Nature photographers, named after Calopteryx, the genus of the demoiselle damselflies."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Natuurfotografen, genoemd naar Calopteryx ofwel beekjuffers."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Begijnendijk",
                 "fullName": "Fotoclub IRIS",
                 "nickName": "fcIrisBegijnendijk"
@@ -153,7 +178,17 @@
                 "longitude": 4.26083
             },
             "optional": {
-                "website": "https://www.fotoclubdilbeek.be"
+                "website": "https://www.fotoclubdilbeek.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Analog photography still has a place here, in black and white or color, alongside digital."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Naast digitale fotografie is hier ook plaats voor film, in zwart-wit of kleur."
+                    }
+                ]
             }
         },
 
@@ -221,16 +256,31 @@
                 "nickName": "fcObjectiefHeverlee"
             },
             "coordinates": {
-                "latitude": 50.86459,
-                "longitude": 4.69377
+                "latitude": 50.87156,
+                "longitude": 4.66981
             },
             "optional": {
                 "website": "https://www.facebook.com/profile.php?id=100091349619392",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Has its own studio, where members learn to set up studio lighting, for example for headshots."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Heeft een eigen studio, waar leden leren zelf de studioverlichting op te stellen, bijvoorbeeld voor headshots."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
                         "author": "list maintainer",
                         "text": "Never listed before. Found on 27 Nov 2026 on the club list of the Verbond van Limburgse Fotokringen (vlfvzw.be). It is in Flemish Brabant, not Limburg. Its only web presence is a Facebook page. The pin is the town center."
+                    },
+                    {
+                        "date": "2026-12-16",
+                        "author": "list maintainer",
+                        "text": "The pin moved to Sint-Jorislaan in Heverlee, the street on the club's Facebook page. The postcode mentioned, 3450 (Geetbets), has no such street."
                     }
                 ]
             }
@@ -330,6 +380,16 @@
                 "longitude": 4.73137
             },
             "optional": {
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Probably started at the Raychem plant in Kessel-Lo, which its name echoes."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Vermoedelijk ontstaan bij de Raychem-vestiging in Kessel-Lo, waar de naam naar verwijst."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
@@ -494,6 +554,21 @@
 
         {
             "idPlus": {
+                "town": "Lovenjoel",
+                "fullName": "Fotoclub Lovenjoel",
+                "nickName": "fcLovenjoel"
+            },
+            "coordinates": {
+                "latitude": 50.85367,
+                "longitude": 4.78230
+            },
+            "optional": {
+                "website": "https://www.facebook.com/profile.php?id=61597348864355"
+            }
+        },
+
+        {
+            "idPlus": {
                 "town": "Lubbeek",
                 "fullName": "Camera Libra",
                 "nickName": "cameraLibra"
@@ -562,6 +637,31 @@
                     {
                         "language": "NL",
                         "value": "Houdt een vaste tentoonstelling in de patio van het gemeenschapscentrum, met om de tien weken zes nieuwe werken."
+                    }
+                ]
+            }
+        },
+
+        {
+            "idPlus": {
+                "town": "Pajottegem",
+                "fullName": "Natuurfotografen Pajottenland",
+                "nickName": "nfPajottenland"
+            },
+            "coordinates": {
+                "latitude": 50.78537,
+                "longitude": 4.10921
+            },
+            "optional": {
+                "website": "https://natuurfotografen.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "At its yearly exhibition, a visitor drawn at random receives a print from the photographer."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Op de jaarlijkse tentoonstelling wint een uitgelote bezoeker een afdruk, uit handen van de fotograaf."
                     }
                 ]
             }
@@ -667,6 +767,16 @@
             },
             "optional": {
                 "website": "https://www.facebook.com/PixLeeuw",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Founded around 2018."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Opgericht rond 2018."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-28",
@@ -789,11 +899,27 @@
                 "longitude": 4.30299
             },
             "optional": {
+                "website": "https://www.fotoclubdekorrel.be/web/",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "Every club evening is a competition in which members judge each other's work; each round's top 20 goes online."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Elke clubavond is een wedstrijd waarin de leden elkaars werk beoordelen; de top 20 van elke ronde komt online."
+                    }
+                ],
                 "logbook": [
                     {
                         "date": "2026-11-27",
                         "author": "list maintainer",
                         "text": "Never listed before. Found on 27 Nov 2026 on the club list of the Vlaams Brabantse Fotokringen (vbfweb.be). Its domain fotoclubdekorrel.be showed only an empty page on that day, so no website is set. The pin is the municipality center."
+                    },
+                    {
+                        "date": "2026-12-15",
+                        "author": "list maintainer",
+                        "text": "The domain now serves a club site at fotoclubdekorrel.be/web/, with competition results up to 26 Nov 2026, so it is set as the website."
                     }
                 ]
             }
@@ -835,7 +961,17 @@
                 "longitude": 4.46558
             },
             "optional": {
-                "website": "https://zefoda.be"
+                "website": "https://zefoda.be",
+                "remark": [
+                    {
+                        "language": "EN",
+                        "value": "At its annual salon, visitors vote for their favorite photos."
+                    },
+                    {
+                        "language": "NL",
+                        "value": "Op het jaarlijkse salon stemmen de bezoekers voor hun favoriete foto's."
+                    }
+                ]
             }
         },
 
