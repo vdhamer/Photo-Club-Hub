@@ -8,7 +8,7 @@
 import SwiftUI // for View
 import Photo_Club_Hub_Data // for ifDebugMode
 
-@available(iOS, obsoleted: 19.0, message: "Please use 'PreludeView2627' for versions about iOS 18.x")
+@available(iOS, obsoleted: 19.0, message: "Please use 'PreludeView2627' for versions above iOS 18.x")
 struct PreludeView1718: View {
 
     // MARK: - Constants
