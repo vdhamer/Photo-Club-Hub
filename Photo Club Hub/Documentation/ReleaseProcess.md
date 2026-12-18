@@ -32,7 +32,8 @@ there are two.
 | 3 | Run both test suites, push to origin, then pull changes on the release Mac | Dev → Release |
 | 4 | Archive, with a Release or RC version of Xcode | Release |
 | 5 | Distribute to App Store Connect | Release |
-| 6 | Keep the `.xcarchive` alongside earlier archives | Release |
+| 6a | Keep the `.xcarchive` alongside earlier archives | Release |
+| 6b | Duplicate the project folder as `Photo Club Hub - <version> b<number>` | Release |
 | 7 | Tag the archived commit `b<number>`, publish it as a pre-release GitHub Release | Dev |
 | 8 | Release to TestFlight; if promoted, tag `v<version>` and publish a full Release | Dev |
 | 9 | Back to step 1 | |
@@ -75,6 +76,20 @@ the commit its `b<number>` tag points at disagreeing. That is why the check move
 gate (step 4), where it is local, automatic and one machine earlier. ITMS-4238 remains the backstop,
 not the mechanism.
 
+**Step 6b — duplicate the folder before the next pull.** The copy records the project as it was archived,
+including what GitHub does not have: ignored files, Xcode user data and local git stashes. Make it on
+the release Mac straight after the upload, because the next pull moves the folder on to newer code.
+The version is written with underscores, as in `Photo Club Hub - 3_0_6 b4671`. *Duplicate* in Finder
+works, and so does this, run from the parent folder:
+
+```bash
+test ! -e "Photo Club Hub - 3_0_6 b4671" && cp -cRp "Photo Club Hub" "Photo Club Hub - 3_0_6 b4671"
+```
+
+Nothing enforces this step, and it was forgotten for build 4670. If that happens again, duplicate the
+snapshot of the next build and run `git reset --hard b<number>` in that duplicate only. That restores
+the tracked files exactly; the ignored files are then those of the later build.
+
 **Step 7 — every upload gets a tag**, regardless of whether the upload stays a pre-release or is released.
 
 **Step 8 — promotion is a decision, not Apple's timing.** App Store Connect is set to release
@@ -113,6 +128,7 @@ The table says which machine should do each thing, and how strictly that holds. 
 | Archiving with a Release or RC version of Xcode | release | enforced (by Apple) |
 | Uploading to TestFlight / App Store | release | policy |
 | Saving every TestFlight / App Store `.xcarchive` | release | policy |
+| Duplicating the project folder for every TestFlight / App Store upload | release | policy |
 | Archiving only from source pushed to origin | release | enforced (build phase script) |
 
 Most of the split is *not* technically enforced: both Macs can do everything in principle, so much
