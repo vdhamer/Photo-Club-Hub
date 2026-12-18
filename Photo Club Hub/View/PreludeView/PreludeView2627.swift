@@ -8,7 +8,7 @@
 import SwiftUI // for View
 import Photo_Club_Hub_Data // for inDebugMode
 
-/// The splash screen shown at launch, until the user moves on to the main tabs (`onFinished`).
+/// The splash screen shown at launch, until the user moves on to the main tabs (`onDoneWithPreludeScreen`).
 ///
 /// A rounded square shows a photo overlaid with a grid of `Const.maxCellRepeat` × `Const.maxCellRepeat` cells.
 /// Each of these cells holds the four colored squares of the app's logo. It starts fully zoomed in on one white cell
@@ -27,12 +27,11 @@ struct PreludeView2627: View {
         static let animationIntervalSeconds: TimeInterval = 8.5 // duration of animation in seconds
         static let crossHairsWidth: CGFloat = 2
         static let crossHairsColor: Color = Color(UIColor(white: 0.5, alpha: 0.5))
-        static let margin: CGFloat = 16 // space between the safe area and the square, and around the Next button
-        static let nextButtonSize: CGFloat = 55 // width and height of the Next button
+        static let margin: CGFloat = 16 // space between the safe area and the square, and around the debug panel
     }
 
     // filled during init(); @MainActor because callers pass MainActor-isolated methods
-    let onFinished: @MainActor () -> Void
+    let onDoneWithPreludeScreen: @MainActor () -> Void
 
     private let preludeImageStore = PreludeImageStore2627()
     @State private var preludeImage: PreludeImage2627? // set by .task; initial nil shows white until task runs
@@ -68,9 +67,40 @@ struct PreludeView2627: View {
         }
     }
 
-    /// Layers, back to front: the gradient background (a tap moves on to the main tabs), the square with the photo
-    /// and logo grid, the crosshairs, the Next button with the debug panel, and the text over the square.
+    /// Toolbar items need a NavigationStack to be drawn; the Prelude isn't inside one, so it gets its own.
+    /// Its top navigation bar stays hidden; only the bottom bar is used.
+    /// It does not disturb the centering in `layers`: the GeometryReader there still reports the safe-area insets.
     var body: some View {
+        NavigationStack {
+            layers
+                .toolbar(.hidden, for: .navigationBar)
+                .toolbar {
+                    // A bottom bar, because the system places and sizes it: on an iPhone Duo it moves into the
+                    // vertical bar along the side, sized like the main tabs' bar items. Elsewhere it floats along
+                    // the bottom, over the gradient. The other placements disappear with the hidden navigation bar.
+                    ToolbarSpacer(.flexible, placement: .bottomBar) // pushes Next to the trailing end
+                    ToolbarItem(placement: .bottomBar) {
+                        Button(action: onDoneWithPreludeScreen) {
+                            Label {
+                                Text(String(localized: "Next",
+                                            table: "PhotoClubHub.SwiftUI",
+                                            comment: "Button text"))
+                            } icon: { Image(systemName: "arrowshape.turn.up.forward.circle") }
+                        }
+                        .accessibilityHint(Text(String(localized: "Go to Clubs screen",
+                                                       table: "PhotoClubHub.SwiftUI",
+                                                       comment: "Button hint")))
+                        .buttonStyle(.glassProminent)
+                        .tint(.blue)
+                        .keyboardShortcut(.defaultAction) // Return key
+                    }
+                }
+        }
+    }
+
+    /// Layers, back to front: the gradient background (a tap moves on to the main tabs), the square with the photo
+    /// and logo grid, the crosshairs, the debug panel (seldom seen), and the text over the square.
+    private var layers: some View {
         ZStack {
             AngularGradient(gradient: Gradient(colors: [.white, .pchGreen,
                                                         .white, .pchBlue,
@@ -82,7 +112,7 @@ struct PreludeView2627: View {
             .brightness(colorScheme == .light ? 0.05 : -0.15)
             .ignoresSafeArea()
             .onTapGesture { // if user taps background, exit to main tabs
-                onFinished()
+                onDoneWithPreludeScreen()
             }
 
             GeometryReader { geo in
@@ -92,17 +122,11 @@ struct PreludeView2627: View {
                 // On the open Duo held in landscape mode, the vertical crosshair then lies on the fold.
                 // The GeometryReader stays inside the safe area: one that ignores it reports zero insets.
                 let insets: EdgeInsets = geo.safeAreaInsets // geo.size already excludes these
-                let contentWidth = geo.size.width - 2 * Const.margin
-                let contentHeight = geo.size.height - 2 * Const.margin
+                let contentWidth = max(0, geo.size.width - 2 * Const.margin) // ≥ 0: a layout pass can be at zero size
+                let contentHeight = max(0, geo.size.height - 2 * Const.margin)
                 let side = min(contentWidth, contentHeight)
                 let toDisplayCenter = CGSize(width: (insets.trailing - insets.leading) / 2,
                                              height: (insets.bottom - insets.top) / 2)
-                // On an iPhone Duo the Next button moves into that strip, where the tabs show their vertical bar:
-                // the negative padding reaches past the safe area to center the button in the strip.
-                // Elsewhere the leading and trailing insets are equal and the button stays inside the safe area.
-                let escapeHatchTrailingPadding = (insets.trailing - insets.leading) >= Const.nextButtonSize
-                    ? -(insets.trailing + Const.nextButtonSize) / 2
-                    : Const.margin
                 let cornerRadius = side * (UIDevice.isIPad ? 0.035 : 0.15)
                 let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
 
@@ -201,13 +225,13 @@ struct PreludeView2627: View {
                     .padding(Const.margin) // circle radius scales with the remaining width
                     .offset(toDisplayCenter)
 
-                EscapeHatch(onFinished: onFinished,
-                            size: CGSize(width: contentWidth, height: contentHeight),
-                            offset: offsetInCells,
-                            location: debugLocation,
-                            debugPanelVisible: $debugPanelVisible,
-                            crosshairsVisible: $crosshairsVisible)
-                    .padding([.top, .leading, .bottom], Const.margin).padding(.trailing, escapeHatchTrailingPadding)
+                EscapeHatch2627(onDoneWithPreludeScreen: onDoneWithPreludeScreen,
+                                size: CGSize(width: contentWidth, height: contentHeight),
+                                offset: offsetInCells,
+                                location: debugLocation,
+                                debugPanelVisible: $debugPanelVisible,
+                                crosshairsVisible: $crosshairsVisible)
+                    .padding(Const.margin)
 
                 Text(preludeText)
                     .foregroundColor(.black)
@@ -278,62 +302,6 @@ struct PreludeView2627: View {
         }
     }
 
-    /// The ways out of the Prelude screen other than tapping the background, along the bottom of the screen: the blue
-    /// Next button, and keyboard shortcuts for a hardware keyboard. Return, Space and Esc move on to the main tabs,
-    /// "d" toggles the debug panel shown bottom-left, and "c" toggles the crosshairs.
-    ///
-    /// Each shortcut has its own invisible Button: a Button takes only one `keyboardShortcut`, and the Next button
-    /// is an Image, which ignores shortcuts.
-    private struct EscapeHatch: View {
-        let onFinished: @MainActor () -> Void
-        let size: CGSize
-        let offset: OffsetVectorInCells2627
-        let location: CGPoint
-        @Binding var debugPanelVisible: Bool
-        @Binding var crosshairsVisible: Bool
-
-        var body: some View {
-            VStack {
-                Spacer()
-                HStack(alignment: .bottom) {
-                    DebugPanel2627(size: size, offset: offset, location: location, hidden: !debugPanelVisible)
-                    Spacer()
-                    Image(systemName: "arrowshape.turn.up.forward.circle")
-                        .accessibilityLabel(Text(String(localized: "Next",
-                                                        table: "PhotoClubHub.SwiftUI",
-                                                        comment: "Button text")))
-                        .accessibilityHint(Text((String(localized: "Go to Portfolios screen",
-                                                        table: "PhotoClubHub.SwiftUI",
-                                                        comment: "Button hint"))))
-                        .foregroundStyle(.white)
-                        .font(.system(size: 36))
-                        .frame(width: Const.nextButtonSize, height: Const.nextButtonSize)
-                        .glassEffect(.regular.interactive().tint(.blue))
-                        .onTapGesture {
-                            onFinished()
-                        }
-
-                    // Invisible buttons, one per shortcut: a Button can't take more than one .keyboardShortcut.
-                    Button(action: onFinished) { EmptyView() }.keyboardShortcut(.defaultAction) // Return key
-                    Button(action: onFinished) { EmptyView() }.keyboardShortcut(" ", modifiers: []) // space bar
-                    Button(action: onFinished) { EmptyView() }.keyboardShortcut(.cancelAction) // Esc key
-
-                    Button {
-                        debugPanelVisible.toggle()
-                    } label: { EmptyView() }
-                    .keyboardShortcut("d", modifiers: []) // d-key
-
-                    Button {
-                        crosshairsVisible.toggle()
-                    } label: { EmptyView() }
-                    .keyboardShortcut("c", modifiers: []) // c-key
-                }
-                .font(.title)
-            }
-
-        }
-    }
-
 }
 
 @available(iOS 26.0, *)
@@ -346,16 +314,16 @@ struct OffsetVectorInCells2627 {
 
 @available(iOS 26.0, *)
 #Preview("Prelude – Portrait", traits: .portrait) {
-    PreludeView2627(onFinished: {})
+    PreludeView2627(onDoneWithPreludeScreen: {})
 }
 
 @available(iOS 26.0, *)
 #Preview("Prelude – Landscape", traits: .landscapeLeft) {
-    PreludeView2627(onFinished: {})
+    PreludeView2627(onDoneWithPreludeScreen: {})
 }
 
 @available(iOS 26.0, *)
 #Preview("Prelude – Dark Mode") {
-    PreludeView2627(onFinished: {})
+    PreludeView2627(onDoneWithPreludeScreen: {})
         .preferredColorScheme(.dark)
 }
