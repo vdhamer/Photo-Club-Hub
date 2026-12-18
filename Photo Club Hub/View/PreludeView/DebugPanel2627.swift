@@ -12,8 +12,8 @@ import SwiftUI
 @available(iOS 26.0, *)
 struct DebugPanel2627: View {
     var size: CGSize
-    @Binding var offset: OffsetVectorInCells2627
-    @Binding var location: CGPoint
+    let offset: OffsetVectorInCells2627
+    let location: CGPoint
     var hidden: Bool
 
     var body: some View {
@@ -62,8 +62,8 @@ struct DebugPanel2627_Previews: PreviewProvider {
         GeometryReader {geo in
             HStack {
                 DebugPanel2627(size: geo.size,
-                               offset: DebugPanel2627_Previews.$offsetInCells,
-                               location: DebugPanel2627_Previews.$debugLocation,
+                               offset: DebugPanel2627_Previews.offsetInCells,
+                               location: DebugPanel2627_Previews.debugLocation,
                                hidden: false)
             }
             .onTapGesture { location in
