@@ -339,8 +339,7 @@ Tikken op het icoon verandert het in een interactieve afbeelding die illustreert
 Tikken *binnen* de afbeelding laat je naar hartenlust in- en uitzoomen. De app bevat hiervoor een klein aantal voorbeeld plaatjes.
 Tikken *buiten* de afbeelding sluit de Prelude af en toont de hoofdinterface van de app.
 
-Je ziet de Prelude-animatie opnieuw nadat je de app hebt afgesloten en opnieuw hebt gestart. Op grotere schermen (iPad)
-kan je vanuit de Clubs-tab met een knopje terug naar het Prelude scherm.
+Je ziet de Prelude-animatie opnieuw nadat je de app hebt afgesloten en opnieuw hebt gestart.
 
 Waarom zo'n fraai openingsscherm? Het was deels een leuke uitdaging om te maken (het draait daadwerkelijk
 op de GPU-kernen van je apparaat). Maar het helpt ook het logo van de app te verklaren: 

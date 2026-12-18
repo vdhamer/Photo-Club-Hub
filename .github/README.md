@@ -333,8 +333,7 @@ Tapping on the icon turns it into an interactive image illustrating how most dig
 Tapping *inside* the image allows you to zoom in or out to your heart's content. The app includes a small number of sample pictures for this.
 Tapping *outside* the image dismisses the Prelude and reveals the app's main interface.
 
-You will see the Prelude animation again after you shut down and restart the app. On larger screens (iPad),
-you can return to the Prelude screen from the `Clubs` tab using a button.
+You will see the Prelude animation again after you shut down and restart the app.
 
 Why provide such a fancy opening screen? Well, it was partly a nice challenge to make (it actually runs
 on your device's GPU cores). But it also helps explain the app's logo: the Bayer filter array indeed consists of an array of repeated
