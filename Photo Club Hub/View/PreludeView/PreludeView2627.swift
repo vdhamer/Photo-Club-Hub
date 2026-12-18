@@ -28,6 +28,7 @@ struct PreludeView2627: View {
         static let crossHairsWidth: CGFloat = 2
         static let crossHairsColor: Color = Color(UIColor(white: 0.5, alpha: 0.5))
         static let margin: CGFloat = 16 // space between the safe area and the square, and around the Next button
+        static let nextButtonSize: CGFloat = 55 // width and height of the Next button
     }
 
     // filled during init(); @MainActor because callers pass MainActor-isolated methods
@@ -45,12 +46,21 @@ struct PreludeView2627: View {
     @State private var debugLocation = CGPoint(x: 0, y: 0)
     @Environment(\.colorScheme) var colorScheme: ColorScheme // to distinguish .light and .dark modes
 
-    private func zoomInOutAnimated(_ location: CGPoint, geo: GeometryProxy) {
-        debugLocation = location // for debugging only
+    /// Handles a tap on the square or on the text over it, and animates the result over duration
+    /// `Const.animationIntervalSeconds`.
+    ///
+    /// When fully zoomed out, the tap zooms in on the tapped cell, which pans to the center.
+    /// In every other state, zoomed in or still animating, the tap zooms out to the whole photo.
+    /// - Parameters:
+    ///   - tapLocation: where the user tapped, measured from the top-left corner of the tapped view.
+    ///   - side: the width and height of the square, in points.
+    private func zoomInOutAnimated(_ tapLocation: CGPoint, side: CGFloat) {
+        debugLocation = tapLocation // used by DebugPanel
         withAnimation(.easeInOut(duration: Const.animationIntervalSeconds)) {
             if isZoomedOut { // if we are completely zoomed out at the time of the tap
+                // logScale changes first: intOffset() returns zero while isZoomedOut is still true.
                 logScale = log2(Const.maxCellRepeat) // zoom in
-                offsetInCells = intOffset(rect: geo.size, location: location)
+                offsetInCells = intOffset(rect: CGSize(width: side, height: side), tapLocation: tapLocation)
             } else {
                 offsetInCells = OffsetVectorInCells2627(x: 0, y: 0)
                 logScale = 0.0 // zoom out
@@ -58,6 +68,8 @@ struct PreludeView2627: View {
         }
     }
 
+    /// Layers, back to front: the gradient background (a tap moves on to the main tabs), the square with the photo
+    /// and logo grid, the crosshairs, the Next button with the debug panel, and the text over the square.
     var body: some View {
         ZStack {
             AngularGradient(gradient: Gradient(colors: [.white, .pchGreen,
@@ -74,7 +86,23 @@ struct PreludeView2627: View {
             }
 
             GeometryReader { geo in
-                let side = min(geo.size.width, geo.size.height)
+                // The square, crosshairs and text are sized to fit the safe area, but are centered on the display,
+                // like the gradient behind them. On an iPhone Duo the safe area loses a strip along one side
+                // (camera, clock, networks), which would otherwise push them off-center.
+                // On the open Duo held in landscape mode, the vertical crosshair then lies on the fold.
+                // The GeometryReader stays inside the safe area: one that ignores it reports zero insets.
+                let insets: EdgeInsets = geo.safeAreaInsets // geo.size already excludes these
+                let contentWidth = geo.size.width - 2 * Const.margin
+                let contentHeight = geo.size.height - 2 * Const.margin
+                let side = min(contentWidth, contentHeight)
+                let toDisplayCenter = CGSize(width: (insets.trailing - insets.leading) / 2,
+                                             height: (insets.bottom - insets.top) / 2)
+                // On an iPhone Duo the Next button moves into that strip, where the tabs show their vertical bar:
+                // the negative padding reaches past the safe area to center the button in the strip.
+                // Elsewhere the leading and trailing insets are equal and the button stays inside the safe area.
+                let escapeHatchTrailingPadding = (insets.trailing - insets.leading) >= Const.nextButtonSize
+                    ? -(insets.trailing + Const.nextButtonSize) / 2
+                    : Const.margin
                 let cornerRadius = side * (UIDevice.isIPad ? 0.035 : 0.15)
                 let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
 
@@ -132,9 +160,8 @@ struct PreludeView2627: View {
                         }
                     }
                     .scaleEffect(CGSize(width: pow(2, logScale), height: pow(2, logScale))) // does the zooming
-                    .offset(offset(frame: geo.size)) // does the panning
-                    .frame(width: min(geo.size.width, geo.size.height),
-                           height: min(geo.size.width, geo.size.height))
+                    .offset(panningOffset(frame: CGSize(width: side, height: side))) // handles the panning
+                    .frame(width: side, height: side)
                     .overlay(shape.stroke(.secondary, lineWidth: 2)) // border of rounded square
                     .clipShape(shape)
                     .contentShape(Rectangle())
@@ -154,8 +181,9 @@ struct PreludeView2627: View {
                             }
                     )
                     .onTapGesture { location in
-                        zoomInOutAnimated(location, geo: geo)
+                        zoomInOutAnimated(location, side: side)
                     }                        .frame(width: geo.size.width, height: geo.size.height)
+                    .offset(toDisplayCenter)
                     .task {
                         let img = await preludeImageStore.selectNextImage(increment: +1, sticky: true)
                         preludeImage = img
@@ -169,37 +197,44 @@ struct PreludeView2627: View {
                     .blendMode(.normal)
                     .opacity(isZoomedOut ? 0 : 25) // hack to influence animation: 0 : 1 would alter timing
                     .accessibilityHidden(true)
+                    .padding(Const.margin) // circle radius scales with the remaining width
+                    .offset(toDisplayCenter)
 
                 EscapeHatch(onFinished: onFinished,
-                            size: geo.size,
-                            offset: $offsetInCells,
-                            location: $debugLocation,
+                            size: CGSize(width: contentWidth, height: contentHeight),
+                            offset: offsetInCells,
+                            location: debugLocation,
                             debugPanelVisible: $debugPanelVisible,
                             crosshairsVisible: $crosshairsVisible)
+                    .padding([.top, .leading, .bottom], Const.margin).padding(.trailing, escapeHatchTrailingPadding)
 
                 Text(preludeText)
                     .foregroundColor(.black)
-                    .font(Font.custom("Gill Sans", size: 105*(min(geo.size.width, geo.size.height)/800))) // was 105
-                    .kerning((0/3)*(min(geo.size.width, geo.size.height)/800)) // was 140/3
-                    .offset(x: (0/3)*(min(geo.size.width, geo.size.height)/800)) // was 60/3
+                    .font(Font.custom("Gill Sans", size: 105*(side/800))) // was 105
                     .opacity(isZoomedOut ? 0 : 1)
-                    .frame(width: geo.size.width, height: geo.size.height)
+                    .frame(width: contentWidth, height: contentHeight)
                     .onTapGesture { location in
-                        zoomInOutAnimated(location, geo: geo)
+                        zoomInOutAnimated(location, side: side)
                     }
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .offset(toDisplayCenter)
                     .dynamicTypeSize(DynamicTypeSize.large ...
                                      DynamicTypeSize.large) // don't let DynamicType change WAALRE size
 
             } // GeometryReader
             .compositingGroup() // This triggers use of Metal framework
             // .drawingGroup() would also trigger use of Metal framework but gives fopen() warnings on first run
-            .padding()
 
         }
 
     }
 
-    private func offset(frame rect: CGSize) -> CGSize { // used to position large image in the middle of a cell
+    /// The panning offset that puts cell `offsetInCells` in the middle of the square.
+    ///
+    /// The offset grows with the zoom factor `pow(2, logScale)`, so the pan animates together with the zoom.
+    /// Fully zoomed out, the whole photo shows and there is nothing to pan.
+    /// - Parameter rect: the size of the square, in points.
+    private func panningOffset(frame rect: CGSize) -> CGSize {
         guard isZoomedOut == false else { return .zero }
         let shortFrameDimension: Double = min(rect.width, rect.height)
         let cellPitchInPixels: Double = shortFrameDimension/Const.maxCellRepeat
@@ -208,16 +243,24 @@ struct PreludeView2627: View {
         return offset
     }
 
-    private func intOffset(rect: CGSize, location: CGPoint)
-            -> OffsetVectorInCells2627 { // to translate tap to selected cell
+    /// Converts a tap on the zoomed-out square into the cell to zoom in on. The result is a whole number of cells,
+    /// counted from the tapped cell to the center: positive when the tap is left of or above the center.
+    /// - Parameters:
+    ///   - rect: the size of the square, in points.
+    ///   - location: the tap location, measured from the square's top-left corner.
+    /// - Returns: zero while `isZoomedOut` is true, which is why `zoomInOutAnimated` sets `logScale` before calling it.
+    private func intOffset(rect: CGSize, tapLocation: CGPoint)
+            -> OffsetVectorInCells2627 {
         guard isZoomedOut == false else { return OffsetVectorInCells2627(x: 0, y: 0) }
         let shortFrameDimension = min(rect.width, rect.height)
         let halfFrameDimension = shortFrameDimension / 2
         let cellPitchInPixels = shortFrameDimension/Const.maxCellRepeat
-        return OffsetVectorInCells2627(x: Int((((halfFrameDimension - location.x) / cellPitchInPixels)).rounded()),
-                                       y: Int((((halfFrameDimension - location.y) / cellPitchInPixels)).rounded()))
+        return OffsetVectorInCells2627(x: Int((((halfFrameDimension - tapLocation.x) / cellPitchInPixels)).rounded()),
+                                       y: Int((((halfFrameDimension - tapLocation.y) / cellPitchInPixels)).rounded()))
     }
 
+    /// The large text over the zoomed-in square. It is normally the app's name, replaced by a warning when data
+    /// loading is manual, or in a Debug build (except while taking App Store screenshots of the Debug build).
     private var preludeText: String {
         if Settings.manualDataLoading {
             String(localized: "Manual loading",
@@ -234,11 +277,17 @@ struct PreludeView2627: View {
         }
     }
 
+    /// The ways out of the Prelude screen other than tapping the background, along the bottom of the screen: the blue
+    /// Next button, and keyboard shortcuts for a hardware keyboard. Return, Space and Esc move on to the main tabs,
+    /// "d" toggles the debug panel shown bottom-left, and "c" toggles the crosshairs.
+    ///
+    /// Each shortcut has its own invisible Button: a Button takes only one `keyboardShortcut`, and the Next button
+    /// is an Image, which ignores shortcuts.
     private struct EscapeHatch: View {
         let onFinished: @MainActor () -> Void
         let size: CGSize
-        @Binding var offset: OffsetVectorInCells2627
-        @Binding var location: CGPoint
+        let offset: OffsetVectorInCells2627
+        let location: CGPoint
         @Binding var debugPanelVisible: Bool
         @Binding var crosshairsVisible: Bool
 
@@ -246,7 +295,7 @@ struct PreludeView2627: View {
             VStack {
                 Spacer()
                 HStack(alignment: .bottom) {
-                    DebugPanel2627(size: size, offset: $offset, location: $location, hidden: !debugPanelVisible)
+                    DebugPanel2627(size: size, offset: offset, location: location, hidden: !debugPanelVisible)
                     Spacer()
                     Image(systemName: "arrowshape.turn.up.forward.circle")
                         .accessibilityLabel(Text(String(localized: "Next",
@@ -257,22 +306,16 @@ struct PreludeView2627: View {
                                                         comment: "Button hint"))))
                         .foregroundStyle(.white)
                         .font(.system(size: 36))
-                        .frame(width: 65, height: 65)
+                        .frame(width: Const.nextButtonSize, height: Const.nextButtonSize)
                         .glassEffect(.regular.interactive().tint(.blue))
                         .onTapGesture {
                             onFinished()
                         }
-                        .keyboardShortcut(.defaultAction) // return key
 
-                    Button { // can't add multiple .keyboardShortcuts to same Button
-                        onFinished()
-                    } label: { EmptyView() }
-                    .keyboardShortcut(" ", modifiers: []) // cannot support more than one shortcut
-
-                    Button {
-                        onFinished()
-                    } label: { EmptyView() }
-                    .keyboardShortcut(.cancelAction) // Esc key
+                    // Invisible buttons, one per shortcut: a Button can't take more than one .keyboardShortcut.
+                    Button(action: onFinished) { EmptyView() }.keyboardShortcut(.defaultAction) // Return key
+                    Button(action: onFinished) { EmptyView() }.keyboardShortcut(" ", modifiers: []) // space bar
+                    Button(action: onFinished) { EmptyView() }.keyboardShortcut(.cancelAction) // Esc key
 
                     Button {
                         debugPanelVisible.toggle()
