@@ -85,7 +85,8 @@ struct PreludeView1718: View {
                                                                               geo.size.height) * 0.15)),
                                                 style: .continuous)) // approximate iOS app icon rounding
                     .contentShape(Rectangle())
-                    .onTapGesture { location in
+                    .gesture(SpatialTapGesture().onEnded { value in
+                        let location = value.location
                         debugLocation = location
                         withAnimation(.easeInOut(duration: 7)) { // carefull: code is duplicated twice ;-(
                             if logScale == 0.0 { // if we are completely zoomed out at the time of the tap
@@ -96,7 +97,7 @@ struct PreludeView1718: View {
                                 logScale = 0.0 // zoom out
                             }
                         }
-                    }
+                    })
                     .frame(width: geo.size.width, height: geo.size.height)
                 }
 
@@ -118,7 +119,8 @@ struct PreludeView1718: View {
                     .offset(x: (0/3)*(min(geo.size.width, geo.size.height)/800)) // was 60/3
                     .opacity(logScale == 0  ? 0 : 1)
                     .frame(width: geo.size.width, height: geo.size.height)
-                    .onTapGesture { location in
+                    .gesture(SpatialTapGesture().onEnded { value in
+                        let location = value.location
                         debugLocation = location // for debugging only
                         ifDebugPrint("Tap location: (\(location.x),\(location.y))")
                         withAnimation(.easeInOut(duration: 7)) { // carefull: code is duplicated twice ;-(
@@ -130,7 +132,7 @@ struct PreludeView1718: View {
                                 logScale = 0.0 // zoom out
                             }
                         }
-                    }
+                    })
                     .dynamicTypeSize(DynamicTypeSize.large ...
                                      DynamicTypeSize.large) // don't let DynamicType change WAALRE size
 

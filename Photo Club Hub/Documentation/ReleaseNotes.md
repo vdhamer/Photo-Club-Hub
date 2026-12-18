@@ -16,6 +16,8 @@ USER-FACING BUG FIXES
 
 - **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
 
+- **Zooming in on the opening screen lands where you tapped.** After zooming out of the opening picture, a tap zoomed in on the spot you had tapped the time before, instead of the spot you just tapped. It now zooms in on the right spot. ([#924](https://github.com/vdhamer/Photo-Club-Hub/issues/924))
+
 <details>
 <summary><b>DATA</b>: 64 clubs added: 31 in Luxembourg, 22 in the Netherlands, 11 in Belgium</summary>
 

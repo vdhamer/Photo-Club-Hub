@@ -180,9 +180,10 @@ struct PreludeView2627: View {
                                 }
                             }
                     )
-                    .onTapGesture { location in
-                        zoomInOutAnimated(location, side: side)
-                    }                        .frame(width: geo.size.width, height: geo.size.height)
+                    .gesture(SpatialTapGesture().onEnded { value in
+                        zoomInOutAnimated(value.location, side: side)
+                    })
+                    .frame(width: geo.size.width, height: geo.size.height)
                     .offset(toDisplayCenter)
                     .task {
                         let img = await preludeImageStore.selectNextImage(increment: +1, sticky: true)
@@ -213,9 +214,9 @@ struct PreludeView2627: View {
                     .font(Font.custom("Gill Sans", size: 105*(side/800))) // was 105
                     .opacity(isZoomedOut ? 0 : 1)
                     .frame(width: contentWidth, height: contentHeight)
-                    .onTapGesture { location in
-                        zoomInOutAnimated(location, side: side)
-                    }
+                    .gesture(SpatialTapGesture().onEnded { value in
+                        zoomInOutAnimated(value.location, side: side)
+                    })
                     .frame(width: geo.size.width, height: geo.size.height)
                     .offset(toDisplayCenter)
                     .dynamicTypeSize(DynamicTypeSize.large ...
