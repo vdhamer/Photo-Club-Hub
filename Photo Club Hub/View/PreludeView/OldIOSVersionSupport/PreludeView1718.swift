@@ -8,6 +8,9 @@
 import SwiftUI // for View
 import Photo_Club_Hub_Data // for ifDebugMode
 
+/// The iOS 17–18 version of the splash screen; see `PreludeView2627` for how it works.
+/// This copy is frozen: it shows a single photo (no swiping, no copyright notice) and lacks the
+/// dark-mode tweak and the iPhone Duo layout. It goes away when the deployment target reaches iOS 26.
 @available(iOS, obsoleted: 19.0, message: "Please use 'PreludeView2627' for versions above iOS 18.x")
 struct PreludeView1718: View {
 

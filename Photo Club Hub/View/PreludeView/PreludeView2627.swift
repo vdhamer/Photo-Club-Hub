@@ -8,6 +8,14 @@
 import SwiftUI // for View
 import Photo_Club_Hub_Data // for inDebugMode
 
+/// The splash screen shown at launch, until the user moves on to the main tabs (`onFinished`).
+///
+/// A rounded square shows a photo overlaid with a grid of `Const.maxCellRepeat` × `Const.maxCellRepeat` cells.
+/// Each of these cells holds the four colored squares of the app's logo. It starts fully zoomed in on one white cell
+/// (`PreludeImage2627.whiteCoordinates`), so the screen opens on what looks like the app icon.
+/// A tap zooms out to the whole photo, a second tap zooms back in on the cell that was tapped.
+/// Zooming out fades out the central text, normally the app's name, and zooming back in fades it in again.
+/// Minor detail: a horizontal swipe on the square shows the previous or next photo.
 @available(iOS 26.0, *)
 struct PreludeView2627: View {
 
@@ -19,6 +27,7 @@ struct PreludeView2627: View {
         static let animationIntervalSeconds: TimeInterval = 8.5 // duration of animation in seconds
         static let crossHairsWidth: CGFloat = 2
         static let crossHairsColor: Color = Color(UIColor(white: 0.5, alpha: 0.5))
+        static let margin: CGFloat = 16 // space between the safe area and the square, and around the Next button
     }
 
     // filled during init(); @MainActor because callers pass MainActor-isolated methods
