@@ -10,6 +10,12 @@ USER-FACING CHANGES
 
 - **6 more clubs that use the Fotoclubsite.nl website builder.** Five are in the Netherlands and one is in Flanders. None of them is a member of the Fotobond. ([Data#138](https://github.com/vdhamer/Photo-Club-Hub-Data/issues/138))
 
+- **The opening screen on the foldable iPhone Duo.** The photo square on the opening screen is now in the middle of the screen, whether the iPhone Duo is folded or open. The blue Next button sits in the bar along the side, where the tabs keep their buttons. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848))
+
+USER-FACING BUG FIXES
+
+- **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
+
 <details>
 <summary><b>DATA</b>: 64 clubs added: 31 in Luxembourg, 22 in the Netherlands, 11 in Belgium</summary>
 
