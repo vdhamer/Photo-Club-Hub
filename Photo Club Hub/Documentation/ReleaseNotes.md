@@ -12,6 +12,8 @@ USER-FACING CHANGES
 
 - **The opening screen on the foldable iPhone Duo.** The photo square on the opening screen is now in the middle of the screen, whether the iPhone Duo is folded or open. The blue Next button sits in the bar along the side, where the tabs keep their buttons. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848))
 
+- **The Next button on the opening screen is a standard button.** It is now the same kind of button the app uses in its other bars, so iOS gives it its usual size on every iPhone and iPad, a little smaller than before. It stays blue, at the bottom right, or on the iPhone Duo in the bar along the side. ([#925](https://github.com/vdhamer/Photo-Club-Hub/issues/925))
+
 USER-FACING BUG FIXES
 
 - **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
