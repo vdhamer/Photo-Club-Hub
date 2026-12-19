@@ -542,22 +542,8 @@
         }
       }
     },
-    "Go to Portfolios screen" : {
-      "comment" : "Button hint",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go to Portfolios screen"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Naar het Portfolio’s scherm"
-          }
-        }
-      }
+    "Go to Clubs screen" : {
+      "comment" : "Button hint"
     },
     "Highlight Fotobond clubs" : {
       "comment" : "Label of toggle in Settings",
@@ -1341,23 +1327,6 @@
         }
       }
     },
-    "Show prospective members" : {
-      "comment" : "Label of toggle in Settings",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show prospective members"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toon aspirant-leden"
-          }
-        }
-      }
-    },
     "Show out-of-scope %@" : {
       "comment" : "Label of toggle in Settings: also show clubs and/or museums left out",
       "localizations" : {
@@ -1371,6 +1340,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toon buiten scope %@"
+          }
+        }
+      }
+    },
+    "Show prospective members" : {
+      "comment" : "Label of toggle in Settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show prospective members"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon aspirant-leden"
           }
         }
       }
