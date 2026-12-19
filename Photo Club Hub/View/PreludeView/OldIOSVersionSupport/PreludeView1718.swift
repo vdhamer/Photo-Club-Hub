@@ -21,7 +21,7 @@ struct PreludeView1718: View {
     private let crossHairsWidth: CGFloat = 2
     private let crossHairsColor: Color = Color(UIColor(white: 0.5, alpha: 0.5))
 
-    let onFinished: @MainActor () -> Void // @MainActor because callers pass MainActor-isolated methods
+    let onDoneWithPreludeScreen: @MainActor () -> Void // @MainActor because callers pass MainActor-isolated methods
 
     // MARK: - State variables
     @State private var offsetInCells = OffsetVectorInCells1718(x: 8, y: 6) // # of cell units left/above imagecenter
@@ -42,7 +42,7 @@ struct PreludeView1718: View {
             .brightness(0.05)
             .ignoresSafeArea()
             .onTapGesture { // if user taps background, exit to main tabs
-                onFinished()
+                onDoneWithPreludeScreen()
             }
 
             GeometryReader { geo in
@@ -105,7 +105,7 @@ struct PreludeView1718: View {
                     .stroke(crossHairsColor, lineWidth: crossHairsWidth)
                     .blendMode(.normal)
 
-                EscapeHatch(onFinished: onFinished,
+                EscapeHatch(onDoneWithPreludeScreen: onDoneWithPreludeScreen,
                             size: geo.size,
                             offset: $offsetInCells,
                             location: $debugLocation,
@@ -180,7 +180,7 @@ struct PreludeView1718: View {
     }
 
     private struct EscapeHatch: View {
-        let onFinished: @MainActor () -> Void
+        let onDoneWithPreludeScreen: @MainActor () -> Void
         let size: CGSize
         @Binding var offset: OffsetVectorInCells1718
         @Binding var location: CGPoint
@@ -194,7 +194,7 @@ struct PreludeView1718: View {
                     DebugPanel1718(size: size, offset: $offset, location: $location, hidden: !debugPanelVisible)
                     Spacer()
                     Button {
-                        onFinished()
+                        onDoneWithPreludeScreen()
                     } label: {
                         Image(systemName: "arrowshape.turn.up.forward.circle")
                             .font(.largeTitle)
@@ -204,17 +204,17 @@ struct PreludeView1718: View {
                     .accessibilityLabel(Text(String(localized: "Next",
                                                     table: "PhotoClubHub.SwiftUI",
                                                     comment: "Button text")))
-                    .accessibilityHint(Text(String(localized: "Go to Portfolios screen",
+                    .accessibilityHint(Text(String(localized: "Go to Clubs screen",
                                                    table: "PhotoClubHub.SwiftUI",
                                                    comment: "Button hint")))
 
                     Button { // can't add multiple .keyboardShortcuts to same Button
-                        onFinished()
+                        onDoneWithPreludeScreen()
                     } label: { EmptyView() }
                     .keyboardShortcut(" ", modifiers: []) // cannot support more than one shortcut
 
                     Button {
-                        onFinished()
+                        onDoneWithPreludeScreen()
                     } label: { EmptyView() }
                     .keyboardShortcut(.cancelAction) // Esc key
 
@@ -248,11 +248,11 @@ struct OffsetVectorInCells1718 {
 struct Prelude1718_Previews: PreviewProvider {
     static var previews: some View {
         Group {
-            PreludeView1718(onFinished: {})
+            PreludeView1718(onDoneWithPreludeScreen: {})
                 .previewInterfaceOrientation(.portrait)
-            PreludeView1718(onFinished: {})
+            PreludeView1718(onDoneWithPreludeScreen: {})
                 .previewInterfaceOrientation(.landscapeLeft)
-            PreludeView1718(onFinished: {})
+            PreludeView1718(onDoneWithPreludeScreen: {})
                 .environment(\.colorScheme, .dark)
         }
     }

@@ -65,9 +65,9 @@ struct RootView: View {
     @ViewBuilder
     private var preludeView: some View {
         if #unavailable(iOS 26) {
-            PreludeView1718(onFinished: finish)
+            PreludeView1718(onDoneWithPreludeScreen: finish)
         } else {
-            PreludeView2627(onFinished: finish)
+            PreludeView2627(onDoneWithPreludeScreen: finish)
         }
     }
 
