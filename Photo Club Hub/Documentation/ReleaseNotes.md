@@ -20,6 +20,10 @@ USER-FACING BUG FIXES
 
 - **Zooming in on the opening screen lands where you tapped.** After zooming out of the opening picture, a tap zoomed in on the spot you had tapped the time before, instead of the spot you just tapped. It now zooms in on the right spot. ([#924](https://github.com/vdhamer/Photo-Club-Hub/issues/924))
 
+- **A search shows its results from the top.** On the Maps and People tabs, typing a search while scrolled down the list could jump to the end, showing the gray notes at the bottom with the last result cut off, or on People no result at all. On Clubs, a search could leave the first matches out of sight above the screen. The list now scrolls to the first result. Clearing the search takes you back to where you were on Maps and People, and on Clubs it reverts to the spot you were looking at in view, among its club's other members. ([#926](https://github.com/vdhamer/Photo-Club-Hub/issues/926))
+
+- **The Readme calls the tabs "tabs".** Its paragraph on searching and two picture captions spoke of the Maps, Clubs, People and Settings "screens". They now say "tab", in English and in Dutch. A minor detail.
+
 <details>
 <summary><b>DATA</b>: 64 clubs added: 31 in Luxembourg, 22 in the Netherlands, 11 in Belgium</summary>
 
