@@ -48,7 +48,8 @@ struct PhotographersListView2627: View {
     @FetchRequest(sortDescriptors: [], animation: .default)
     var memberPortfolios: FetchedResults<MemberPortfolio>
     @State var didApplyPreset = false
-    @State var scrollPositionID: ObjectIdentifier?
+    @State var scrollPositionID: ObjectIdentifier? // the photographer at the top; also read by a search (#926)
+    private static let listTopID = "listTop"
     private var navigationTitle = String(localized: "People",
                                          table: "PhotoClubHub.SwiftUI",
                                          comment: "Title of page with list of photographers")
@@ -73,6 +74,7 @@ struct PhotographersListView2627: View {
                                          selectedPortfolio: $selectedPortfolio)
             }
             .scrollTargetLayout() // unit of vertical "smart" scrolling
+            .id(Self.listTopID) // where a search scrolls to (#926)
 
             VStack(alignment: .leading) {
                 Text("Photographers_Caption_1",
@@ -125,6 +127,8 @@ struct PhotographersListView2627: View {
             .foregroundColor(Color.secondary)
 
         } // ScrollView
+        .scrollsToSearchResults(searchText: searchText.wrappedValue, // first modifier, as an extension of ScrollView
+                                listTopID: Self.listTopID, topCardID: scrollPositionID)
         .scrollPosition(id: $scrollPositionID, anchor: .top)
         .onAppear { applyScrollPresetIfReady() }
         .onChange(of: photographers.count) { _, _ in applyScrollPresetIfReady() }

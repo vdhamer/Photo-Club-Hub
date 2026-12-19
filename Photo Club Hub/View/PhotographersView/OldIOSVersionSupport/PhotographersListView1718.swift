@@ -28,6 +28,8 @@ struct PhotographersListView1718: View {
     @State private var selectedPortfolio: MemberPortfolio?
     var searchText: Binding<String>
     @State private var isSearchPresented = false
+    @State private var scrollPositionID: ObjectIdentifier? // the photographer at the top, read by a search (#926)
+    private static let listTopID = "listTop"
     /// Single instance shared by all thumbnails and the portfolio destination to avoid repeated WKWebView allocation.
     /// Stored in @State so it survives re-initialization of this view struct.
     @State private var wkWebView = WKWebView()
@@ -59,6 +61,7 @@ struct PhotographersListView1718: View {
                                          selectedPortfolio: $selectedPortfolio)
             }
             .scrollTargetLayout() // unit of vertical "smart" scrolling
+            .id(Self.listTopID) // where a search scrolls to (#926)
 
             VStack(alignment: .leading) {
                 Text("Photographers_Caption_1",
@@ -123,6 +126,9 @@ struct PhotographersListView1718: View {
             .foregroundColor(Color.secondary)
 
         } // ScrollView
+        .scrollsToSearchResults(searchText: searchText.wrappedValue, // first modifier, as an extension of ScrollView
+                                listTopID: Self.listTopID, topCardID: scrollPositionID)
+        .scrollPosition(id: $scrollPositionID, anchor: .top)
         .padding(.horizontal)
         .scrollTargetBehavior(.viewAligned) // iOS 17 smart scrolling
         .contentMargins(.horizontal, -5, for: .scrollIndicators) // iOS 17 smart scrolling

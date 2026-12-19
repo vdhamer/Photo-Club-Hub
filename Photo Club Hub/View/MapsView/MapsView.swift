@@ -39,7 +39,8 @@ struct MapsView: View {
     // properties must stay here (property wrappers can't be declared in extensions) and are
     // not `private` so that the extension file can access them.
     @State var didApplyPreset = false
-    @State var scrollPositionID: OrganizationID? // which club to show, set in MapsView+Screenshot
+    @State var scrollPositionID: OrganizationID? // the club at the top; set in MapsView+Screenshot, read by a search
+    private static let listTopID = "listTop"
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {
@@ -60,6 +61,7 @@ struct MapsView: View {
                     searchText: $searchText)
             }
             .scrollTargetLayout()
+            .id(Self.listTopID) // where a search scrolls to (#926)
 
             VStack(alignment: .leading) {
                 Text("Organizations_Caption_1",
@@ -77,6 +79,8 @@ struct MapsView: View {
             .foregroundColor(Color.secondary)
             .padding(.horizontal)
         } // ScrollView
+        .scrollsToSearchResults(searchText: searchText, // first modifier, as an extension of ScrollView
+                                listTopID: Self.listTopID, topCardID: scrollPositionID)
 
         .environment(\.locationAccess, locationManager.access) // MapsViewMap hides its location button without it
         .scrollTargetBehavior(.viewAligned) // iOS 17 smart scrolling
@@ -100,7 +104,7 @@ struct MapsView: View {
             // Nothing in this block after startCurrentLocationUpdates() runs until the task is cancelled.
             try? await locationManager.startCurrentLocationUpdates()
         }
-        .scrollPosition(id: $scrollPositionID)
+        .scrollPosition(id: $scrollPositionID, anchor: .top) // .top: the card whose top is at the top (#926)
         .onAppear { applyScrollPresetIfReady() }
         .onChange(of: organizations.count) { _, _ in applyScrollPresetIfReady() }
         .navigationTitle(modelToHoldSettings.settings.organizationLabel())

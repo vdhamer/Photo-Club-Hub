@@ -37,6 +37,7 @@ struct MemberPortfolioView: View {
     /// The text bound to the search field used to filter the (section) list of members
     @State private var searchText: String = ""
     @State private var isSearchPresented = false
+    private static let listTopID = "listTop"
 
     // Screenshot pipeline logic lives in MemberPortfolioView+Screenshot.swift.
     // These stored properties must stay here (property wrappers can't be declared in extensions)
@@ -74,6 +75,7 @@ struct MemberPortfolioView: View {
                     TipView(ReadmeTip())
                         .calloutTipStyle(tint: .clubsColor)
                 }
+                .id(Self.listTopID) // where a search scrolls to (#926)
                 FilteredMemberPortfoliosView(memberPredicate: settingsModel.settings.memberPredicate,
                                              couldShowMembers: settingsModel.settings.couldShowMembers,
                                              couldShowOrganizationTraits:
@@ -81,6 +83,7 @@ struct MemberPortfolioView: View {
                                              searchText: $searchText,
                                              selectedPortfolio: $selectedPortfolio)
             }
+            .scrollsToSearchResults(searchText: searchText, listTopID: Self.listTopID) // first: extends List
             .listStyle(.plain)
             .animation(.default, value: searchText) // sections fade in/out as the Search text changes
             .searchable(text: $searchText,
