@@ -223,13 +223,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entering any part of a person’s name in the Search bar (on the _Clubs_ and _People_ screens) will find people with that name. The _Clubs_ screen also supports searching on Expertise. The _Maps_ screen simultaneously searches for matches in the club/museum name and in its specified location (“town”)."
+            "value" : "Entering any part of a person’s name in the Search bar (on the _Clubs_ and _People_ tabs) will find people with that name. The _Clubs_ tab also supports searching on Expertise. The _Maps_ tab simultaneously searches for matches in the club/museum name and in its specified location (“town”)."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In het _Clubs_ scherm kan men zowel op de naam van de fotograaf als op een expertisegebied zoeken. In het _Personen_ scherm kan men op naam van de fotograaf zoeken. In het _Kaarten_ scherm kan men zowel op de clubnaam als op gemeente zoeken."
+            "value" : "Op de _Clubs_ tab kan men zowel op de naam van de fotograaf als op een expertisegebied zoeken. Op de _Personen_ tab kan men op naam van de fotograaf zoeken. Op de _Kaarten_ tab kan men zowel op de clubnaam als op gemeente zoeken."
           }
         }
       }
@@ -1254,19 +1254,19 @@
         }
       }
     },
-    "The _Clubs_ screen supports searching on name and expertise." : {
+    "The _Clubs_ tab supports searching on name and expertise." : {
       "comment" : "Figure caption about Search Bar on the Readme page",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The _Clubs_ screen supports searching on name and expertise."
+            "value" : "The _Clubs_ tab supports searching on name and expertise."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je kunt op het Clubs scherm zowel op naam als expertise zoeken."
+            "value" : "Je kunt op de Clubs tab zowel op naam als expertise zoeken."
           }
         }
       }
@@ -1305,19 +1305,19 @@
         }
       }
     },
-    "The Settings screen." : {
+    "The Settings tab." : {
       "comment" : "Caption of an image on the Readme page",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The Settings screen."
+            "value" : "The Settings tab."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het Instellingen scherm in de app."
+            "value" : "De Instellingen tab in de app."
           }
         }
       }
