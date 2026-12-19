@@ -35,7 +35,7 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                 ReadmeCaptionedImage("Search-bar-26",
                                      imageSize: CGSize(width: geo.size.width * 0.8, height: 350),
                                      caption: LocalizedStringResource(
-                                        "The _Clubs_ screen supports searching on name and expertise.",
+                                        "The _Clubs_ tab supports searching on name and expertise.",
                                         table: "PhotoClubHub.Readme",
                                         comment: "Figure caption about Search Bar on the Readme page"
                                      ),
@@ -45,7 +45,7 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                 ReadmeCaptionedImage("Search-bar-18",
                                      imageSize: CGSize(width: geo.size.width * 0.8, height: 350),
                                      caption: LocalizedStringResource(
-                                        "The _Clubs_ screen supports searching on name and expertise.",
+                                        "The _Clubs_ tab supports searching on name and expertise.",
                                         table: "PhotoClubHub.Readme",
                                         comment: "Figure caption about Search Bar on the Readme page",
                                      ),
@@ -232,7 +232,7 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                           geo: geo)
             ReadmeCaptionedImage("Settings",
                                  imageSize: CGSize(width: geo.size.width * 0.8, height: 400),
-                                 caption: LocalizedStringResource("The Settings screen.",
+                                 caption: LocalizedStringResource("The Settings tab.",
                                                                   table: "PhotoClubHub.Readme",
                                                                   comment: "Caption of an image on the Readme page"))
             Text(verbatim: "")
