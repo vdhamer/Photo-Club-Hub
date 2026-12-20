@@ -28,7 +28,8 @@ struct ReadmeView: View {
                     VStack {
                         ReadmeSectionOnApp(geo: geo)
                         ReadmeSectionOnConcept(geo: geo)
-                        ReadmeSectionOnFeaturesAndTips(geo: geo)
+                        ReadmeSectionOnFeaturesAndTipsPt1(geo: geo)
+                        ReadmeSectionOnFeaturesAndTipsPt2(geo: geo)
                         ReadmeSectionOnSupportedPlatforms(geo: geo)
                         ReadmeSectionOnHowYouCanHelp(geo: geo)
 

@@ -44,6 +44,7 @@ struct PreludeView2627: View {
     @State private var debugPanelVisible = false // displays DebugPanel view, can be toggled via "d" on keyboard
     @State private var debugLocation = CGPoint(x: 0, y: 0)
     @Environment(\.colorScheme) var colorScheme: ColorScheme // to distinguish .light and .dark modes
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular
 
     /// Handles a tap on the square or on the text over it, and animates the result over duration
     /// `Const.animationIntervalSeconds`.
@@ -127,7 +128,7 @@ struct PreludeView2627: View {
                 let side = min(contentWidth, contentHeight)
                 let toDisplayCenter = CGSize(width: (insets.trailing - insets.leading) / 2,
                                              height: (insets.bottom - insets.top) / 2)
-                let cornerRadius = side * (UIDevice.isIPad ? 0.035 : 0.15)
+                let cornerRadius = side * (bothSizeClassesRegular ? 0.035 : 0.15)
                 // Concentric with the display's corners, as Apple recommends. The square sits too far from them for
                 // that to round it at all, so `minimum` gives every device its look (#922).
                 let shape = ConcentricRectangle(corners: .concentric(minimum: .fixed(cornerRadius)), isUniform: true)
@@ -178,7 +179,7 @@ struct PreludeView2627: View {
                                     }
                                     .buttonStyle(.glass)
                                     .opacity(isZoomedOut ? 1 : -5) // hack to influence animation timing
-                                    .padding(UIDevice.isIPad ? cornerRadius*0.25 : cornerRadius*0.08)
+                                    .padding(bothSizeClassesRegular ? cornerRadius*0.25 : cornerRadius*0.08)
                                     if img.copyrightAlignment.isLeading { Spacer() } // push to leading
                                 }
                                 if img.copyrightAlignment.isTop { Spacer() } // push to top

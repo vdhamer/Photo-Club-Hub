@@ -1,5 +1,5 @@
 //
-//  ReadmeSectionOnFeaturesAndTips.swift
+//  ReadmeSectionOnFeaturesAndTipsPt1.swift
 //  Photo Club Hub
 //
 //  Created by Peter van den Hamer on 24/04/2026.
@@ -8,9 +8,12 @@
 import SwiftUI // for View
 import Photo_Club_Hub_Data // for types like Organization
 
-struct ReadmeSectionOnFeaturesAndTips: View {
+/// First half of the "Features and Tips" chapter, §3.01 to §3.06. `ReadmeSectionOnFeaturesAndTips2` contains the second half
+/// to avoid exceeding SwiftLint's `type_body_length`.
+struct ReadmeSectionOnFeaturesAndTipsPt1: View {
     let geo: GeometryProxy
     public init(geo: GeometryProxy) { self.geo = geo }
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular
     // Minor differences between the iOS 26 and 17/18 versions are handled inline rather than having two file versions
     private var iOS2627: Bool { if #available(iOS 26, *) { true } else { false } }
 
@@ -88,7 +91,8 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                                                   comment: "Paragraph in the Readme screen"),
                           geo: geo)
             ReadmeCaptionedImage("Localizations",
-                                 imageSize: CGSize(width: geo.size.width * 0.95, height: UIDevice.isIPad ? 250 : 100),
+                                 imageSize: CGSize(width: geo.size.width * 0.95,
+                                                   height: bothSizeClassesRegular ? 250 : 100),
                                  caption: LocalizedStringResource("Part of the internal translation table",
                                                                   table: "PhotoClubHub.Readme",
                                                                   comment:
@@ -103,7 +107,8 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                                                   comment: "Paragraph in the Readme screen"),
                           geo: geo)
             ReadmeCaptionedImage("3D_map",
-                                 imageSize: CGSize(width: geo.size.width * 0.8, height: UIDevice.isIPad ? 450 : 200),
+                                 imageSize: CGSize(width: geo.size.width * 0.8,
+                                                   height: bothSizeClassesRegular ? 450 : 200),
                                  caption: LocalizedStringResource("Maps can be viewed in 3D",
                                                                   table: "PhotoClubHub.Readme",
                                                                   comment: "Caption of 3D image on Readme page"))
@@ -151,134 +156,6 @@ struct ReadmeSectionOnFeaturesAndTips: View {
                                                   comment: "Paragraph in the Readme screen"),
                           geo: geo)
 
-            ReadmeSection(LocalizedStringResource("§3.07.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.07.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.07.c",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeCaptionedImage("Maps",
-                                 imageSize: CGSize(width: geo.size.width * 0.95, height: UIDevice.isIPad ? 400 : 200),
-                                 caption: LocalizedStringResource("Amsterdam has two photography museums.",
-                                                                  table: "PhotoClubHub.Readme",
-                                                                  comment: "Example of a link to a club web site"))
-
-            ReadmeSection(LocalizedStringResource("§3.08.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.08.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-
-            ReadmeSection(LocalizedStringResource("§3.09.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.09.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeCaptionedImage("Website",
-                                 imageSize: CGSize(width: geo.size.width * 0.7, height: UIDevice.isIPad ? 300 : 250),
-                                 caption: LocalizedStringResource("Example of a link to a club web site",
-                                                                  table: "PhotoClubHub.Readme",
-                                                                  comment: "Example of a link to a club web site"))
-
-            ReadmeSection(LocalizedStringResource("§3.10.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.10.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.10.c",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.10.d",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.10.e",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeCaptionedImage("2021_FotogroepWaalre_058",
-                                 imageSize: CGSize(width: 250, height: 375),
-                                 caption: LocalizedStringResource("© Greetje van Son",
-                                                                  table: "PhotoClubHub.Readme",
-                                                                  comment: "Caption of an image on the Readme page"))
-
-            ReadmeSection(LocalizedStringResource("§3.11.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.11.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.11.c",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeCaptionedImage("Settings",
-                                 imageSize: CGSize(width: geo.size.width * 0.8, height: 400),
-                                 caption: LocalizedStringResource("The Settings tab.",
-                                                                  table: "PhotoClubHub.Readme",
-                                                                  comment: "Caption of an image on the Readme page"))
-            Text(verbatim: "")
-
-            ReadmeSection(LocalizedStringResource("§3.12.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.12.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.12.c",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-
-            ReadmeCaptionedImage("Play-button",
-                                 imageSize: CGSize(width: geo.size.width * 0.8, height: 200),
-                                 caption: LocalizedStringResource("Buttons for the automatic slide show",
-                                                                  table: "PhotoClubHub.Readme",
-                                                                  comment:
-                                                                        "Caption about Play button on the Readme page"))
-            Text(verbatim: "")
-
-            ReadmeSection(LocalizedStringResource("§3.13.a",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Title of a section of the Readme screen"),
-                          geo: geo)
-            ReadmeSection(LocalizedStringResource("§3.13.b",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-            ReadmeCaptionedImage("FotobondNL",
-                                 imageSize: CGSize(width: geo.size.width * 0.8, height: UIDevice.isIPad ? 500 : 400),
-                                 caption: LocalizedStringResource("Highlighted clubs are part of the Fotobond",
-                                                                  table: "PhotoClubHub.Readme",
-                                                                  comment:
-                                                                        "Caption about Fotobond clubs on Readme page"))
-            ReadmeSection(LocalizedStringResource("§3.13.c",
-                                                  table: "PhotoClubHub.Readme",
-                                                  comment: "Paragraph in the Readme screen"),
-                          geo: geo)
-
-            Text(verbatim: "")
-
         }
     }
 }
@@ -291,7 +168,10 @@ struct ReadmeSectionOnFeaturesAndTips_Previews: PreviewProvider {
         GeometryReader { geo in
             NavigationStack {
                 ScrollView(.vertical, showsIndicators: true) {
-                    ReadmeSectionOnFeaturesAndTips(geo: geo)
+                    VStack {
+                        ReadmeSectionOnFeaturesAndTipsPt1(geo: geo) // split only for file length considerations
+                        ReadmeSectionOnFeaturesAndTipsPt2(geo: geo)
+                    }
                         .preferredColorScheme(.light)
                         .navigationTitle(title)
                         .previewInterfaceOrientation(.portrait)

@@ -10,6 +10,7 @@ import SwiftUI
 struct ReadmeSectionHeader: View {
     private let localizedString: LocalizedStringResource
     private let geo: GeometryProxy
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular
 
     public static let paddingConstant: CGFloat = 20
 
@@ -20,7 +21,7 @@ struct ReadmeSectionHeader: View {
     }
 
     var body: some View {
-        let boxCount: Int = UIDevice.isIPad ? 7 : 3 // number of boxes to left or right of chapter title
+        let boxCount: Int = bothSizeClassesRegular ? 7 : 3 // number of boxes to left or right of chapter title
         let const1: CGFloat = 0.8
         let const2: CGFloat = 0.05
         let const3: CGFloat = const1 - const2 * CGFloat(boxCount - 1)

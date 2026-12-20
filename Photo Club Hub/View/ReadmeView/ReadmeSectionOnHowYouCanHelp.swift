@@ -10,6 +10,7 @@ import SwiftUI
 struct ReadmeSectionOnHowYouCanHelp: View {
     let geo: GeometryProxy
     public init(geo: GeometryProxy) { self.geo = geo }
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular
 
     var body: some View {
         Group {
@@ -27,7 +28,8 @@ struct ReadmeSectionOnHowYouCanHelp: View {
                           geo: geo)
 
             ReadmeCaptionedImage("TemplateMax_Level_1",
-                                 imageSize: CGSize(width: geo.size.width * 0.9, height: UIDevice.isIPad ? 500 : 250),
+                                 imageSize: CGSize(width: geo.size.width * 0.9,
+                                                   height: bothSizeClassesRegular ? 500 : 250),
                                  caption: LocalizedStringResource("Configuring Level 1 data for a Dutch photo club",
                                                                   table: "PhotoClubHub.Readme",
                                                                   comment: "Caption for image on Readme page"))
@@ -47,7 +49,8 @@ struct ReadmeSectionOnHowYouCanHelp: View {
                           bottomPaddingAmount: 0)
 
             ReadmeCaptionedImage("Swift_enum",
-                                 imageSize: CGSize(width: geo.size.width * 0.9, height: UIDevice.isIPad ? 500 : 250),
+                                 imageSize: CGSize(width: geo.size.width * 0.9,
+                                                   height: bothSizeClassesRegular ? 500 : 250),
                                  caption: LocalizedStringResource("Fragment of the Swift source code",
                                                                   table: "PhotoClubHub.Readme",
                                                                   comment: "Caption for image on Readme page"))

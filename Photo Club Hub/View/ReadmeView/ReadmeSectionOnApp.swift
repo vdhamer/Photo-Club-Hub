@@ -10,6 +10,7 @@ import SwiftUI
 public struct ReadmeSectionOnApp: View {
     let geo: GeometryProxy
     public init(geo: GeometryProxy) { self.geo = geo }
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular
 
     public var body: some View {
         Group {
@@ -39,7 +40,7 @@ public struct ReadmeSectionOnApp: View {
                                  // 0.61 is the image's height/width ratio, so on iPhone the image
                                  // fills the available width in both portrait and landscape
                                  imageSize: CGSize(width: geo.size.width,
-                                                   height: UIDevice.isIPad ? 500 : geo.size.width * 0.61),
+                                                   height: bothSizeClassesRegular ? 500 : geo.size.width * 0.61),
                                  caption: LocalizedStringResource("Rotate phone 90° to view larger",
                                                                   table: "PhotoClubHub.Readme",
                                                                   comment: "Caption for image on Readme page"))
