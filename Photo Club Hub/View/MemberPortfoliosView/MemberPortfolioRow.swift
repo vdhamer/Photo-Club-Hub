@@ -79,6 +79,8 @@ struct MemberPortfolioRowContent: View {
     @State var flipImageFlag: Bool = false
     /// Provides access to user preferences (e.g. settings.preferenceForFeaturedImage) to this view and descendants.
     @ObservedObject var settingsModel = SettingsViewModel.shared
+    /// Picks the larger fonts when there is room in both directions (#863).
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular
 
     /// Builds the row content with role icon, identity, expertise, role/club line, and image.
     ///
@@ -106,7 +108,7 @@ struct MemberPortfolioRowContent: View {
                     // name of photographer
                     VStack(alignment: .leading) {
                         Text(verbatim: "\(photographer.fullNameFirstLast)") // photographer's name
-                            .font(UIDevice.isIPad ? .title : .title2)
+                            .font(bothSizeClassesRegular ? .title : .title2)
                             .tracking(1)
                             .allowsTightening(true)
                             .foregroundStyle(chooseColor(
@@ -147,7 +149,7 @@ struct MemberPortfolioRowContent: View {
                         Text(verbatim: member.roleDescriptionOfClubTown(language: uiLanguage))
                             .truncationMode(.tail)
                             .lineLimit(2)
-                            .font(UIDevice.isIPad ? .subheadline : .caption)
+                            .font(bothSizeClassesRegular ? .subheadline : .caption)
                             .foregroundStyle(photographer.isDeceased ?
                                 .deceasedColor : .primary)
                     }
