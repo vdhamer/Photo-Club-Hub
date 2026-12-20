@@ -10,11 +10,12 @@ import Photo_Club_Hub_Data // for types such as Organization
 
 /// First line of Text: club/museum name plus optional Wikipedia icon. Used in FilteredMapsView.
 @MainActor
-struct MapsViewTitle: View {
+struct MapsViewOrgTitle: View {
 
     let filteredOrganization: Organization?
     let fullName: String
     let wikipedia: URL?
+    @Environment(\.bothSizeClassesRegular) private var bothSizeClassesRegular: Bool // determine device size
 
     init(organization: Organization) {
         filteredOrganization = organization
@@ -31,7 +32,7 @@ struct MapsViewTitle: View {
     var body: some View {
         HStack {
             Text(verbatim: "\(fullName)") // name of club or museum (left aligned)
-                .font(UIDevice.isIPad ? .title : .title2)
+                .font(bothSizeClassesRegular ? .title : .title2)
                 .tracking(1)
                 .lineLimit(3)
                 .truncationMode(.tail)
@@ -58,16 +59,16 @@ struct MapsViewTitle: View {
 
 #Preview {
     VStack(alignment: .leading) {
-        MapsViewTitle(organizationFullName: "Fotogroep Waalre",
-                              wikipediaURL: URL(string: "https://en.wikipedia.org/wiki/Waalre"))
+        MapsViewOrgTitle(organizationFullName: "Fotogroep Waalre",
+                         wikipediaURL: URL(string: "https://en.wikipedia.org/wiki/Waalre"))
 
         Divider()
-        MapsViewTitle(organizationFullName: "Fotoclub Den Dungen",
-                              wikipediaURL: nil)
+        MapsViewOrgTitle(organizationFullName: "Fotoclub Den Dungen",
+                         wikipediaURL: nil)
 
         Divider()
-        MapsViewTitle(organizationFullName: "A Very Long Photo Club Name That Must Truncate Eventually",
-                              wikipediaURL: nil)
+        MapsViewOrgTitle(organizationFullName: "A Very Long Photo Club Name That Must Truncate Eventually",
+                         wikipediaURL: nil)
     }
     .padding()
 }

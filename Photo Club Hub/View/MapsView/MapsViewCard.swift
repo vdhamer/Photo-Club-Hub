@@ -82,7 +82,7 @@ struct MapsViewCard: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            MapsViewTitle(organization: organization)
+            MapsViewOrgTitle(organization: organization)
             MapsViewInfo(organization: organization, uiLanguage: uiLanguage, isMapScrollLocked: $isMapScrollLocked)
             Group {
                 if showsLiveMap {
