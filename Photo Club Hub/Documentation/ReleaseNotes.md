@@ -14,6 +14,8 @@ USER-FACING CHANGES
 
 - **The Next button on the opening screen is a standard button.** It is now the same kind of button the app uses in its other bars, so iOS gives it its usual size on every iPhone and iPad, a little smaller than before. It stays blue, at the bottom right, or on the iPhone Duo in the bar along the side. ([#925](https://github.com/vdhamer/Photo-Club-Hub/issues/925))
 
+- **A flick stops neatly at a card.** On the Maps and People tabs, a flick now moves a few cards at most and stops with a card at the top of the screen, on an iPhone, an iPad and the iPhone Duo, folded or open. Before, a flick on an iPad or the open Duo could run on past many cards and stop halfway down one, and on an iPhone a hard flick did the same. To make each card fit, a map on the Maps tab is less tall on a short screen, such as the folded Duo, and the title of the Maps tab shows only at the top of the list. On an iPhone held sideways a card is still too tall to fit, so there scrolling stays as it was, as it does on iOS 17. ([#921](https://github.com/vdhamer/Photo-Club-Hub/issues/921))
+
 USER-FACING BUG FIXES
 
 - **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
@@ -52,6 +54,8 @@ A new Level 1 file for the clubs of Luxembourg, one file without regions, includ
 - Tested with Xcode 27.3 (27C47) and iOS 27.3 (24C64), and macOS 27.2 (26C62)
 
 - Removed example.com based Level2URL addresses from all JSON files.
+
+- `ScrollTargetBehavior.cardAligned` (new file `ScrollTargetBehavior+CardAligned.swift`) is the snapping shared by the Maps and People tabs. On Maps, each map's height follows the list's full height, and a `TracksListTop` modifier empties the title away from the top of the list. It shows the title within 10 points of the top and hides it beyond 250: with a single threshold, the bar resizing as the title came and went moved the list back across it, and the app froze in a layout loop. ([#921](https://github.com/vdhamer/Photo-Club-Hub/issues/921))
 
 </details>
 
