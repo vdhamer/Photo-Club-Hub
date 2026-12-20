@@ -78,6 +78,7 @@
 		37EA14E92FB0C773000D8EDF /* MemberListSectionFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EA14E82FB0C773000D8EDF /* MemberListSectionFooter.swift */; };
 		37EA14EB2FB0CCD6000D8EDF /* DualImageWithCaptionAndControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EA14EA2FB0CCD6000D8EDF /* DualImageWithCaptionAndControls.swift */; };
 		37EBBC382FFA451F00C95FDA /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EBBC372FFA451F00C95FDA /* RootView.swift */; };
+		37E920A22FFB000100C95FDA /* RootView+Hinge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E920A12FFB000100C95FDA /* RootView+Hinge.swift */; };
 		37ECFBDD2FFDAD7600806590 /* TabNavigationTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37ECFBDC2FFDAD7600806590 /* TabNavigationTip.swift */; };
 		37EEEB9D2FA0B3A3001463BA /* SettingsViewThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EEEB9C2FA0B3A3001463BA /* SettingsViewThumbnail.swift */; };
 		37F573CA2F3668C7001305F2 /* MapMarkerAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F573C92F3668C7001305F2 /* MapMarkerAppearance.swift */; };
@@ -268,6 +269,7 @@
 		37EA9FC130151BB800C7B6E4 /* Prelude_EN_Light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = Prelude_EN_Light.jpg; sourceTree = "<group>"; };
 		37EA9FC230151BB800C7B6E4 /* Prelude_NL_Light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = Prelude_NL_Light.jpg; sourceTree = "<group>"; };
 		37EBBC372FFA451F00C95FDA /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		37E920A12FFB000100C95FDA /* RootView+Hinge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView+Hinge.swift"; sourceTree = "<group>"; };
 		37EC25472EB6889300667D8A /* FeaturedImagePipeline.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = FeaturedImagePipeline.md; sourceTree = "<group>"; };
 		37ECFBDC2FFDAD7600806590 /* TabNavigationTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabNavigationTip.swift; sourceTree = "<group>"; };
 		37EEEB9C2FA0B3A3001463BA /* SettingsViewThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewThumbnail.swift; sourceTree = "<group>"; };
@@ -494,6 +496,7 @@
 			isa = PBXGroup;
 			children = (
 				37EBBC372FFA451F00C95FDA /* RootView.swift */,
+				37E920A12FFB000100C95FDA /* RootView+Hinge.swift */,
 			);
 			path = RootView;
 			sourceTree = "<group>";
@@ -1208,6 +1211,7 @@
 				37A2A0E62FAAA53400EF39A1 /* MapsViewRemark.swift in Sources */,
 				37D7A8C42F9D7E1800FD4E89 /* ReadmeCaptionedImage.swift in Sources */,
 				37EBBC382FFA451F00C95FDA /* RootView.swift in Sources */,
+				37E920A22FFB000100C95FDA /* RootView+Hinge.swift in Sources */,
 				3769DFA0300AE60800D819FA /* PreludeView2627+Screenshot.swift in Sources */,
 				37D984252F904DB200C30EE5 /* SettingsViewAdvancedSection.swift in Sources */,
 				37DA83893037850C0064E3AA /* PhotoClubHubApp+Versioning.swift in Sources */,

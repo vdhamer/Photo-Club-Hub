@@ -49,6 +49,7 @@ struct RootView: View {
                 .opacity(showPrelude ? 1 : 0)
                 .allowsHitTesting(showPrelude) // stop reacting to taps and gestures
         }
+        .modifier(PreludeFollowsHinge(onOpen: finish, onFold: showPreludeAgain)) // iPhone Duo only (#920)
         .task { ScreenshotReadiness.applyScreenshotOrientation() } // screenshot mode only (#881); no-op otherwise
         .onAppear {
             if showPrelude == false { // launched with `-skipPrelude YES` (an obscure corner case during screenshots)
@@ -77,6 +78,15 @@ struct RootView: View {
             showPrelude = false
         }
         AppUpdateTip.isPreludeGone = true // the update tip waits for this, see its `rules`
+    }
+
+    // Called when the user folds an open iPhone Duo (#920): the Prelude covers the tabs again, like closing a book.
+    // The tabs stay alive underneath, so opening the device again returns to the same tab and screen.
+    private func showPreludeAgain() {
+        withAnimation(.spring(duration: 0.6)) { // same spring as finish(), in reverse
+            showPrelude = true
+        }
+        AppUpdateTip.isPreludeGone = false // prevents the update tip while the Prelude overlays the tabs
     }
 
 }
