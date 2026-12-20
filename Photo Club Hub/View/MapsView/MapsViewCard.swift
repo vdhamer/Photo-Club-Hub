@@ -47,6 +47,31 @@ struct MapsViewCard: View {
     /// calm, not late. Also used by `MapsViewScreenshot`, whose image arrives a moment after the delay.
     static let fadeInSeconds = 0.2
 
+    /// Height of the list, including the parts under the navigation bar and the tab bar; 0 until `MapsView` has
+    /// measured it. Unlike the height `containerRelativeFrame` reports, it doesn't change while the large title
+    /// shrinks during a scroll, so a map doesn't change height while the list moves.
+    @Environment(\.mapsListFullHeight) private var listFullHeight
+
+    /// Room for everything on screen except the map, when a card's top is lined up with the top of the list:
+    /// the bars above the list, and the card's title, info line, remark, padding and the gap to the next card.
+    /// Sized for a club name of two lines and a remark of two lines, the most a remark may have when it is entered.
+    /// Away from the top of the list, `MapsView` empties its title, so where the navigation bar holds nothing else
+    /// (the folded iPhone Duo, the open one in landscape) the bar stays hidden and takes no room. This gives the map
+    /// about 430 points on the folded Duo. Screens at least about 755 points tall, such as an iPhone 17 Pro held
+    /// upright (about 874), an iPad or the open Duo held upright, keep the full `MapsViewMap.idealHeight`.
+    static let heightExcludingMap: CGFloat = 255
+
+    /// The height of the map, or of its image or placeholder, given the list's full height.
+    ///
+    /// Normally `MapsViewMap.idealHeight`. Where that would make the card taller than the visible part of the list,
+    /// as on the folded iPhone Duo's outer screen, the map gets shorter so the whole card fits (#921). A card that
+    /// doesn't fit can't be lined up with the top of the list: `.scrollTargetBehavior(.cardAligned)` lets the list
+    /// scroll freely within such a card, so a flick stops anywhere. Never below `MapsViewMap.minHeight`.
+    static func mapHeight(listFullHeight: CGFloat) -> CGFloat {
+        guard listFullHeight > 0 else { return MapsViewMap.idealHeight } // not measured yet
+        return min(MapsViewMap.idealHeight, max(MapsViewMap.minHeight, listFullHeight - heightExcludingMap))
+    }
+
     private var showsLiveMap: Bool { // only an unlocked map is live
         isMapScrollLocked == false
     }
@@ -59,20 +84,23 @@ struct MapsViewCard: View {
         VStack(alignment: .leading) {
             MapsViewTitle(organization: organization)
             MapsViewInfo(organization: organization, uiLanguage: uiLanguage, isMapScrollLocked: $isMapScrollLocked)
-            if showsLiveMap {
-                MapsViewMap(mapOrganization: organization,
-                            fetchedOrganizations: fetchedOrganizations,
-                            isMapScrollLocked: isMapScrollLocked)
-                .transition(.opacity) // only animated where `isDelayOver` is set inside `withAnimation`, below
-            } else if showsSnapshot {
-                MapsViewScreenshot(mapOrganization: organization, fetchedOrganizations: fetchedOrganizations)
-            } else {
-                // Quiet on purpose: the card's own background shows through, and most placeholders are only seen
-                // for an instant.
-                Color.clear
-                    .frame(minHeight: MapsViewMap.minHeight, idealHeight: MapsViewMap.idealHeight,
-                           maxHeight: .infinity)
+            Group {
+                if showsLiveMap {
+                    MapsViewMap(mapOrganization: organization,
+                                fetchedOrganizations: fetchedOrganizations,
+                                isMapScrollLocked: isMapScrollLocked)
+                    .transition(.opacity) // only animated where `isDelayOver` is set inside `withAnimation`, below
+                } else if showsSnapshot {
+                    MapsViewScreenshot(mapOrganization: organization, fetchedOrganizations: fetchedOrganizations)
+                } else {
+                    // Quiet on purpose: the card's own background shows through, and most placeholders are only
+                    // seen for an instant.
+                    Color.clear
+                        .frame(minHeight: MapsViewMap.minHeight, idealHeight: MapsViewMap.idealHeight,
+                               maxHeight: .infinity)
+                }
             }
+            .frame(height: Self.mapHeight(listFullHeight: listFullHeight))
             MapsViewRemark(organization: organization)
         } // VStack
         // Cancelled by SwiftUI when the card leaves the screen, so a card flung past never gets a map or its image.
@@ -98,6 +126,11 @@ struct MapsViewCard: View {
             if !isLocked { isDelayOver = true }
         }
     }
+}
+
+extension EnvironmentValues {
+    /// Height of the Maps list, including the parts under its bars, set by `MapsView` for `MapsViewCard` (#921).
+    @Entry var mapsListFullHeight: CGFloat = 0 // @Entry introduced in Xcode 16. Passes env variables down View stacks
 }
 
 // MARK: - Previews

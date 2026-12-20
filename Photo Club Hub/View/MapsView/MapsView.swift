@@ -41,6 +41,8 @@ struct MapsView: View {
     @State var didApplyPreset = false
     @State var scrollPositionID: OrganizationID? // the club at the top; set in MapsView+Screenshot, read by a search
     private static let listTopID = "listTop"
+    @State private var listFullHeight: CGFloat = 0 // for the height of each card's map (#921)
+    @State private var isAtListTop = true // the title shows only at the top of the list (#921) for viewAligned reasons
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {
@@ -83,7 +85,15 @@ struct MapsView: View {
                                 listTopID: Self.listTopID, topCardID: scrollPositionID)
 
         .environment(\.locationAccess, locationManager.access) // MapsViewMap hides its location button without it
-        .scrollTargetBehavior(.viewAligned) // iOS 17 smart scrolling
+        .environment(\.mapsListFullHeight, listFullHeight)
+        .onGeometryChange(for: CGFloat.self) { geometryProxy in
+            // Size plus safe area: the whole list, including the parts under the bars. Unlike the size alone, this
+            // stays the same while the large title shrinks during a scroll.
+            geometryProxy.size.height + geometryProxy.safeAreaInsets.top + geometryProxy.safeAreaInsets.bottom
+        } action: { newHeight in
+            listFullHeight = newHeight
+        }
+        .scrollTargetBehavior(.cardAligned) // a flick stops on a card edge (#921)
         .animation(.default, value: searchText) // maps fade in/out as the Search text changes
         .searchable(text: $searchText,
                     isPresented: $isSearchPresented,
@@ -107,7 +117,13 @@ struct MapsView: View {
         .scrollPosition(id: $scrollPositionID, anchor: .top) // .top: the card whose top is at the top (#926)
         .onAppear { applyScrollPresetIfReady() }
         .onChange(of: organizations.count) { _, _ in applyScrollPresetIfReady() }
-        .navigationTitle(modelToHoldSettings.settings.organizationLabel())
+        // Show title only if we are at the top of the list.
+        // On some screens (the folded iPhone Duo, the open one in landscape) iOS hides
+        // the navigation bar on a flick down and brings it back, title and all, on a flick up, taking room
+        // from the cards: a card then no longer fits, and the flick can't stop on its edge. Where the bar holds
+        // nothing but the title, an empty title (apparently) keeps it hidden (#921).
+        .modifier(TracksListTop(isAtListTop: $isAtListTop))
+        .navigationTitle(isAtListTop ? modelToHoldSettings.settings.organizationLabel() : "")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ReadmeButton()
@@ -122,6 +138,34 @@ struct MapsView: View {
         .disableAutocorrection(true)
     }
 
+}
+
+/// Sets `isAtListTop` to whether the list is scrolled to (near) its top. On iOS 17 it stays `true` (#921).
+///
+/// The two thresholds lie far apart on purpose. Showing or hiding the title makes the navigation bar, with the
+/// Search field in it, change size, and that moves the list. With a single threshold, that move could cross it
+/// again and flip the title back, over and over: the app froze near the top of the list.
+private struct TracksListTop: ViewModifier {
+    @Binding var isAtListTop: Bool
+
+    private static let showBelow: CGFloat = 10 // points from the top of the list
+    private static let hideAbove: CGFloat = 250 // more than the bar and the Search field can change by
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18, *) {
+            content.onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.contentOffset.y + geometry.contentInsets.top // distance from the top of the list
+            } action: { _, distance in
+                if distance < Self.showBelow, !isAtListTop {
+                    isAtListTop = true
+                } else if distance > Self.hideAbove, isAtListTop {
+                    isAtListTop = false
+                }
+            }
+        } else {
+            content
+        }
+    }
 }
 
 // MARK: - Previews
