@@ -134,7 +134,7 @@ struct PhotographersListView2627: View {
         .onChange(of: photographers.count) { _, _ in applyScrollPresetIfReady() }
         .onChange(of: memberPortfolios.count) { _, _ in applyScrollPresetIfReady() }
         .padding(.horizontal)
-        .scrollTargetBehavior(.viewAligned) // iOS 17 smart scrolling
+        .scrollTargetBehavior(.cardAligned) // a flick stops on a card edge (#921)
         .contentMargins(.horizontal, -5, for: .scrollIndicators) // iOS 17 smart scrolling
         .animation(.default, value: searchText.wrappedValue) // cards fade in/out as the Search text changes
         .searchable(text: searchText,
