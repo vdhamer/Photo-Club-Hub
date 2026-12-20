@@ -128,7 +128,9 @@ struct PreludeView2627: View {
                 let toDisplayCenter = CGSize(width: (insets.trailing - insets.leading) / 2,
                                              height: (insets.bottom - insets.top) / 2)
                 let cornerRadius = side * (UIDevice.isIPad ? 0.035 : 0.15)
-                let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                // Concentric with the display's corners, as Apple recommends. The square sits too far from them for
+                // that to round it at all, so `minimum` gives every device its look (#922).
+                let shape = ConcentricRectangle(corners: .concentric(minimum: .fixed(cornerRadius)), isUniform: true)
 
                 ZStack(alignment: .center) {
                     ZStack {

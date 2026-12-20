@@ -59,6 +59,8 @@ A new Level 1 file for the clubs of Luxembourg, one file without regions, includ
 
 - `ScrollTargetBehavior.cardAligned` (new file `ScrollTargetBehavior+CardAligned.swift`) is the snapping shared by the Maps and People tabs. On Maps, each map's height follows the list's full height, and a `TracksListTop` modifier empties the title away from the top of the list. It shows the title within 10 points of the top and hides it beyond 250: with a single threshold, the bar resizing as the title came and went moved the list back across it, and the app froze in a layout loop. ([#921](https://github.com/vdhamer/Photo-Club-Hub/issues/921))
 
+- The opening screen's photo square is a `ConcentricRectangle` whose `minimum` is the old corner radius, so it looks the same as before. The square sits too far from the display's corners for a concentric radius to be anything but 0, on an iPhone, an iPad and the iPhone Duo, folded or open. ([#922](https://github.com/vdhamer/Photo-Club-Hub/issues/922))
+
 </details>
 
 ---------------------------------------------------------------------------
