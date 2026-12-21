@@ -74,6 +74,7 @@ struct FilteredPhotographerView2627: View {
         EmptyListHint(reason: emptyListReason(),
                       tint: .peopleColor,
                       wording: { hintText(for: $0) }) // not `hintText`: previews fail to compile it
+            .listLength(countLine.text)
         ForEach(filteredPhotographers, id: \.id) { photographer in // each photographer's "card"
             VStack(alignment: .leading) { // there are horizontal layers within each photographer's "card"
                 HStack(alignment: .top) { // first row within each photographer's "card" with textual info
@@ -110,6 +111,7 @@ struct FilteredPhotographerView2627: View {
         .onDelete { indexSet in
             deletePhotographers(indexSet: indexSet) // can be disabled using isDeletedPhotographerEnabled flag
         }
+        .listLength(countLine.text) // on each card
     } // body
 
     // MARK: - explaining an empty on-screen list to the user

@@ -43,6 +43,9 @@ struct MapsView: View {
     private static let listTopID = "listTop"
     @State private var listFullHeight: CGFloat = 0 // for the height of each card's map (#921)
     @State private var isAtListTop = true // the title shows only at the top of the list (#921) for viewAligned reasons
+    private let mapsTitle = String(localized: "Maps",
+                                   table: "PhotoClubHub.SwiftUI",
+                                   comment: "Tab bar label for the maps showing organizations")
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {
@@ -123,7 +126,8 @@ struct MapsView: View {
         // from the cards: a card then no longer fits, and the flick can't stop on its edge. Where the bar holds
         // nothing but the title, an empty title (apparently) keeps it hidden (#921).
         .modifier(TracksListTop(isAtListTop: $isAtListTop))
-        .navigationTitle(isAtListTop ? modelToHoldSettings.settings.organizationLabel() : "")
+        .navigationTitle(isAtListTop ? mapsTitle : "") // always "Maps", like the tab: the subtitle says what is counted
+        .listLengthSubtitle(isSubTitleShown: isAtListTop) // provide content of the count line, under the title (#929)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ReadmeButton()
