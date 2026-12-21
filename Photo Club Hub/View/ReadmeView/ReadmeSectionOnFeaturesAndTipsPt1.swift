@@ -8,8 +8,8 @@
 import SwiftUI // for View
 import Photo_Club_Hub_Data // for types like Organization
 
-/// First half of the "Features and Tips" chapter, §3.01 to §3.06. `ReadmeSectionOnFeaturesAndTips2` contains the second half
-/// to avoid exceeding SwiftLint's `type_body_length`.
+/// First half of the "Features and Tips" chapter, §3.01 to §3.06.
+/// `ReadmeSectionOnFeaturesAndTips2` contains the second half to avoid exceeding SwiftLint's `type_body_length`.
 struct ReadmeSectionOnFeaturesAndTipsPt1: View {
     let geo: GeometryProxy
     public init(geo: GeometryProxy) { self.geo = geo }
