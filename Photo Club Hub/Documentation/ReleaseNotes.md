@@ -20,6 +20,10 @@ USER-FACING CHANGES
 
 - **The open iPhone Duo gets the iPad layout.** Opened up, the iPhone Duo has a screen almost as roomy as a small iPad, and the app now uses it that way: larger names of clubs and museums on the Maps tab and of photographers on the Clubs tab, and the iPad look on the opening screen. The Readme keeps its iPhone layout there, because it opens as a sheet that iOS treats like one on an iPhone. The same goes for an iPad app window that is large in both directions. A narrow window on an iPad, for example beside another app, now gets the iPhone sizes, which fit it better. Folded, the Duo looks like any other iPhone, as before. ([#863](https://github.com/vdhamer/Photo-Club-Hub/issues/863))
 
+- **The Clubs tab counts its members.** Under its title, the Clubs tab now says how many members and clubs it lists, as in "172 members in 11 clubs with a member list". Only clubs that share their member list have members in the app, which is why there are fewer clubs here than on the Maps tab. A member of multiple clubs counts multiple times, once under each club. Once you scroll down and the title shrinks, the shorter "172 members in 11 clubs" is shown. ([#929](https://github.com/vdhamer/Photo-Club-Hub/issues/929))
+
+- **The Maps tab is always called "Maps".** With museums hidden in the Settings tab, the Maps tab used to be titled "Clubs", the same as the Clubs tab next to it. It now keeps the name of its tab button, and the count under the title says whether it lists clubs, museums or both, as in "720 clubs". ([#929](https://github.com/vdhamer/Photo-Club-Hub/issues/929))
+
 USER-FACING BUG FIXES
 
 - **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
@@ -27,6 +31,8 @@ USER-FACING BUG FIXES
 - **Zooming in on the opening screen lands where you tapped.** After zooming out of the opening picture, a tap zoomed in on the spot you had tapped the time before, instead of the spot you just tapped. It now zooms in on the right spot. ([#924](https://github.com/vdhamer/Photo-Club-Hub/issues/924))
 
 - **A search shows its results from the top.** On the Maps and People tabs, typing a search while scrolled down the list could jump to the end, showing the gray notes at the bottom with the last result cut off, or on People no result at all. On Clubs, a search could leave the first matches out of sight above the screen. The list now scrolls to the first result. Clearing the search takes you back to where you were on Maps and People, and on Clubs it reverts to the spot you were looking at in view, among its club's other members. ([#926](https://github.com/vdhamer/Photo-Club-Hub/issues/926))
+
+- **The Maps and People lists no longer stop on the count line.** Near the top of the list, a scroll could come to rest with the line "210 photographers" at the top of the screen instead of a card, with the search field gone but the large title still there. The count now sits under the tab's title, so a scroll near the top ends at the very top of the list or on a card. While you search, the count also shows just above the results, because the search field takes the title's place. On iOS 17 and 18 the count stays where it was, above the list. ([#929](https://github.com/vdhamer/Photo-Club-Hub/issues/929))
 
 - **The Readme calls the tabs "tabs".** Its paragraph on searching and two picture captions spoke of the Maps, Clubs, People and Settings "screens". They now say "tab", in English and in Dutch. A minor detail.
 
