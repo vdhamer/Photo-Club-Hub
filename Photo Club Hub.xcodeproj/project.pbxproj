@@ -91,7 +91,6 @@
 		921A0C1E5C4B3D2E1F0A9B01 /* ScrollTargetBehavior+CardAligned.swift in Sources */ = {isa = PBXBuildFile; fileRef = 921A0C1E5C4B3D2E1F0A9B02 /* ScrollTargetBehavior+CardAligned.swift */; };
 		926A0C1E5C4B3D2E1F0A9B01 /* View+ScrollToSearchResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926A0C1E5C4B3D2E1F0A9B02 /* View+ScrollToSearchResults.swift */; };
 		929A0C1E5C4B3D2E1F0A9B01 /* View+ListCountSubtitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929A0C1E5C4B3D2E1F0A9B02 /* View+ListCountSubtitle.swift */; };
-		B74B382B8D546AF7C8B0C467 /* View+SearchToolbarMinimize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82BBEFA00C475C01CBA942C4 /* View+SearchToolbarMinimize.swift */; };
 		B7D1E3CDB36CD4BED8069BE9 /* EscapeHatch2627.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1686C27CB09D1D7361720CE1 /* EscapeHatch2627.swift */; };
 		CC84FD1C1715654D748D18FF /* LocationAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFC92003F253A5239217BC7 /* LocationAccess.swift */; };
 		D006BA7E2B115FB1002E555B /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D006BA7D2B115FB1002E555B /* LocationManager.swift */; };
@@ -284,7 +283,6 @@
 		37F890A32FB0C0DE00A1B2C3 /* FilteredMapsView+Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilteredMapsView+Search.swift"; sourceTree = "<group>"; };
 		929B0C1E5C4B3D2E1F0A9B02 /* FilteredMapsView+Geocoding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilteredMapsView+Geocoding.swift"; sourceTree = "<group>"; };
 		7BFC92003F253A5239217BC7 /* LocationAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationAccess.swift; sourceTree = "<group>"; };
-		82BBEFA00C475C01CBA942C4 /* View+SearchToolbarMinimize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+SearchToolbarMinimize.swift"; sourceTree = "<group>"; };
 		92188A9A6BD04E6D8A835019 /* restore-workspace.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "restore-workspace.sh"; sourceTree = "<group>"; };
 		921A0C1E5C4B3D2E1F0A9B02 /* ScrollTargetBehavior+CardAligned.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScrollTargetBehavior+CardAligned.swift"; sourceTree = "<group>"; };
 		926A0C1E5C4B3D2E1F0A9B02 /* View+ScrollToSearchResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ScrollToSearchResults.swift"; sourceTree = "<group>"; };
@@ -673,7 +671,6 @@
 			isa = PBXGroup;
 			children = (
 				D0275F5427E3E21F002FA4FE /* View+OnTapGesture.swift */,
-				82BBEFA00C475C01CBA942C4 /* View+SearchToolbarMinimize.swift */,
 				926A0C1E5C4B3D2E1F0A9B02 /* View+ScrollToSearchResults.swift */,
 				929A0C1E5C4B3D2E1F0A9B02 /* View+ListCountSubtitle.swift */,
 				921A0C1E5C4B3D2E1F0A9B02 /* ScrollTargetBehavior+CardAligned.swift */,
@@ -1235,7 +1232,6 @@
 				D06061ED28A05D4600A675A7 /* String+Paths.swift in Sources */,
 				37EA14EB2FB0CCD6000D8EDF /* DualImageWithCaptionAndControls.swift in Sources */,
 				D0275F5527E3E21F002FA4FE /* View+OnTapGesture.swift in Sources */,
-				B74B382B8D546AF7C8B0C467 /* View+SearchToolbarMinimize.swift in Sources */,
 				926A0C1E5C4B3D2E1F0A9B01 /* View+ScrollToSearchResults.swift in Sources */,
 				929A0C1E5C4B3D2E1F0A9B01 /* View+ListCountSubtitle.swift in Sources */,
 				921A0C1E5C4B3D2E1F0A9B01 /* ScrollTargetBehavior+CardAligned.swift in Sources */,

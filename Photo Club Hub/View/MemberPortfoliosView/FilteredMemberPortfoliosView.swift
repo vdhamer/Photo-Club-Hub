@@ -341,8 +341,9 @@ struct FilteredMemberPortfoliosView: View {
                                          selectedPortfolio: $selectedPortfolio)
         }
         .navigationTitle(Text(verbatim: "FilteredMemberPortfoliosView")) // no localization (only used for preview)
-        .searchable(text: $searchText, placement: .toolbar, prompt: Text(verbatim: "Search names (preview)"))
-        .searchToolbarMinimizeIfAvailable()
+        .searchable(text: $searchText,
+                    placement: .navigationBarDrawer(displayMode: .automatic), // as in the app
+                    prompt: Text(verbatim: "Search names (preview)"))
     }
     .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
 }
