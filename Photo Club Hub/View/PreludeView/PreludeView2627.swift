@@ -95,6 +95,9 @@ struct PreludeView2627: View {
                         .tint(.blue)
                         .keyboardShortcut(.defaultAction) // Return key
                     }
+                    if bothSizeClassesRegular { // centers Next on an iPad, away from the window's resize handle (#928)
+                        ToolbarSpacer(.flexible, placement: .bottomBar)
+                    }
                 }
         }
     }
