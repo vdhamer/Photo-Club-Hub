@@ -96,6 +96,15 @@ struct FilteredMemberPortfoliosView: View {
         let uiLanguage = uiLanguages.first // the headers and the rows get the same Language (#890)
         let titles = sectionTitles(for: sectionedPortfoliosResults, // read Core Data here, on the main thread
                                    uiLanguage: uiLanguage)
+        // Computed once here, because both the stats line and the rows need it.
+        let filteredSections = filterSections(sectionedPortfoliosResults)
+        let statsLine = statsLine(sections: sectionedPortfoliosResults, filteredSections: filteredSections)
+        // The stats line is the navigation subtitle, set by `MemberPortfolioView` from the rows' `statsLine` (#929).
+        // It is also a row during a search, because an open search field temporarily replaces the navigation bar.
+        if showsStatsLineAsRow {
+            statsLine
+                .listRowSeparator(.hidden)
+        }
         // Like a `guard`: deal with the reasons the list could be empty, then get on with the happy flow
         // below. Every reason but `.listHasRows` implies no section survives the filter, so the two never
         // both show.
@@ -103,8 +112,9 @@ struct FilteredMemberPortfoliosView: View {
                       tint: .clubsColor,
                       wording: { hintText(for: $0) }) // not `hintText`: previews fail to compile it
             .listRowSeparator(.hidden) // also covers the spinner branch, which is not a CalloutBox
+            .statsLine(statsLine.fullText, shortened: statsLine.shortText)
         ForEach(sectionedPortfoliosResults) { section in
-            let filteredPortfolios = filterMemberPortfolios(unFilteredPortfolios: section)
+            let filteredPortfolios = filteredSections[section.id] ?? []
             if !filteredPortfolios.isEmpty { // suppress section if Search filter leaves it without any members
                 Section {
                     ForEach(filteredPortfolios, id: \.id) { filteredMember in
@@ -113,7 +123,7 @@ struct FilteredMemberPortfoliosView: View {
                                            selectedPortfolio: selectedPortfolio)
                             .listRowSeparator(.visible)
                             // on each row, for the navigation subtitle (#929)
-                            .listLength(countLine.fullText, shortened: countLine.shortText)
+                            .statsLine(statsLine.fullText, shortened: statsLine.shortText)
                     }
                     .tint(.clubsColor)
                 } header: {
@@ -129,6 +139,44 @@ struct FilteredMemberPortfoliosView: View {
                 .listRowSeparator(.hidden) // prevents a separator below the footer.
                 .id(section.id)
             }
+        }
+    }
+
+    /// The members to show for each section (club), keyed by section id: those that match the search text, if any.
+    /// A club without any matches gets an empty array.
+    private func filterSections(_ sections: SectionedFetchResults<String, MemberPortfolio>)
+                                -> [String: [MemberPortfolio]] {
+        var filteredSections: [String: [MemberPortfolio]] = [:]
+        for section in sections {
+            filteredSections[section.id] = filterMemberPortfolios(unFilteredPortfolios: section)
+        }
+        return filteredSections
+    }
+
+    // MARK: - stats line
+
+    /// The stats line, such as "412 members in 38 clubs with a member list", or "3 members in 2 clubs with a member
+    /// list (of 412)" during a search. "With a member list" explains why there are fewer clubs here than on Maps.
+    /// A member of two clubs counts twice, once per club, as the list shows them.
+    /// "(of 412)" counts the members that the Settings switches let through, before the search.
+    private func statsLine(sections: SectionedFetchResults<String, MemberPortfolio>,
+                           filteredSections: [String: [MemberPortfolio]]) -> ItemFilterStatsView {
+        let shownSections = filteredSections.values.filter { !$0.isEmpty }
+        return ItemFilterStatsView(filteredCount: shownSections.reduce(0) { $0 + $1.count },
+                                   unfilteredCount: sections.reduce(0) { total, section in
+                                       total + section.filter { $0.isUsable }.count
+                                   },
+                                   unit: .member,
+                                   inClubs: shownSections.count)
+    }
+
+    /// Whether the stats line is also a row above the first club. From iOS 26 on, only during a search: see
+    /// `View+StatsLineSubtitle.swift` (#929). Before iOS 26 there is no navigation subtitle, so always.
+    private var showsStatsLineAsRow: Bool {
+        if #available(iOS 26.0, *) {
+            return !searchText.wrappedValue.isEmpty
+        } else {
+            return true
         }
     }
 
@@ -324,28 +372,4 @@ struct FilteredMemberPortfoliosView: View {
 
 // MARK: - Previews
 
-// Believe it or not, the following preview works.
-
-// Note that the preview filters on `searchText`, but `searchText` is not shown in this child View.
-// @Previewable @State (Xcode 16+) wires up state directly in the #Preview closure without a wrapper view.
-#Preview {
-    @Previewable @State var searchText: String = "8"
-    // Tapping a row does not navigate in this preview: the matching `navigationDestination(item:)`
-    // is registered by the parent view (MemberPortfolioView), which is not part of this preview.
-    @Previewable @State var selectedPortfolio: MemberPortfolio?
-    let memberPredicate = NSPredicate(format: "photographer_.givenName_ = %@", argumentArray: ["Jan"])
-    NavigationStack {
-        List { // lists are "Lazy" automatically
-            FilteredMemberPortfoliosView(memberPredicate: memberPredicate,
-                                         couldShowMembers: true,
-                                         couldShowOrganizationTraits: true,
-                                         searchText: $searchText,
-                                         selectedPortfolio: $selectedPortfolio)
-        }
-        .navigationTitle(Text(verbatim: "FilteredMemberPortfoliosView")) // no localization (only used for preview)
-        .searchable(text: $searchText,
-                    placement: .navigationBarDrawer(displayMode: .automatic), // as in the app
-                    prompt: Text(verbatim: "Search names (preview)"))
-    }
-    .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
-}
+// The previews are in FilteredMemberPortfoliosView+Preview.swift.

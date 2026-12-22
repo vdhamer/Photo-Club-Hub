@@ -66,10 +66,9 @@ struct EmptyListHint: View { // wraps CalloutBox, which can also be instantiated
     /// startup load, when `isPerformingStartupLoad` goes false and the `.databaseEmpty` box takes over.
     /// Reading the `@Observable` coordinator from the caller's `body` is what triggers that re-evaluation.
     ///
-    /// It therefore spins forever in a state where the startup pass is never requested *and* is not
-    /// expected to be: `RootView` skips `loadIfIdle()` in tests and Xcode previews, leaving
-    /// `isPerformingStartupLoad` true for the whole run. Manual-loading mode is exempt by design — see
-    /// `ClubLoadCoordinator.isPerformingStartupLoad`.
+    /// It therefore spins forever in tests: `RootView` skips `loadIfIdle()` there, leaving
+    /// `isPerformingStartupLoad` true for the whole run. Manual-loading mode and Xcode previews are exempt
+    /// by design: see `ClubLoadCoordinator.isPerformingStartupLoad`.
     var body: some View {
         if reason == .buildingDatabase { // the one pass with no spinner of its own, so supply one
             ProgressView()

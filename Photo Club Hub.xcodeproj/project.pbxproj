@@ -72,6 +72,7 @@
 		37DA8387303746770064E3AA /* AppUpdateTip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DA8386303746770064E3AA /* AppUpdateTip.swift */; };
 		37DA83893037850C0064E3AA /* PhotoClubHubApp+Versioning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DA83883037850C0064E3AA /* PhotoClubHubApp+Versioning.swift */; };
 		37DB78382FB73C62007AC405 /* FilteredMemberPortfoliosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DB78372FB73C62007AC405 /* FilteredMemberPortfoliosView.swift */; };
+		595E14B01D9DE2CF48D5F5A8 /* FilteredMemberPortfoliosView+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF3A98C062CC8A396D43F6C /* FilteredMemberPortfoliosView+Preview.swift */; };
 		37DB783A2FB74854007AC405 /* MemberPortfolioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37DB78392FB74854007AC405 /* MemberPortfolioView.swift */; };
 		37E920A22FFB000100C95FDA /* RootView+Hinge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E920A12FFB000100C95FDA /* RootView+Hinge.swift */; };
 		37EA14632FB0C45E000D8EDF /* MemberListSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37EA14622FB0C45E000D8EDF /* MemberListSectionHeader.swift */; };
@@ -261,6 +262,7 @@
 		37DA8386303746770064E3AA /* AppUpdateTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateTip.swift; sourceTree = "<group>"; };
 		37DA83883037850C0064E3AA /* PhotoClubHubApp+Versioning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhotoClubHubApp+Versioning.swift"; sourceTree = "<group>"; };
 		37DB78372FB73C62007AC405 /* FilteredMemberPortfoliosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilteredMemberPortfoliosView.swift; sourceTree = "<group>"; };
+		1FF3A98C062CC8A396D43F6C /* FilteredMemberPortfoliosView+Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FilteredMemberPortfoliosView+Preview.swift"; sourceTree = "<group>"; };
 		37DB78392FB74854007AC405 /* MemberPortfolioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemberPortfolioView.swift; sourceTree = "<group>"; };
 		37E483E830C0E2EF00627E47 /* Glossary.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Glossary.md; sourceTree = "<group>"; };
 		37E5BFB53012AA71006DA25D /* People_EN_Light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = People_EN_Light.jpg; sourceTree = "<group>"; };
@@ -686,6 +688,7 @@
 				37CA632E2FA63EFA00C92F30 /* MemberPortfolioRow.swift */,
 				37EA14E82FB0C773000D8EDF /* MemberListSectionFooter.swift */,
 				37DB78372FB73C62007AC405 /* FilteredMemberPortfoliosView.swift */,
+				1FF3A98C062CC8A396D43F6C /* FilteredMemberPortfoliosView+Preview.swift */,
 				37DB78392FB74854007AC405 /* MemberPortfolioView.swift */,
 				370752E0300A257600B0654C /* MemberPortfolioView+Screenshot.swift */,
 			);
@@ -1227,6 +1230,7 @@
 				37DA83893037850C0064E3AA /* PhotoClubHubApp+Versioning.swift in Sources */,
 				37D984232F904B8B00C30EE5 /* SettingsViewPhotographersSection.swift in Sources */,
 				37DB78382FB73C62007AC405 /* FilteredMemberPortfoliosView.swift in Sources */,
+				595E14B01D9DE2CF48D5F5A8 /* FilteredMemberPortfoliosView+Preview.swift in Sources */,
 				370752E1300A257600B0654C /* MemberPortfolioView+Screenshot.swift in Sources */,
 				375B99212F9E287A002EAD0F /* ReadmeView.swift in Sources */,
 				D06061ED28A05D4600A675A7 /* String+Paths.swift in Sources */,

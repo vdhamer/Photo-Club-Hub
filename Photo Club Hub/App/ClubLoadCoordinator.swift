@@ -75,17 +75,27 @@ final class ClubLoadCoordinator {
     /// requested yet, but something is about to be. The exception is manual-loading mode, where no startup
     /// pass is automatically requested and an empty database is the honest end-state rather than a transient one.
     ///
-    /// Caveat: `RootView` also skips `loadIfIdle()` while running tests or Xcode previews, where this
-    /// therefore stays true for the whole run and empty-list hints never appear. Harmless — the preview
-    /// store has members and no test asserts on those strings — but it is not a bug when spotted.
+    /// Caveat: `RootView` also skips `loadIfIdle()` while running tests, where this therefore stays true
+    /// for the whole run and empty-list hints never appear. Harmless, as no test asserts on those strings.
     var isLoadingOrPending: Bool {
-        passesInFlight > 0 || (!hasStartedInitialLoadPass && !Settings.manualDataLoading)
+        passesInFlight > 0 || isStartupLoadExpected
     }
 
     /// The subset of `isLoadingOrPending` that is the initial data loading rather than a pull-to-refresh.
     var isPerformingStartupLoad: Bool {
-        startupPassInFlight || (!hasStartedInitialLoadPass && !Settings.manualDataLoading)
+        startupPassInFlight || isStartupLoadExpected
     }
+
+    /// Whether the startup pass has not been requested yet, but will be.
+    /// Never in manual-loading mode, nor in Xcode previews: `RootView` doesn't request it there, so an empty list
+    /// in a preview shows its hint rather than a spinner that never stops.
+    private var isStartupLoadExpected: Bool {
+        !hasStartedInitialLoadPass && !Settings.manualDataLoading && !Self.isRunningInPreviews
+    }
+
+    /// Whether this code runs inside an Xcode preview. Xcode sets this environment variable.
+    private static let isRunningInPreviews =
+        ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
 
     /// The Level 1 root to load instead of the built-in one, named with the `-level1RootURL <URL>` launch argument.
     ///

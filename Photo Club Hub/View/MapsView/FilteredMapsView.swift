@@ -95,7 +95,7 @@ struct FilteredMapsView: View {
         self.searchText = searchText
     }
 
-    /// The stats line (see `showsStatsRow`), the hint for an empty list (if any), and one card per organization,
+    /// The stats line (see `showsStatsLineAsRow`), the hint for an empty list (if any), and one card per organization,
     /// without a container: they become rows of the caller's `LazyVStack`. Under iOS 26+ the stats line is also the
     /// navigation subtitle: each row hands it to `MapsView` with `statsLine` (#929).
     var body: some View {
@@ -105,7 +105,7 @@ struct FilteredMapsView: View {
         let statsLine = ItemFilterStatsView(filteredCount: filtOrganizations.count,
                                             unfilteredCount: fetchedOrganizations.count,
                                             unit: .organization)
-        if showsStatsRow {
+        if showsStatsLineAsRow {
             statsLine
         }
         // Like a `guard`: deal with the reasons the screen could be empty, then get on with the happy flow below.
@@ -176,6 +176,19 @@ struct FilteredMapsView: View {
         } // ForEach (filteredOrganization)
         .statsLine(statsLine.fullText) // on each card, for the navigation subtitle (#929)
     } // body
+
+    /// Whether the stats line is also a row above the first card.
+    ///
+    /// From iOS 26 on, only during a search. Otherwise it is the navigation subtitle, because as a row it is a scroll
+    /// target like the cards, and a scroll near the top could stop on it (#929). An open search field takes the
+    /// place of the navigation bar, subtitle and all, so the row comes back to show how many organizations match.
+    private var showsStatsLineAsRow: Bool {
+        if #available(iOS 26.0, *) {
+            return !searchText.wrappedValue.isEmpty
+        } else {
+            return true // no navigation subtitle before iOS 26
+        }
+    }
 
     // MARK: - explaining an empty FilteredMapsView screen to the user
 
