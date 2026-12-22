@@ -24,6 +24,8 @@ USER-FACING CHANGES
 
 - **The Maps tab is always called "Maps".** With museums hidden in the Settings tab, the Maps tab used to be titled "Clubs", the same as the Clubs tab next to it. It now keeps the name of its tab button, and the count under the title says whether it lists clubs, museums or both, as in "720 clubs". ([#929](https://github.com/vdhamer/Photo-Club-Hub/issues/929))
 
+- **On an iPad, the Next button is in the middle.** On the opening screen of an iPad, the blue Next button now sits at the bottom in the middle, away from the small handle in the corner that resizes the app's window. On an iPhone it stays at the bottom right, and on the iPhone Duo in the bar along the side. In a narrow iPad window, for example beside another app, it stays at the bottom right too. ([#928](https://github.com/vdhamer/Photo-Club-Hub/issues/928))
+
 USER-FACING BUG FIXES
 
 - **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
@@ -70,6 +72,8 @@ A new Level 1 file for the clubs of Luxembourg, one file without regions, includ
 - The opening screen's photo square is a `ConcentricRectangle` whose `minimum` is the old corner radius, so it looks the same as before. The square sits too far from the display's corners for a concentric radius to be anything but 0, on an iPhone, an iPad and the iPhone Duo, folded or open. ([#922](https://github.com/vdhamer/Photo-Club-Hub/issues/922))
 
 - Layout sizes follow the size classes instead of `UIDevice.isIPad`: the 14 checks that pick an iPad or an iPhone size (Readme image heights and chapter-title boxes, the title fonts on Maps and Clubs, the opening screen's corner radius and copyright padding) read `bothSizeClassesRegular`, a new computed `EnvironmentValues` property in `EnvironmentValues+BothSizeClassesRegular.swift`. It needs both axes `.regular`, because an iPhone held upright is vertically `.regular` too. `UIDevice.isIPad` remains for the three checks about the hardware: GPS, haptics versus a sound, and the "iPhone/iPad Settings" label. To stay within SwiftLint's `type_body_length`, §3.07 to §3.13 of the Readme's "Features and Tips" chapter moved to a new `ReadmeSectionOnFeaturesAndTips2.swift`. ([#863](https://github.com/vdhamer/Photo-Club-Hub/issues/863))
+
+- The opening screen's Next button, a `.bottomBar` `ToolbarItem`, gets a second flexible `ToolbarSpacer` after it when `bothSizeClassesRegular` is true, which centers it. The `.status` placement also centers it, but on the open iPhone Duo it removes the side bar and shrinks the photo square. The Duo's side bar ignores the spacers. ([#928](https://github.com/vdhamer/Photo-Club-Hub/issues/928))
 
 </details>
 
