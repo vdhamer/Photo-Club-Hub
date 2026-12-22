@@ -11,9 +11,9 @@ import CoreData // for NSFetchRequest
 import Photo_Club_Hub_Data // for types like Organization
 
 /// The list part of the Maps tab: one `MapsViewCard` per club or museum that passes the Settings switches and the
-/// search field, preceded by a count line and, when nothing is shown, a hint that says why.
+/// search field, preceded by a stats line and, when nothing is shown, a hint that says why.
 ///
-/// `MapsView` places it inside its `LazyVStack`. `body` has no container of its own, so the count line, the hint
+/// `MapsView` places it inside its `LazyVStack`. `body` has no container of its own, so the stats line, the hint
 /// and the cards become siblings in that stack, which is what lets the stack create cards lazily while scrolling.
 /// A card that appears may also start a one-time reverse geocode of its town into the app's language (#827).
 @MainActor
@@ -95,21 +95,26 @@ struct FilteredMapsView: View {
         self.searchText = searchText
     }
 
-    /// The count line, the hint for an empty list (if any), and one card per organization, without a container:
-    /// they become rows of the caller's `LazyVStack`.
+    /// The stats line (see `showsStatsRow`), the hint for an empty list (if any), and one card per organization,
+    /// without a container: they become rows of the caller's `LazyVStack`. Under iOS 26+ the stats line is also the
+    /// navigation subtitle: each row hands it to `MapsView` with `statsLine` (#929).
     var body: some View {
         // Filtered once per `body` and handed to the three uses below. With search text the filter is slow
         // (it tokenizes organization names), and during a reload every save redraws this view (#901).
         let filtOrganizations = filteredOrganizations
-        ItemFilterStatsView(filteredCount: filtOrganizations.count,
-                            unfilteredCount: fetchedOrganizations.count,
-                            unit: .organization)
+        let statsLine = ItemFilterStatsView(filteredCount: filtOrganizations.count,
+                                            unfilteredCount: fetchedOrganizations.count,
+                                            unit: .organization)
+        if showsStatsRow {
+            statsLine
+        }
         // Like a `guard`: deal with the reasons the screen could be empty, then get on with the happy flow below.
         // Every reason but `.listHasRows` implies the ForEach is empty, so the two never both show.
         EmptyListHint(reason: emptyListReason(for: filtOrganizations),
                       tint: .mapsColor,
                       wording: { hintText(for: $0) }) // not `hintText`: previews fail to compile it
             .padding(.horizontal) // the organization cards bring their own padding; a callout doesn't.
+            .statsLine(statsLine.fullText) // for the navigation subtitle (#929)
         ForEach(organizationRows(for: filtOrganizations)) { row in // for each club or museum...
             let filteredOrganization = row.organization
 
@@ -169,6 +174,7 @@ struct FilteredMapsView: View {
             .border(Color(.darkGray), width: 0.5)
             .background(Color(.secondarySystemBackground)) // compatible with light and dark mode
         } // ForEach (filteredOrganization)
+        .statsLine(statsLine.fullText) // on each card, for the navigation subtitle (#929)
     } // body
 
     // MARK: - explaining an empty FilteredMapsView screen to the user

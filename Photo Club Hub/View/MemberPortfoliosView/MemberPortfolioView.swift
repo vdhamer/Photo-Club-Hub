@@ -129,7 +129,7 @@ struct MemberPortfolioView: View {
             .navigationTitle(String(localized: "Clubs",
                                     table: "PhotoClubHub.SwiftUI",
                                     comment: "Title of page showing member portfolios"))
-            .listLengthSubtitle() // "412 members in 38 clubs with a member list", under the title (#929)
+            .statsLineSubtitle() // "412 members in 38 clubs with a member list", under the title (#929)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     ReadmeButton()

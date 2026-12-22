@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-/// The count line of a list: a count with proper pluralization, and an "(of X)" suffix
+/// The stats line of a list: a count with proper pluralization, and an "(of X)" suffix
 /// when a search hides part of the list. See the Preview.
 ///
 /// As a view, it is a small right-aligned row above the list.
 /// On iOS 26 and later, that row is shown only during a search.
-/// Otherwise the navigation subtitle shows the same text, left-aligned (see `listLengthSubtitle`, #929).
+/// Otherwise the navigation subtitle shows the same text, left-aligned (see `statsLineSubtitle`, #929).
 /// On iOS 17 and 18, the row is always shown.
 ///
 /// Examples (English):
@@ -55,11 +55,11 @@ struct ItemFilterStatsView: View {
             .font(.callout) // small font
     }
 
-    /// The count line as a string, such as "12 organizations (of 123)".
+    /// The stats line as a string, such as "12 organizations (of 123)".
     /// Used by this view and by the navigation subtitle.
     var fullText: String { statsLine(isShort: false) }
 
-    /// A shorter count line, for the subtitle once the navigation bar has collapsed,
+    /// A shorter stats line, for the subtitle once the navigation bar has collapsed,
     /// where the toolbar buttons leave less room: "12 members in 3 clubs", without "with a member list" (#929).
     /// The same as `fullText` when no club count was given.
     var shortText: String { statsLine(isShort: true) }
@@ -71,10 +71,10 @@ struct ItemFilterStatsView: View {
             basicStatsString = isShort
                 ? String(localized: "\(basicStatsString) in \(clubCountString)",
                          table: "PhotoClubHub.SwiftUI",
-                         comment: "Clubs tab count line once its title has collapsed: \"12 members in 3 clubs\"")
+                         comment: "Clubs tab stats line once its title has collapsed: \"12 members in 3 clubs\"")
                 : String(localized: "\(basicStatsString) in \(clubCountString) with a member list",
                          table: "PhotoClubHub.SwiftUI",
-                         comment: "Count line of the Clubs tab: \"12 members in 3 clubs with a member list\"")
+                         comment: "Stats line of the Clubs tab: \"12 members in 3 clubs with a member list\"")
         }
         if filteredCount == unfilteredCount { // no filter active
             return basicStatsString
@@ -102,22 +102,22 @@ struct ItemFilterStatsView: View {
         case .photographer:
             return String(localized: "\(count) photographer",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: "Count line of the People tab: number of photographers")
+                          comment: "Stats line of the People tab: number of photographers")
 
         case .club:
             return String(localized: "\(count) club",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: "Count line of the Maps and Clubs tabs: number of clubs")
+                          comment: "Stats line of the Maps and Clubs tabs: number of clubs")
 
         case .museum:
             return String(localized: "\(count) museum",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: "Count line of the Maps tab: number of museums")
+                          comment: "Stats line of the Maps tab: number of museums")
 
         case .member: // for the Clubs tab
             return String(localized: "\(count) member",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: "Count line of the Clubs tab: number of club members")
+                          comment: "Stats line of the Clubs tab: number of club members")
 
         case .organization: // becomes .club or .museum if the other one is switched off in Settings
             let settings = settingsModel.settings
@@ -128,7 +128,7 @@ struct ItemFilterStatsView: View {
             } else {
                 return String(localized: "\(count) organization",
                               table: "PhotoClubHub.SwiftUI",
-                              comment: "Count line of the Maps tab: number of organizations (clubs and museums)")
+                              comment: "Stats line of the Maps tab: number of organizations (clubs and museums)")
             }
 
         }
@@ -160,11 +160,11 @@ struct ItemFilterStatsView: View {
                 Text(verbatim: "Row above the list")
             }
             Section {
-                let clubsCount = ItemFilterStatsView(filteredCount: 172, unfilteredCount: 172,
+                let clubsStats = ItemFilterStatsView(filteredCount: 172, unfilteredCount: 172,
                                                      unit: .member, inClubs: 11)
                 Group {
-                    Text(verbatim: clubsCount.fullText) // under the large title
-                    Text(verbatim: clubsCount.shortText) // once the title has collapsed
+                    Text(verbatim: clubsStats.fullText)  // under the large title
+                    Text(verbatim: clubsStats.shortText) // once the title has collapsed
                 }
                 .foregroundStyle(.secondary)
                 .font(.subheadline)

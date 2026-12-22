@@ -255,7 +255,7 @@ struct SettingsStruct { // order in which they are shown on Preferences page
     }
 
     /// A localized name for the organizations shown on the Maps tab, derived from user preferences. Used in the
-    /// Settings toggle texts. The count on the Maps tab follows the same rule (e.g. "35 museums").
+    /// Settings toggle texts. The stats line on the Maps tab follows the same rule (e.g. "35 museums").
     ///
     /// This method inspects this struct's own flags
     /// — `showClubs` and `showMuseums` — to decide which section(s)

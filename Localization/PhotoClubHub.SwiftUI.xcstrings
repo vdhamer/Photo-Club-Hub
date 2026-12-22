@@ -36,7 +36,7 @@
       }
     },
     "%@ in %@" : {
-      "comment" : "Clubs tab count line once its title has collapsed: \"12 members in 3 clubs\"",
+      "comment" : "Clubs tab stats line once its title has collapsed: \"12 members in 3 clubs\"",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -53,7 +53,7 @@
       }
     },
     "%@ in %@ with a member list" : {
-      "comment" : "Count line of the Clubs tab: \"12 members in 3 clubs with a member list\"",
+      "comment" : "Stats line of the Clubs tab: \"12 members in 3 clubs with a member list\"",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -70,7 +70,7 @@
       }
     },
     "%lld club" : {
-      "comment" : "Count line of the Maps and Clubs tabs: number of clubs",
+      "comment" : "Stats line of the Maps and Clubs tabs: number of clubs",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -111,7 +111,7 @@
       }
     },
     "%lld member" : {
-      "comment" : "Count line of the Clubs tab: number of club members",
+      "comment" : "Stats line of the Clubs tab: number of club members",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -193,7 +193,7 @@
       }
     },
     "%lld museum" : {
-      "comment" : "Count line of the Maps tab: number of museums",
+      "comment" : "Stats line of the Maps tab: number of museums",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -251,7 +251,7 @@
       }
     },
     "%lld organization" : {
-      "comment" : "Count line of the Maps tab: number of organizations (clubs and museums)",
+      "comment" : "Stats line of the Maps tab: number of organizations (clubs and museums)",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -292,7 +292,7 @@
       }
     },
     "%lld photographer" : {
-      "comment" : "Count line of the People tab: number of photographers",
+      "comment" : "Stats line of the People tab: number of photographers",
       "localizations" : {
         "en" : {
           "variations" : {

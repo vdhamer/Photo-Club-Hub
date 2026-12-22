@@ -163,7 +163,7 @@ struct PhotographersListView2627: View {
         .autocapitalization(.sentences)
         .submitLabel(.done) // currently only works with text fields?
         .navigationTitle(navigationTitle)
-        .listLengthSubtitle() // the count line, under the title (#929)
+        .statsLineSubtitle() // the stats line, under the title (#929)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ReadmeButton()

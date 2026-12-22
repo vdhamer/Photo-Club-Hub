@@ -127,7 +127,7 @@ struct MapsView: View {
         // nothing but the title, an empty title (apparently) keeps it hidden (#921).
         .modifier(TracksListTop(isAtListTop: $isAtListTop))
         .navigationTitle(isAtListTop ? mapsTitle : "") // always "Maps", like the tab: the subtitle says what is counted
-        .listLengthSubtitle(isSubTitleShown: isAtListTop) // provide content of the count line, under the title (#929)
+        .statsLineSubtitle(isSubTitleShown: isAtListTop) // provide content of the stats line, under the title (#929)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ReadmeButton()

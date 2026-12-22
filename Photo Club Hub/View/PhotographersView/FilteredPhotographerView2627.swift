@@ -66,15 +66,22 @@ struct FilteredPhotographerView2627: View {
 
     var body: some View {
         let uiLanguage = uiLanguages.first // read here, on the main thread, not inside the ForEach
-        ItemFilterStatsView(filteredCount: filteredPhotographers.count,
-                            unfilteredCount: shownPhotographers.count,
-                            unit: .photographer)
+        // The stats line is the navigation subtitle, set by `PhotographersListView2627`: not a row, which would be a
+        // scroll target like the cards. Each row hands it up with `statsLine` (#929).
+        let statsLine = ItemFilterStatsView(filteredCount: filteredPhotographers.count,
+                                            unfilteredCount: shownPhotographers.count,
+                                            unit: .photographer)
+        // Except during a search: an open search field takes the place of the navigation bar, subtitle and all,
+        // and the bar can't collapse then, which is what made a stop on the row look broken.
+        if searchText.wrappedValue.isEmpty == false {
+            statsLine
+        }
         // Like a `guard`: deal with the reasons the screen could be empty, then get on with the happy flow
         // below. Every reason but `.listHasRows` implies the ForEach is empty, so the two never both show.
         EmptyListHint(reason: emptyListReason(),
                       tint: .peopleColor,
                       wording: { hintText(for: $0) }) // not `hintText`: previews fail to compile it
-            .listLength(countLine.text)
+            .statsLine(statsLine.fullText)
         ForEach(filteredPhotographers, id: \.id) { photographer in // each photographer's "card"
             VStack(alignment: .leading) { // there are horizontal layers within each photographer's "card"
                 HStack(alignment: .top) { // first row within each photographer's "card" with textual info
@@ -111,7 +118,7 @@ struct FilteredPhotographerView2627: View {
         .onDelete { indexSet in
             deletePhotographers(indexSet: indexSet) // can be disabled using isDeletedPhotographerEnabled flag
         }
-        .listLength(countLine.text) // on each card
+        .statsLine(statsLine.fullText) // on each card
     } // body
 
     // MARK: - explaining an empty on-screen list to the user

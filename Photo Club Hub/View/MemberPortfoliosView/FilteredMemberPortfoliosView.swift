@@ -112,6 +112,8 @@ struct FilteredMemberPortfoliosView: View {
                                            uiLanguage: uiLanguage,
                                            selectedPortfolio: selectedPortfolio)
                             .listRowSeparator(.visible)
+                            // on each row, for the navigation subtitle (#929)
+                            .listLength(countLine.fullText, shortened: countLine.shortText)
                     }
                     .tint(.clubsColor)
                 } header: {
