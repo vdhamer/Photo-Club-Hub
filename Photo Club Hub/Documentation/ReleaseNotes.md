@@ -61,7 +61,7 @@ A new Level 1 file for the clubs of Luxembourg, one file without regions, includ
 
 * Keeps build 4671's reset key, `dataResetPending306b4671`: the data reloads once when updating from 3.0.5, and not again when updating from build 4671.
 
-- Tested with Xcode 27.3 (27C47) and iOS 27.3 (24C64), and macOS 27.2 (26C62)
+- Tested with Xcode 27.3 (27C47) and iOS 27.3.1 (24C101), and macOS 27.3.1 (26C91)
 
 - Removed example.com based Level2URL addresses from all JSON files.
 
