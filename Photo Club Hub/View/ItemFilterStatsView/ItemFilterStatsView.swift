@@ -7,112 +7,128 @@
 
 import SwiftUI
 
-/// A small right-aligned stats header showing a count with proper pluralization
-/// and an optional "(of X)" suffix when the list is being filtered. See the Preview.
+/// The count line of a list: a count with proper pluralization, and an "(of X)" suffix
+/// when a search hides part of the list. See the Preview.
+///
+/// As a view, it is a small right-aligned row above the list.
+/// On iOS 26 and later, that row is shown only during a search.
+/// Otherwise the navigation subtitle shows the same text, left-aligned (see `listLengthSubtitle`, #929).
+/// On iOS 17 and 18, the row is always shown.
 ///
 /// Examples (English):
 /// - "123 organizations"
 /// - "12 organizations (of 123)"
 /// - "1 photographer (of 123)"
-struct ItemFilterStatsView: View { // display right-aligned string like "12 entries (of 123)" or "123 entries"
+/// - "412 members in 38 clubs with a member list" (with `inClubs`)
+/// - "3 members in 2 clubs with a member list (of 412)" (with `inClubs`)
+struct ItemFilterStatsView: View {
 
     // MARK: - Init
 
-    private let filteredCount: Int
-    private let unfilteredCount: Int
-    private let unit: ElementTypeEnum
+    private let unit: ElementTypeEnum   // What we're counting: selects the localized string
+    private let filteredCount: Int      // Number of items after filtering
+    private let unfilteredCount: Int    // Total number of items before filtering
+    private let clubCount: Int?         // Number of clubs the (filtered) items belong to. Nil if not shown.
+
+    /// - Parameter clubCount: if given, the number of clubs the counted items belong to, as in
+    ///   "12 members in 3 clubs with a member list" on the Clubs tab. Only the items count toward "(of 123)".
+    init(filteredCount: Int, unfilteredCount: Int, unit: ElementTypeEnum, inClubs clubCount: Int? = nil) {
+        self.filteredCount = filteredCount
+        self.unfilteredCount = unfilteredCount
+        self.unit = unit
+        self.clubCount = clubCount
+    }
 
     /// Observed for consistency with every other view that reads the settings (see `SettingsViewModel.shared`).
-    /// Not observing it would not cause a visible bug here: "Show clubs" and "Show museums" also change
+    /// Not observing it would not cause a visible bug here: the "Show clubs" and "Show museums" settings also change
     /// `unfilteredCount`, the "(of 156)" part, so this view gets new inputs and is redrawn anyway.
     @ObservedObject private var settingsModel = SettingsViewModel.shared
-
-    init(filteredCount: Int, unfilteredCount: Int, unit: ElementTypeEnum) {
-        self.filteredCount = filteredCount      // Number of items after filtering.
-        self.unfilteredCount = unfilteredCount  // Total number of items before filtering.
-        self.unit = unit                        // Items that we're counting (key for localization via a String Table)
-    }
 
     // MARK: - SwiftUI body
 
     var body: some View {
-        // Right-align the stats text
-        HStack {
-            Spacer() // align to trailing edge
+        Text(verbatim: fullText)
+            .multilineTextAlignment(.trailing) // for text that wraps, on a narrow screen or in a large size
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .foregroundStyle(.secondary) // enough contrast?
+            .padding(.trailing)
+            .font(.callout) // small font
+    }
 
-            if unfiltered {
-                Text(verbatim: "\(localizedFilteredCount(unit: unit))")
-            } else {
-                let unfilteredCountString = String(localized: "(of \(unfilteredCount))",
-                                                   table: "PhotoClubHub.SwiftUI",
-                                                   comment: "Suffix showing effect of filtering via \"(of 123)\"")
-                Text(verbatim: "\(localizedFilteredCount(unit: unit)) \(unfilteredCountString)")
-            }
+    /// The count line as a string, such as "12 organizations (of 123)".
+    /// Used by this view and by the navigation subtitle.
+    var fullText: String { statsLine(isShort: false) }
 
+    /// A shorter count line, for the subtitle once the navigation bar has collapsed,
+    /// where the toolbar buttons leave less room: "12 members in 3 clubs", without "with a member list" (#929).
+    /// The same as `fullText` when no club count was given.
+    var shortText: String { statsLine(isShort: true) }
+
+    private func statsLine(isShort: Bool) -> String {
+        var basicStatsString = localizedCount(filteredCount, unit: unit)
+        if let clubCount {
+            let clubCountString = localizedCount(clubCount, unit: .club)
+            basicStatsString = isShort
+                ? String(localized: "\(basicStatsString) in \(clubCountString)",
+                         table: "PhotoClubHub.SwiftUI",
+                         comment: "Clubs tab count line once its title has collapsed: \"12 members in 3 clubs\"")
+                : String(localized: "\(basicStatsString) in \(clubCountString) with a member list",
+                         table: "PhotoClubHub.SwiftUI",
+                         comment: "Count line of the Clubs tab: \"12 members in 3 clubs with a member list\"")
         }
-        .foregroundStyle(.secondary)
-        .padding(.trailing)
-        .font(.callout) // small font
+        if filteredCount == unfilteredCount { // no filter active
+            return basicStatsString
+        } else {
+            let unfilteredCountString = String(localized: "(of \(unfilteredCount))",
+                                               table: "PhotoClubHub.SwiftUI",
+                                               comment: "Suffix showing effect of filtering via \"(of 123)\"")
+            return "\(basicStatsString) \(unfilteredCountString)"
+        }
     }
 
     // MARK: - Utilities
 
-    private var filtered: Bool { filteredCount != unfilteredCount } // filter active
-    private var unfiltered: Bool { !filtered } // no filter active
-    private var comment: StaticString {
-        // somehow use of variable Comment of type StaticString gives warnings in the build log, but the results do work
-        switch unit {
-        case .photographer:
-            return "Stats header displayed at top of Photographers screen"
-        default:
-            return "Stats header displayed at top of Organizations screen"
-        }
-    }
-
     /// Returns a localized, properly pluralized count string for the given element type.
     /// For `.organization`, the effective unit may be remapped to `.club` or `.museum`
-    /// based on user preferences (e.g., when museums are filtered out).
+    /// based on the Settings toggles (e.g., when museums are switched off).
     ///
-    /// Examples (English):
-    /// - "123 organizations"
-    /// - "12 organizations"
-    /// - "1 photographer"
-    ///
-    /// - Parameter unit: The element type to describe (e.g., `.organization`, `.photographer`).
+    /// - Parameters:
+    ///   - count: The number of elements.
+    ///   - unit: The element type to describe (e.g., `.organization`, `.photographer`).
     /// - Returns: A localized string such as "12 organizations" or "1 photographer".
-    private func localizedFilteredCount(unit: ElementTypeEnum) -> String {
+    private func localizedCount(_ count: Int, unit: ElementTypeEnum) -> String {
         switch unit {
 
         case .photographer:
-            return String(localized: "\(filteredCount) photographer",
+            return String(localized: "\(count) photographer",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: comment)
+                          comment: "Count line of the People tab: number of photographers")
 
         case .club:
-            return String(localized: "\(filteredCount) club",
+            return String(localized: "\(count) club",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: comment)
+                          comment: "Count line of the Maps and Clubs tabs: number of clubs")
 
         case .museum:
-            return String(localized: "\(filteredCount) museum",
+            return String(localized: "\(count) museum",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: comment)
+                          comment: "Count line of the Maps tab: number of museums")
 
-        case .member: // still unused?
-            return String(localized: "\(filteredCount) member",
+        case .member: // for the Clubs tab
+            return String(localized: "\(count) member",
                           table: "PhotoClubHub.SwiftUI",
-                          comment: comment)
+                          comment: "Count line of the Clubs tab: number of club members")
 
-        case .organization: // may change unit to ElementTypeEnum.club if Museums are filted out in Preferences
+        case .organization: // becomes .club or .museum if the other one is switched off in Settings
             let settings = settingsModel.settings
             if settings.showClubs && !settings.showMuseums {
-                return localizedFilteredCount(unit: .club)
+                return localizedCount(count, unit: .club)
             } else if !settings.showClubs && settings.showMuseums {
-                return localizedFilteredCount(unit: .museum)
+                return localizedCount(count, unit: .museum)
             } else {
-                return String(localized: "\(filteredCount) organization",
+                return String(localized: "\(count) organization",
                               table: "PhotoClubHub.SwiftUI",
-                              comment: comment)
+                              comment: "Count line of the Maps tab: number of organizations (clubs and museums)")
             }
 
         }
@@ -125,14 +141,36 @@ struct ItemFilterStatsView: View { // display right-aligned string like "12 entr
 #Preview {
     NavigationStack {
         List {
-            ItemFilterStatsView(filteredCount: 100, unfilteredCount: 100, unit: .organization)
-            ItemFilterStatsView(filteredCount: 1, unfilteredCount: 1, unit: .organization)
-            ItemFilterStatsView(filteredCount: 12, unfilteredCount: 100, unit: .organization)
-            ItemFilterStatsView(filteredCount: 1, unfilteredCount: 100, unit: .organization)
-            ItemFilterStatsView(filteredCount: 100, unfilteredCount: 100, unit: .photographer)
-            ItemFilterStatsView(filteredCount: 1, unfilteredCount: 1, unit: .photographer)
-            ItemFilterStatsView(filteredCount: 12, unfilteredCount: 100, unit: .photographer)
-            ItemFilterStatsView(filteredCount: 1, unfilteredCount: 100, unit: .photographer)
+            Section {
+                ItemFilterStatsView(filteredCount: 100, unfilteredCount: 100, unit: .organization)
+                ItemFilterStatsView(filteredCount: 1, unfilteredCount: 1, unit: .organization)
+                ItemFilterStatsView(filteredCount: 12, unfilteredCount: 100, unit: .organization)
+                ItemFilterStatsView(filteredCount: 1, unfilteredCount: 100, unit: .organization)
+                ItemFilterStatsView(filteredCount: 100, unfilteredCount: 100, unit: .photographer)
+                ItemFilterStatsView(filteredCount: 1, unfilteredCount: 1, unit: .photographer)
+                ItemFilterStatsView(filteredCount: 12, unfilteredCount: 100, unit: .photographer)
+                ItemFilterStatsView(filteredCount: 1, unfilteredCount: 100, unit: .photographer)
+                ItemFilterStatsView(filteredCount: 720, unfilteredCount: 720, unit: .club)
+                ItemFilterStatsView(filteredCount: 1, unfilteredCount: 720, unit: .club)
+                ItemFilterStatsView(filteredCount: 44, unfilteredCount: 44, unit: .museum)
+                ItemFilterStatsView(filteredCount: 1, unfilteredCount: 44, unit: .museum)
+                ItemFilterStatsView(filteredCount: 172, unfilteredCount: 172, unit: .member, inClubs: 11)
+                ItemFilterStatsView(filteredCount: 54, unfilteredCount: 172, unit: .member, inClubs: 9)
+            } header: {
+                Text(verbatim: "Row above the list")
+            }
+            Section {
+                let clubsCount = ItemFilterStatsView(filteredCount: 172, unfilteredCount: 172,
+                                                     unit: .member, inClubs: 11)
+                Group {
+                    Text(verbatim: clubsCount.fullText) // under the large title
+                    Text(verbatim: clubsCount.shortText) // once the title has collapsed
+                }
+                .foregroundStyle(.secondary)
+                .font(.subheadline)
+            } header: {
+                Text(verbatim: "Navigation subtitle")
+            }
         }
         .navigationTitle(Text(verbatim: "ItemFilterStatsView"))
     }
