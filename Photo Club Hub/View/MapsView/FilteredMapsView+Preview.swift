@@ -25,6 +25,7 @@ import Photo_Club_Hub_Data // for Organization, OrganizationStatus and Organizat
                 .environment(\.managedObjectContext, context)
         }
         .navigationBarTitle(Text(String("FilteredMapsView"))) // avoid localization
+        .listLengthSubtitle() // the count line, under the title as on the Maps tab (#929)
         .searchable(text: $searchText, placement: .toolbar, prompt: Text("Search names and towns"))
         .searchToolbarMinimizeIfAvailable()
     }
