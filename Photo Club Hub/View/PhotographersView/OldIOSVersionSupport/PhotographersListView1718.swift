@@ -165,8 +165,11 @@ struct PhotographersListView1718: View {
                 ReadmeButton()
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button { isSearchPresented = true } label: {
-                    Image(systemName: "magnifyingglass")
+                Button(String(localized: "Search",
+                              table: "PhotoClubHub.SwiftUI",
+                              comment: "Toolbar button (magnifying glass) that opens the Search field"),
+                       systemImage: "magnifyingglass") {
+                    isSearchPresented = true
                 }
             }
         }

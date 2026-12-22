@@ -1143,6 +1143,23 @@
         }
       }
     },
+    "Search" : {
+      "comment" : "Toolbar button (magnifying glass) that opens the Search field",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoeken"
+          }
+        }
+      }
+    },
     "Search prompt clubs" : {
       "comment" : "Field at top of Clubs page that allows the user to filter the members based on a person's FullName or Expertise.",
       "localizations" : {

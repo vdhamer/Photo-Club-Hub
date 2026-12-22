@@ -75,6 +75,8 @@ A new Level 1 file for the clubs of Luxembourg, one file without regions, includ
 
 - The opening screen's Next button, a `.bottomBar` `ToolbarItem`, gets a second flexible `ToolbarSpacer` after it when `bothSizeClassesRegular` is true, which centers it. The `.status` placement also centers it, but on the open iPhone Duo it removes the side bar and shrinks the photo square. The Duo's side bar ignores the spacers. ([#928](https://github.com/vdhamer/Photo-Club-Hub/issues/928))
 
+- The toolbar's search button on Maps, Clubs and People has a title, "Search" ("Zoeken"), as Apple recommends for every toolbar item. The toolbar still shows only the magnifying glass. VoiceOver reads the title, and iOS would show it if the button ever moved into an overflow menu. ([#918](https://github.com/vdhamer/Photo-Club-Hub/issues/918))
+
 </details>
 
 ---------------------------------------------------------------------------
