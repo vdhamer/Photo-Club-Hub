@@ -1,6 +1,19 @@
-### 3.0.6 (GitHub commit ???????, build 4672) ??-??-2026
+### 3.0.6 (GitHub commit ???????, build 4673) ??-??-2026
 
-This build is meant for the App Store. It includes everything listed under build 4671 below, which went to TestFlight only.
+This build is meant for the App Store. It includes everything listed under builds 4672 and 4671 below, which went to TestFlight only.
+
+<details>
+<summary><b>STRUCTURAL</b>: to be built with Data 3.12.0</summary>
+
+* Keeps build 4671's reset key, `dataResetPending306b4671`: the data reloads once when updating from 3.0.5, and not again when updating from build 4671 or 4672.
+
+</details>
+
+---------------------------------------------------------------------------
+
+### 3.0.6 (GitHub commit ???????, build 4672) ??-??-2026 - prerelease version only
+
+This build went to TestFlight only, before the holidays, so that testers get the changes below early. It includes everything listed under build 4671 below.
 
 USER-FACING CHANGES
 
