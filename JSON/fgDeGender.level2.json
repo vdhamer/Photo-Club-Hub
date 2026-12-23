@@ -54,6 +54,17 @@
 
         {
             "name": {
+                "givenName": "Anja",
+                "infixName": "van",
+                "familyName": "Segelen"
+            },
+            "optional": {
+                "membershipStartDate": "2026-12-22"
+            }
+        },
+
+        {
+            "name": {
                 "givenName": "Anke",
                 "infixName": "",
                 "familyName": "Spijkers"
