@@ -72,11 +72,13 @@ A new Level 1 file for the clubs of Luxembourg, one file without regions, includ
 </details>
 
 <details>
-<summary><b>STRUCTURAL</b>: to be built with Data 3.12.0</summary>
+<summary><b>STRUCTURAL</b>: built with Data 3.11.3</summary>
 
-* Keeps build 4671's reset key, `dataResetPending306b4671`: the data reloads once when updating from 3.0.5, and not again when updating from build 4671.
+* Built using v3.11.3 of the Photo Club Hub Data package, as build 4671, so it keeps that build's reset key, `dataResetPending306b4671`: the data reloads once when updating from 3.0.5, and not again when updating from build 4671. The copies of the data files bundled with the package are still those of 10 Dec 2026, so this build gets the clubs added since then online only.
 
 - Tested with Xcode 27.3 (27C47) and iOS 27.3.1 (24C101), and macOS 27.3.1 (26C91)
+
+- Tested on the iPhone Duo in split view and across the fold. The stacked video layout could not be run in the simulator and moves to [#933](https://github.com/vdhamer/Photo-Club-Hub/issues/933). ([#923](https://github.com/vdhamer/Photo-Club-Hub/issues/923))
 
 - Removed example.com based Level2URL addresses from all JSON files.
 
