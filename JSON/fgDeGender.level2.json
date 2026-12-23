@@ -173,6 +173,7 @@
                 "membershipStartDate": "2026-06-22",
                 "expertises": [ "Nature", "Street", "Travel" ],
                 "nlSpecific": {
+                    "fotobondNumber": 1620116
                 }
             }
         },
@@ -321,7 +322,9 @@
                 "membershipStartDate": "2026-04-21",
                 "photographerImage": "https://www.fcDeGender.nl/wp-content/uploads/Jos-Verhoosel.jpg",
                 "expertises": [ "Landscape", "Travel" ],
-                "nlSpecific": { }
+                "nlSpecific": {
+                    "fotobondNumber": 1620115
+                }
             }
         },
 
@@ -596,7 +599,7 @@
                 },
                 "expertises": [ "Bird", "Landscape" ],
                 "nlSpecific": {
-                    "fotobondNumber": 1620112
+                    "fotobondNumber": 1620113
                 }
             }
         },
