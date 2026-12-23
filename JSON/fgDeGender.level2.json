@@ -60,7 +60,8 @@
             },
             "optional": {
                 "level3URL": "https://www.fcDeGender.nl/portfolios/Anja_van_Seggelen/",
-                "membershipStartDate": "2026-12-22"
+                "membershipStartDate": "2026-12-22",
+                "expertises": [ "Street" ]
             }
         },
 
