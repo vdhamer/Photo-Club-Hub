@@ -11,7 +11,7 @@ This build is meant for the App Store. It includes everything listed under build
 
 ---------------------------------------------------------------------------
 
-### 3.0.6 (GitHub commit ???????, build 4672) ??-??-2026 - prerelease version only
+### 3.0.6 (GitHub commit f4f208df, build 4672) 23-12-2026 - prerelease version only
 
 This build went to TestFlight only, before the holidays, so that testers get the changes below early. It includes everything listed under build 4671 below.
 
