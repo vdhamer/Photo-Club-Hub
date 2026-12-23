@@ -13,7 +13,7 @@ This build is meant for the App Store. It includes everything listed under build
 
 ### 3.0.6 (GitHub commit f4f208df, build 4672) 23-12-2026 - prerelease version only
 
-This build went to TestFlight only, before the holidays, so that testers get the changes below early. It includes everything listed under build 4671 below.
+This build went to TestFlight only, before the holidays, so that testers get the changes below early. It also includes all changes listed under build 4671 below.
 
 USER-FACING CHANGES
 
@@ -25,7 +25,7 @@ USER-FACING CHANGES
 
 - **The opening screen on the foldable iPhone Duo.** The photo square on the opening screen is now in the middle of the screen, whether the iPhone Duo is folded or open. The blue Next button sits in the bar along the side, where the tabs keep their buttons. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848))
 
-- **Opening the iPhone Duo moves on from the opening screen.** The iPhone Duo opens like a book, and the opening screen is the app's cover: opening the device, even halfway, now takes you to the tabs, just like the Next button. Folding it brings the opening screen back, and opening it again returns you to where you were. While the Duo stays folded, the Next button and a tap on the background work as before. ([#920](https://github.com/vdhamer/Photo-Club-Hub/issues/920))
+- **Opening the iPhone Duo automatically causes the app to leave the opening screen.** The iPhone Duo opens like a book, and the opening screen is the app's cover: opening the device, even halfway, now takes you to the tabs, just like the Next button. Folding it brings the opening screen back, and opening it again returns you to where you were. While the Duo stays folded, the Next button and a tap on the background work as before. ([#920](https://github.com/vdhamer/Photo-Club-Hub/issues/920))
 
 - **The Next button on the opening screen is a standard button.** It is now the same kind of button the app uses in its other bars, so iOS gives it its usual size on every iPhone and iPad, a little smaller than before. It stays blue, at the bottom right, or on the iPhone Duo in the bar along the side. ([#925](https://github.com/vdhamer/Photo-Club-Hub/issues/925))
 
@@ -41,7 +41,7 @@ USER-FACING CHANGES
 
 USER-FACING BUG FIXES
 
-- **The Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
+- M**inor: the Return key works on the opening screen again.** With a keyboard connected, for example to an iPad, Return now moves on from the opening screen to the tabs, just like Space and Esc. ([#848](https://github.com/vdhamer/Photo-Club-Hub/issues/848)). This has no real impact for regular users, because generally there is no hardware keyboard attached to the device. It could happen though (iPad cover with keyboard).
 
 - **Zooming in on the opening screen lands where you tapped.** After zooming out of the opening picture, a tap zoomed in on the spot you had tapped the time before, instead of the spot you just tapped. It now zooms in on the right spot. ([#924](https://github.com/vdhamer/Photo-Club-Hub/issues/924))
 
